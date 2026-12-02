@@ -19,7 +19,7 @@ Também existe o **`abrir-site.bat`**: duplo clique nele para iniciar o servidor
 
 > **Versão pública no GitHub Pages:** os PDFs completos não são publicados no repositório por tamanho e direitos autorais. Na versão local, a pasta `livros/` continua funcionando normalmente. Na versão online, a Biblioteca avisa que os arquivos estão apenas na cópia local.
 
-**Site publicado:** https://naagamboa.github.io/ppr-sem-misterio/
+**Site publicado:** https://mdudanasci.github.io/ppr-sem-misterio/
 Para atualizar depois de editar, use o **`publicar.ps1`**.
 
 ## O que tem

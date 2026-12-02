@@ -14,4 +14,4 @@ git push origin main
 
 Write-Host ""
 Write-Host "Publicado. O GitHub Pages atualiza em alguns instantes:" -ForegroundColor Green
-Write-Host "https://naagamboa.github.io/ppr-sem-misterio/" -ForegroundColor Cyan
+Write-Host "https://mdudanasci.github.io/ppr-sem-misterio/" -ForegroundColor Cyan
