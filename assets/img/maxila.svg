@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Arcada maxilar edêntula em vista oclusal com cinco regiões numeradas</title>
+  <defs>
+    <linearGradient id="rebordo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fce8ee"/>
+      <stop offset="0.6" stop-color="#f4c3d1"/>
+      <stop offset="1" stop-color="#e9a4b8"/>
+    </linearGradient>
+    <radialGradient id="palato" cx="0.5" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fbdde5"/>
+      <stop offset="0.7" stop-color="#f3bccb"/>
+      <stop offset="1" stop-color="#e7a3b8"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="12" y="12" width="696" height="416" rx="30" fill="#fffafb" stroke="#f0d4de" stroke-width="2"/>
+  <path d="M12 80 H708" stroke="#f6e3e9" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#ad7c8d">ARCADA MAXILAR · VISTA OCLUSAL</text>
+  <text x="678" y="52" text-anchor="end" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#c39eaa">REGIÕES 1–5</text>
+
+  <path d="M165 300 C165 150 270 85 360 85 C450 85 555 150 555 300 C555 350 480 370 360 370 C240 370 165 350 165 300 Z" fill="url(#rebordo)" stroke="#ca8399" stroke-width="2"/>
+  <path d="M235 298 C235 185 305 136 360 136 C415 136 485 185 485 298 C485 326 425 338 360 338 C295 338 235 326 235 298 Z" fill="url(#palato)" stroke="#d995a9" stroke-width="1.5"/>
+
+  <g fill="none" stroke="#d58ca1" stroke-width="1.5" opacity="0.65">
+    <path d="M360 145 C338 176 338 206 360 236 C382 206 382 176 360 145"/>
+    <path d="M300 176 C320 186 340 188 358 185"/>
+    <path d="M420 176 C400 186 380 188 362 185"/>
+    <path d="M282 208 C308 218 334 220 356 217"/>
+    <path d="M438 208 C412 218 386 220 364 217"/>
+    <path d="M272 242 C302 250 332 252 356 249"/>
+    <path d="M448 242 C418 250 388 252 364 249"/>
+  </g>
+  <ellipse cx="360" cy="160" rx="16" ry="10" fill="#f8ced9" stroke="#cc8299" stroke-width="1.2"/>
+
+  <path d="M155 298 C155 143 262 76 360 76 C458 76 565 143 565 298" fill="none" stroke="#9f536c" stroke-width="2" stroke-dasharray="7 8" opacity="0.6"/>
+  <path d="M235 344 C285 355 435 355 485 344" fill="none" stroke="#a45570" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.7"/>
+
+  <g font-family="'Nunito Sans', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <g>
+      <path d="M575 270 L534 266" stroke="#a45570" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="529" cy="266" r="4" fill="#a45570"/>
+      <circle cx="588" cy="271" r="18" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="588" y="277" fill="#7d3650">1</text>
+    </g>
+    <g>
+      <path d="M135 220 L204 211" stroke="#a45570" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="209" cy="210" r="4" fill="#a45570"/>
+      <circle cx="122" cy="222" r="18" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="122" y="228" fill="#7d3650">2</text>
+    </g>
+    <g>
+      <path d="M360 62 L360 112" stroke="#a45570" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="360" cy="117" r="4" fill="#a45570"/>
+      <circle cx="360" cy="59" r="18" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="360" y="65" fill="#7d3650">3</text>
+    </g>
+    <g>
+      <path d="M360 392 L360 353" stroke="#a45570" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="360" cy="349" r="4" fill="#a45570"/>
+      <circle cx="360" cy="399" r="18" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="360" y="405" fill="#7d3650">4</text>
+    </g>
+    <g>
+      <path d="M170 322 L225 321" stroke="#a45570" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="230" cy="321" r="4" fill="#a45570"/>
+      <circle cx="157" cy="323" r="18" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="157" y="329" fill="#7d3650">5</text>
+    </g>
+  </g>
+
+  <text x="42" y="414" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" fill="#b58b99">Linha tracejada inferior: término posterior. Os números não estão nomeados.</text>
+</svg>

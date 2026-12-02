@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Três categorias de materiais de moldagem: elástico, rígido após a presa e termoplástico</title>
+  <defs>
+    <linearGradient id="cartao1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6f9"/>
+      <stop offset="1" stop-color="#fde8ee"/>
+    </linearGradient>
+    <linearGradient id="cartao2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf4"/>
+      <stop offset="1" stop-color="#f7eadf"/>
+    </linearGradient>
+    <linearGradient id="cartao3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5f8"/>
+      <stop offset="1" stop-color="#f8dde6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="696" height="416" rx="30" fill="#fffafb" stroke="#f0d4de" stroke-width="2"/>
+  <path d="M12 80 H708" stroke="#f6e3e9" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#ad7c8d">MATERIAIS DE MOLDAGEM</text>
+  <text x="678" y="52" text-anchor="end" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#c39eaa">CLASSIFICAÇÃO VISUAL</text>
+
+  <g>
+    <rect x="40" y="104" width="200" height="256" rx="22" fill="url(#cartao1)" stroke="#f0ccd7" stroke-width="1.5"/>
+    <circle cx="140" cy="164" r="38" fill="#fffdfd" stroke="#e9bdcb"/>
+    <path d="M118 172 C124 148 156 148 162 172 C168 196 140 204 136 180 C133 164 147 158 150 170" fill="none" stroke="#b65573" stroke-width="4" stroke-linecap="round"/>
+    <path d="M124 184 C132 190 146 192 156 184" fill="none" stroke="#d98aa1" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="140" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#6f3148">Elástico</text>
+    <text x="140" y="250" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">Recupera a forma</text>
+    <text x="140" y="268" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">após a deformação</text>
+    <text x="140" y="306" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="10" letter-spacing="2" fill="#c08c9d">A</text>
+  </g>
+
+  <g>
+    <rect x="260" y="104" width="200" height="256" rx="22" fill="url(#cartao2)" stroke="#ead6c7" stroke-width="1.5"/>
+    <circle cx="360" cy="164" r="38" fill="#fffdfd" stroke="#e6cdbb"/>
+    <path d="M340 184 L340 152 L360 140 L380 152 L380 184 L360 196 Z" fill="#f3e3d6" stroke="#b98a70" stroke-width="2"/>
+    <path d="M340 152 L360 164 L380 152 M360 164 V196" fill="none" stroke="#c79c82" stroke-width="1.5"/>
+    <path d="M350 178 L366 184" stroke="#b98a70" stroke-width="1.5"/>
+    <text x="360" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#6f3148">Rígido após a presa</text>
+    <text x="360" y="250" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">Registra sob pressão</text>
+    <text x="360" y="268" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">e não recupera a forma</text>
+    <text x="360" y="306" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="10" letter-spacing="2" fill="#b9947d">B</text>
+  </g>
+
+  <g>
+    <rect x="480" y="104" width="200" height="256" rx="22" fill="url(#cartao3)" stroke="#f0ccd7" stroke-width="1.5"/>
+    <circle cx="580" cy="164" r="38" fill="#fffdfd" stroke="#e9bdcb"/>
+    <path d="M580 138 V172" stroke="#b65573" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="580" cy="184" r="14" fill="#f6c3d1" stroke="#b65573" stroke-width="2"/>
+    <path d="M580 184 V194" stroke="#b65573" stroke-width="2" stroke-linecap="round"/>
+    <path d="M552 150 C544 158 544 172 552 180 M608 150 C616 158 616 172 608 180" fill="none" stroke="#d98aa1" stroke-width="2" stroke-linecap="round"/>
+    <text x="580" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#6f3148">Termoplástico</text>
+    <text x="580" y="250" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">Amolece com o calor</text>
+    <text x="580" y="268" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">e pode ser reaquecido</text>
+    <text x="580" y="306" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="10" letter-spacing="2" fill="#c08c9d">C</text>
+  </g>
+
+  <text x="360" y="394" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#a97687">A finalidade clínica orienta a escolha — não apenas a consistência.</text>
+</svg>

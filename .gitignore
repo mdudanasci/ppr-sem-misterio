@@ -1,0 +1,11 @@
+# PDFs completos dos livros: não versionar (tamanho e direitos autorais)
+livros/*.pdf
+livros/*.txt
+
+# Build/deploy
+dist/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

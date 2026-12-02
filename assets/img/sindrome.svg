@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Esquema de prótese total superior em oposição a prótese parcial inferior com extremidade livre posterior</title>
+  <defs>
+    <linearGradient id="arcoSuperior" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9dce4"/>
+      <stop offset="1" stop-color="#edaec0"/>
+    </linearGradient>
+    <linearGradient id="arcoInferior" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c7d4"/>
+      <stop offset="1" stop-color="#e79cb1"/>
+    </linearGradient>
+    <radialGradient id="foco" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d75f7e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d75f7e" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="ponta" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a4405f"/>
+    </marker>
+  </defs>
+
+  <rect x="12" y="12" width="696" height="416" rx="30" fill="#fffafb" stroke="#f0d4de" stroke-width="2"/>
+  <path d="M12 80 H708" stroke="#f6e3e9" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#ad7c8d">ESQUEMA OCLUSAL · FORÇAS</text>
+  <text x="678" y="52" text-anchor="end" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#c39eaa">PRÓTESE TOTAL × EXTREMIDADE LIVRE</text>
+
+  <ellipse cx="345" cy="205" rx="75" ry="52" fill="url(#foco)"/>
+
+  <path d="M190 215 C190 157 262 125 360 125 C458 125 530 157 530 215" fill="none" stroke="url(#arcoSuperior)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M238 183 C270 164 314 155 360 155 C406 155 450 164 482 183" fill="none" stroke="#fbe8ee" stroke-width="14" stroke-linecap="round" opacity="0.8"/>
+
+  <g fill="#fffdfd" stroke="#cf8ea2" stroke-width="1.2">
+    <rect x="205" y="196" width="24" height="20" rx="6" transform="rotate(-28 217 206)"/>
+    <rect x="233" y="170" width="24" height="20" rx="6" transform="rotate(-15 245 180)"/>
+    <rect x="273" y="150" width="24" height="20" rx="6" transform="rotate(-6 285 160)"/>
+    <rect x="318" y="140" width="24" height="20" rx="6"/>
+    <rect x="360" y="139" width="24" height="20" rx="6"/>
+    <rect x="402" y="146" width="24" height="20" rx="6" transform="rotate(6 414 156)"/>
+    <rect x="442" y="165" width="24" height="20" rx="6" transform="rotate(16 454 175)"/>
+    <rect x="476" y="191" width="24" height="20" rx="6" transform="rotate(28 488 201)"/>
+  </g>
+
+  <path d="M208 333 C208 286 276 258 360 258 C444 258 512 286 512 333" fill="none" stroke="url(#arcoInferior)" stroke-width="30" stroke-linecap="round"/>
+  <g fill="#fffdfd" stroke="#cf8ea2" stroke-width="1.2">
+    <rect x="225" y="309" width="22" height="18" rx="5" transform="rotate(-28 236 318)"/>
+    <rect x="255" y="287" width="22" height="18" rx="5" transform="rotate(-16 266 296)"/>
+    <rect x="296" y="272" width="22" height="18" rx="5" transform="rotate(-6 307 281)"/>
+    <rect x="335" y="264" width="22" height="18" rx="5"/>
+    <rect x="366" y="264" width="22" height="18" rx="5"/>
+    <rect x="401" y="270" width="22" height="18" rx="5" transform="rotate(7 412 279)"/>
+  </g>
+
+  <g>
+    <path d="M470 303 C492 292 506 280 512 264" fill="none" stroke="#b96b84" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+    <path d="M470 303 C490 294 504 283 512 266" fill="none" stroke="#fbe8ee" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M516 274 C536 260 546 246 552 230" fill="none" stroke="#a45570" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="516" cy="274" r="4" fill="#a45570"/>
+    <text x="560" y="224" font-family="'Nunito Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#7d3650">extremidade livre</text>
+    <text x="560" y="242" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" fill="#9b6778">sem suporte posterior</text>
+  </g>
+
+  <g>
+    <path d="M470 305 C438 322 384 306 350 258" fill="none" stroke="#a4405f" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#ponta)"/>
+    <path d="M498 300 C476 326 414 330 374 288" fill="none" stroke="#a4405f" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ponta)" opacity="0.6"/>
+    <text x="418" y="350" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#a4405f">carga transferida para a região anterior</text>
+  </g>
+
+  <g>
+    <path d="M180 148 C140 160 124 188 120 214" fill="none" stroke="#a45570" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <circle cx="180" cy="148" r="4" fill="#a45570"/>
+    <text x="56" y="230" font-family="'Nunito Sans', Arial, sans-serif" font-size="13" font-weight="700" fill="#7d3650">prótese total</text>
+    <text x="56" y="248" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" fill="#9b6778">superior</text>
+  </g>
+
+  <g>
+    <path d="M170 330 C140 322 124 306 116 288" fill="none" stroke="#a45570" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <circle cx="170" cy="330" r="4" fill="#a45570"/>
+    <text x="56" y="280" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#7d3650">parcial inferior</text>
+  </g>
+
+  <text x="42" y="408" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" fill="#b58b99">Esquema biomecânico simplificado; setas indicam a transferência de carga.</text>
+</svg>

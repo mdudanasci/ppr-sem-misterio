@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Esquema da relação entre dimensão vertical de repouso, dimensão vertical de oclusão e espaço funcional livre</title>
+  <defs>
+    <linearGradient id="maxila" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe3ea"/>
+      <stop offset="1" stop-color="#efb3c4"/>
+    </linearGradient>
+    <linearGradient id="mandibula" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7cdd9"/>
+      <stop offset="1" stop-color="#e9a2b7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="696" height="416" rx="30" fill="#fffafb" stroke="#f0d4de" stroke-width="2"/>
+  <path d="M12 80 H708" stroke="#f6e3e9" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#ad7c8d">DIMENSÕES VERTICAIS</text>
+  <text x="678" y="52" text-anchor="end" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#c39eaa">ESQUEMA CONCEITUAL</text>
+
+  <g>
+    <path d="M88 174 C150 122 310 112 400 140 C430 150 444 164 444 184 L100 184 C90 184 84 180 88 174 Z" fill="url(#maxila)" stroke="#c67d93" stroke-width="2"/>
+    <path d="M110 184 C160 168 310 162 426 174" fill="none" stroke="#d693a7" stroke-width="2"/>
+    <text x="274" y="156" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#8b4b61">referência superior</text>
+  </g>
+
+  <g>
+    <path d="M120 286 C190 268 310 262 410 276 C436 280 448 292 446 306 L128 310 C114 310 110 300 120 286 Z" fill="url(#mandibula)" stroke="#b96b84" stroke-width="2"/>
+    <text x="278" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#7d3650">mandíbula em oclusão</text>
+  </g>
+
+  <g opacity="0.75">
+    <path d="M124 334 C194 316 314 310 414 324 C440 328 452 340 450 354 L132 358 C118 358 114 348 124 334 Z" fill="none" stroke="#b96b84" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="278" y="346" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#a45570">mandíbula em repouso</text>
+  </g>
+
+  <g stroke="#b88057" stroke-width="1.5" stroke-dasharray="5 6">
+    <path d="M98 184 H448"/>
+    <path d="M128 306 H448"/>
+    <path d="M132 354 H448"/>
+  </g>
+
+  <g font-family="'Nunito Sans', Arial, sans-serif" font-size="13" font-weight="700">
+    <path d="M500 184 V354" stroke="#a45570" stroke-width="2" fill="none"/>
+    <path d="M494 192 L500 182 L506 192 M494 346 L500 356 L506 346" fill="none" stroke="#a45570" stroke-width="2"/>
+    <text x="500" y="174" text-anchor="middle" fill="#8b3d58">DVR</text>
+
+    <path d="M566 184 V306" stroke="#b88057" stroke-width="2" fill="none"/>
+    <path d="M560 192 L566 182 L572 192 M560 298 L566 308 L572 298" fill="none" stroke="#b88057" stroke-width="2"/>
+    <text x="566" y="174" text-anchor="middle" fill="#8a5a43">DVO</text>
+
+    <path d="M636 306 V354" stroke="#c45f7d" stroke-width="2" fill="none"/>
+    <path d="M630 314 L636 304 L642 314 M630 346 L636 356 L642 346" fill="none" stroke="#c45f7d" stroke-width="2"/>
+    <text x="636" y="294" text-anchor="middle" fill="#a4405f">EFL</text>
+  </g>
+
+  <g>
+    <rect x="68" y="382" width="584" height="40" rx="20" fill="#fff3f7" stroke="#f0ccd7"/>
+    <text x="360" y="407" text-anchor="middle" font-family="'Nunito Sans', Arial, sans-serif" font-size="13" fill="#8b4b61">DVR = DVO + EFL · o espaço funcional livre separa o repouso da oclusão</text>
+  </g>
+</svg>

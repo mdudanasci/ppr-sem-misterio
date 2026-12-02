@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Linha do tempo com seis etapas numeradas de um fluxo de confecção de prótese total</title>
+  <defs>
+    <linearGradient id="cartao" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffafb"/>
+      <stop offset="1" stop-color="#fdf0f4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="696" height="416" rx="30" fill="#fffafb" stroke="#f0d4de" stroke-width="2"/>
+  <path d="M12 80 H708" stroke="#f6e3e9" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#ad7c8d">FLUXO COM MOLDEIRA INDIVIDUAL</text>
+  <text x="678" y="52" text-anchor="end" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#c39eaa">ETAPAS 1–6</text>
+
+  <path d="M88 300 C130 240 175 205 220 205 C280 205 275 300 345 300 C405 300 410 205 470 205 C530 205 545 300 610 300 C635 300 650 285 660 260" fill="none" stroke="#e3b2c1" stroke-width="2.5" stroke-dasharray="8 7"/>
+
+  <g font-family="'Nunito Sans', Arial, sans-serif">
+    <g>
+      <circle cx="88" cy="300" r="17" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="88" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#7d3650">1</text>
+      <rect x="52" y="318" width="72" height="62" rx="14" fill="url(#cartao)" stroke="#efd2dc"/>
+      <path d="M70 334 C70 327 94 327 94 334 C94 348 88 356 82 356 C76 356 70 348 70 334 Z" fill="#f6c8d5" stroke="#c47f96" stroke-width="1.4"/>
+      <path d="M82 356 V364" stroke="#c47f96" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <g>
+      <circle cx="220" cy="205" r="17" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="220" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#7d3650">2</text>
+      <rect x="184" y="223" width="72" height="62" rx="14" fill="url(#cartao)" stroke="#efd2dc"/>
+      <path d="M202 238 C202 231 226 231 226 238 C226 252 220 260 214 260 C208 260 202 252 202 238 Z" fill="#f6c8d5" stroke="#c47f96" stroke-width="1.4"/>
+      <path d="M214 260 V270" stroke="#c47f96" stroke-width="2" stroke-linecap="round"/>
+      <path d="M231 248 C240 242 240 254 232 250 C225 247 229 240 236 244" fill="none" stroke="#d694a8" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <g>
+      <circle cx="345" cy="300" r="17" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="345" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#7d3650">3</text>
+      <rect x="309" y="318" width="72" height="62" rx="14" fill="url(#cartao)" stroke="#efd2dc"/>
+      <path d="M324 338 C324 328 330 324 345 324 C360 324 366 328 366 338 C366 352 360 360 345 364 C330 360 324 352 324 338 Z" fill="#f6c8d5" stroke="#c47f96" stroke-width="1.4"/>
+      <path d="M332 338 C332 332 336 330 345 330 C354 330 358 332 358 338 C358 348 352 354 345 357 C338 354 332 348 332 338 Z" fill="#fff8fa" stroke="#d694a8" stroke-width="1.1"/>
+    </g>
+
+    <g>
+      <circle cx="470" cy="205" r="17" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="470" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#7d3650">4</text>
+      <rect x="434" y="223" width="72" height="62" rx="14" fill="url(#cartao)" stroke="#efd2dc"/>
+      <path d="M450 248 H490 M450 258 H490 M450 268 H490" stroke="#c47f96" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M480 236 V278" stroke="#b96b84" stroke-width="2" stroke-linecap="round"/>
+      <path d="M476 240 L480 234 L484 240 M476 274 L480 280 L484 274" fill="none" stroke="#b96b84" stroke-width="1.5"/>
+    </g>
+
+    <g>
+      <circle cx="575" cy="300" r="17" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="575" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#7d3650">5</text>
+      <rect x="539" y="318" width="72" height="62" rx="14" fill="url(#cartao)" stroke="#efd2dc"/>
+      <g fill="#fffdfd" stroke="#c47f96" stroke-width="1.3">
+        <rect x="554" y="338" width="15" height="22" rx="4"/>
+        <rect x="573" y="334" width="15" height="26" rx="4"/>
+        <rect x="592" y="338" width="15" height="22" rx="4"/>
+      </g>
+      <path d="M552 364 H609" stroke="#d694a8" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <g>
+      <circle cx="660" cy="255" r="17" fill="#fff8fa" stroke="#b96b84" stroke-width="1.6"/>
+      <text x="660" y="261" text-anchor="middle" font-size="14" font-weight="700" fill="#7d3650">6</text>
+      <rect x="624" y="273" width="72" height="62" rx="14" fill="url(#cartao)" stroke="#efd2dc"/>
+      <path d="M639 293 C639 284 645 280 660 280 C675 280 681 284 681 293 C681 306 675 314 660 318 C645 314 639 306 639 293 Z" fill="#f6c8d5" stroke="#c47f96" stroke-width="1.4"/>
+      <path d="M649 290 C653 286 657 285 660 285 C663 285 667 286 671 290" fill="none" stroke="#fff8fa" stroke-width="1.4"/>
+      <path d="M680 280 L686 274 M688 286 L696 284" stroke="#b96b84" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <text x="42" y="408" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" fill="#b58b99">Ícones sem legenda: a numeração segue um fluxo possível, não uma regra única para todos os casos.</text>
+</svg>

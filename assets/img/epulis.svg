@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Esquema de pregas de tecido hiperplásico no vestíbulo junto à borda de uma prótese inferior</title>
+  <defs>
+    <linearGradient id="mucosa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe0e7"/>
+      <stop offset="1" stop-color="#efb4c4"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdfd"/>
+      <stop offset="1" stop-color="#f4dbe2"/>
+    </linearGradient>
+    <linearGradient id="dobra" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#f4b6c3"/>
+      <stop offset="0.55" stop-color="#e58ba2"/>
+      <stop offset="1" stop-color="#c9607b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="696" height="416" rx="30" fill="#fffafb" stroke="#f0d4de" stroke-width="2"/>
+  <path d="M12 80 H708" stroke="#f6e3e9" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#ad7c8d">VISTA ESQUEMÁTICA · VESTÍBULO INFERIOR</text>
+  <text x="678" y="52" text-anchor="end" font-family="'Nunito Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#c39eaa">ESQUEMA DIDÁTICO</text>
+
+  <path d="M40 150 C120 92 250 82 360 82 C470 82 600 92 680 150 L680 250 C600 212 470 200 360 200 C250 200 120 212 40 250 Z" fill="#fceff3"/>
+  <path d="M40 250 C120 212 250 200 360 200 C470 200 600 212 680 250 L680 330 C600 310 470 300 360 300 C250 300 120 310 40 330 Z" fill="url(#mucosa)"/>
+  <path d="M40 330 C120 310 250 300 360 300 C470 300 600 310 680 330 L680 390 C580 380 470 374 360 374 C250 374 140 380 40 390 Z" fill="#f8dde5"/>
+
+  <path d="M210 390 C215 340 260 314 360 314 C460 314 505 340 510 390 Z" fill="#f5c7d3" stroke="#dca0b1" stroke-width="1.5"/>
+  <path d="M255 390 C270 355 315 340 360 340 C405 340 450 355 465 390" fill="none" stroke="#e6b3c1" stroke-width="1.5"/>
+
+  <path d="M315 106 C309 180 306 244 316 290 C324 318 396 318 404 290 C414 244 411 180 405 106 Z" fill="url(#base)" stroke="#bc8296" stroke-width="2"/>
+  <path d="M333 116 C329 180 328 244 334 282" fill="none" stroke="#ead4db" stroke-width="2"/>
+  <path d="M388 116 C392 180 393 244 387 282" fill="none" stroke="#ead4db" stroke-width="2"/>
+  <path d="M306 286 C318 306 402 306 414 286" fill="none" stroke="#b3758b" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <g>
+    <path d="M244 228 C218 214 208 240 228 260 C242 274 262 276 278 264 C294 252 292 232 274 222 C264 216 254 220 244 228 Z" fill="url(#dobra)" stroke="#ad4e69" stroke-width="1.5"/>
+    <path d="M256 238 C246 236 240 246 248 254 C256 262 268 258 270 248" fill="none" stroke="#f8cdd7" stroke-width="2" opacity="0.85"/>
+    <path d="M250 288 C228 278 216 300 234 316 C250 330 276 330 292 316 C306 304 300 286 282 280 C270 276 260 280 250 288 Z" fill="url(#dobra)" stroke="#ad4e69" stroke-width="1.5"/>
+    <path d="M264 296 C252 294 246 304 254 312 C264 322 278 316 280 304" fill="none" stroke="#f8cdd7" stroke-width="2" opacity="0.85"/>
+    <path d="M446 244 C420 230 402 254 420 276 C436 294 466 296 486 280 C502 266 496 242 476 236 C464 232 454 236 446 244 Z" fill="url(#dobra)" stroke="#ad4e69" stroke-width="1.5"/>
+    <path d="M458 254 C446 252 440 264 450 272 C460 280 472 274 474 264" fill="none" stroke="#f8cdd7" stroke-width="2" opacity="0.85"/>
+  </g>
+
+  <g>
+    <path d="M422 208 C474 188 500 158 522 128" fill="none" stroke="#a45570" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <circle cx="422" cy="208" r="4.5" fill="#a45570"/>
+    <text x="528" y="120" font-family="'Nunito Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#7d3650">borda da prótese</text>
+    <text x="528" y="140" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">contato crônico com a mucosa</text>
+  </g>
+
+  <g>
+    <path d="M238 262 C190 268 166 292 146 316" fill="none" stroke="#a45570" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <circle cx="238" cy="262" r="4.5" fill="#a45570"/>
+    <text x="56" y="332" font-family="'Nunito Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#7d3650">pregas de tecido</text>
+    <text x="56" y="352" font-family="'Nunito Sans', Arial, sans-serif" font-size="12" fill="#9b6778">hiperplasia junto ao fundo de vestíbulo</text>
+  </g>
+
+  <text x="42" y="408" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" fill="#b58b99">Ilustração original para estudo · não representa um caso clínico real.</text>
+</svg>
