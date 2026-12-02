@@ -812,7 +812,7 @@ p { margin: 0 0 1em; }
 .plan-radio.selected { border-color: var(--green-3); background: var(--sage-soft); }
 .plan-radio input { margin-top: 2px; accent-color: var(--green-3); flex: 0 0 auto; }
 .plan-radio strong { display: block; font-size: 11px; color: var(--ink); }
-.plan-radio small { display: block; margin-top: 2px; font-size: 9px; line-height: 1.4; color: var(--ink-faint); }
+.plan-radio small { display: block; margin-top: 2px; font-size: 9px; line-height: 1.4; color: var(--ink-soft); }
 .planning-map-card { padding: 14px; border-radius: 13px; background: var(--paper); border: 1px solid var(--line-soft); margin: 10px 0; }
 .planning-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .planning-map-head h4 { font-size: 17px; }
@@ -913,7 +913,7 @@ p { margin: 0 0 1em; }
 .planning-result-copy p { margin: 0; font-size: 11px; color: var(--ink-faint); }
 .planning-result-arches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .planning-result-arches > div { padding: 10px; border-radius: 11px; background: var(--paper); border: 1px solid var(--line-soft); }
-.planning-result-arches h4 { font-size: 13px; margin-bottom: 2px; }
+.planning-result-arches h3 { font-size: 13px; margin-bottom: 2px; }
 .planning-result-arches .planning-arch-svg { height: 144px; }
 .planning-answer-summary { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 9px 0 13px; font-size: 10px; color: var(--ink-faint); }
 .planning-answer-summary strong { color: var(--ink); }
@@ -930,6 +930,7 @@ p { margin: 0 0 1em; }
 .planning-extra { margin: 3px 0 0; font-size: 9.5px; color: var(--terra-2); }
 .planning-feedback-text { margin: 4px 0 0; font-size: 9.5px; line-height: 1.5; color: var(--ink-faint); }
 .planning-ideal-result { margin-top: 13px; padding: 14px 16px; border-radius: 11px; background: var(--sage-soft); border: 1px solid #c6d9ca; }
+.planning-ideal-result .eyebrow { color: var(--terra-2); }
 .planning-ideal-result p { margin: 5px 0 0; font-size: 11.5px; line-height: 1.55; color: #315c4d; }
 .planning-result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .planning-ideal { margin-top: 16px; padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
