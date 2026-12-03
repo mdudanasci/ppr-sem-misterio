@@ -1121,6 +1121,8 @@ p { margin: 0 0 1em; }
 .pt-quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 22px; }
 .pt-exam-entry { margin-bottom: 16px; flex-wrap: wrap; }
 .planning-grid.mixed-exam-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.mixed-exam-level { margin-top: 26px; }
+.mixed-exam-level > h2 { margin-bottom: 12px; font-size: 26px; }
 .mixed-exam-card h2 { font-size: 23px; }
 .mixed-exam-card .planning-arch-svg { max-height: 162px; }
 .mixed-exam-pt { margin: 24px 0; }

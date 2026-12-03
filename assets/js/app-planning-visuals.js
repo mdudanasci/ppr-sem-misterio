@@ -297,7 +297,7 @@ function planningBaseGraphic(value, prefix) {
 }
 
 function renderPlanningComponent(field, value, c) {
-  if (!value || value === "nao_necessaria") return "";
+  if (!value || value === "nao_necessaria" || value === "anel" || value === "posteriores") return "";
   var prefix = "planning-visual-" + (++planningGraphicId);
   var connector = field === "connector";
   var art;

@@ -6,15 +6,22 @@ var PT_EXAM_WRITTEN_FIELDS = [
   { id: "artificialTeeth", label: "Dentes artificiais e oclusão", hint: "Indique quais dentes serão repostos e o que você avaliaria nos contatos oclusais." },
 ];
 
-var PT_TRUE_FALSE_MAP = Object.fromEntries(PT_TRUE_FALSE.map(function (item) { return [item.id, item]; }));
+var PT_ADVANCED_WRITTEN_FIELDS = [
+  { id: "retainersByTooth", label: "Retentores diretos por pilar", hint: "Identifique pelo número do dente que grampo usaria e como a ponta alcançaria a área retentiva." },
+  { id: "impressionTechnique", label: "Técnica e material de moldagem", hint: "Diga quando moldaria, o que registraria e qual material escolheria." },
+];
+
+var PT_TRUE_FALSE_MAP = Object.fromEntries(PT_TRUE_FALSE.concat(PT_ADVANCED_TRUE_FALSE).map(function (item) { return [item.id, item]; }));
 var PT_TRUE_FALSE_PREVIOUS_MAP = Object.fromEntries(PT_TRUE_FALSE_PREVIOUS.map(function (item) { return [item.id, item]; }));
-var PT_MIXED_EXAM_MAP = Object.fromEntries(PT_MIXED_EXAMS.map(function (exam) { return [exam.number, exam]; }));
-var PT_EXAM_PLANNING_CASES = Object.fromEntries(PT_MIXED_EXAMS.map(function (exam) {
-  var base = PLANNING_MAP[exam.caseId];
+var PT_ALL_MIXED_EXAMS = PT_MIXED_EXAMS.concat(PT_ADVANCED_EXAMS);
+var PT_MIXED_EXAM_MAP = Object.fromEntries(PT_ALL_MIXED_EXAMS.map(function (exam) { return [exam.number, exam]; }));
+var PT_EXAM_PLANNING_CASES = Object.fromEntries(PT_ALL_MIXED_EXAMS.map(function (exam) {
+  var base = exam.planning || PLANNING_MAP[exam.caseId];
   var c = Object.assign({}, base, {
     id: "simulado-" + exam.number,
     title: "Arcada " + exam.letter,
     examNumber: exam.number,
+    advancedExam: Boolean(exam.planning),
     findings: [],
     scenario: exam.scenario,
     missing: base.missing.filter(function (tooth) { return !tooth.endsWith("8"); }),
@@ -74,7 +81,7 @@ function mixedExamPTReview(exam, attempt) {
 }
 
 function renderMixedExamHub() {
-  var cards = PT_MIXED_EXAMS.map(function (exam) {
+  function examCard(exam) {
     var c = PT_EXAM_PLANNING_CASES["simulado-" + exam.number];
     var attempt = state.mixedExams[exam.number];
     var status = "Começar";
@@ -84,15 +91,23 @@ function renderMixedExamHub() {
       '<div class="planning-card-top"><span class="case-level">Simulado ' + exam.number + '</span><span class="chip">' + (c.arch === "upper" ? "Maxila" : "Mandíbula") + '</span></div>' +
       '<h2>' + esc(c.title) + '</h2><div class="planning-card-arch">' + renderPlanningArch(c, { compact: true }) + '</div>' +
       '<div class="planning-card-foot"><span>7 afirmações de V/F + planejamento</span><span class="section-link">' + status + icon("arrow") + '</span></div></a>';
-  }).join("");
+  }
+  function examSection(title, exams) {
+    return '<section class="mixed-exam-level"><h2>' + title + '</h2><div class="planning-grid mixed-exam-grid">' +
+      exams.map(examCard).join("") + '</div></section>';
+  }
   return '<a class="section-link" href="#/pt">' + icon("arrow-left") + 'Prótese total</a>' +
     pageHead("Prótese total e PPR", "Simulados de Reabilitação Oral", "Em cada prova, marque Verdadeiro ou Falso em 7 afirmações de Prótese Total e planeje uma arcada de PPR.", '<a class="btn secondary" href="#/pt/verdadeiro-falso">' + icon("book") + 'Banco de 60 V/F</a>') +
-    '<div class="planning-grid mixed-exam-grid">' + cards + '</div>';
+    examSection("Nível avançado", PT_ADVANCED_EXAMS) + examSection("Simulados 01 a 06", PT_MIXED_EXAMS);
 }
 
-function renderMixedExamWrittenFields(answers) {
+function mixedExamWrittenFields(exam) {
+  return exam.planning ? PT_EXAM_WRITTEN_FIELDS.concat(PT_ADVANCED_WRITTEN_FIELDS) : PT_EXAM_WRITTEN_FIELDS;
+}
+
+function renderMixedExamWrittenFields(c, answers) {
   return '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">5</span><div><h3>Detalhes do desenho</h3><p>Descreva como cada elemento será usado nesta arcada.</p></div></div>' +
-    PT_EXAM_WRITTEN_FIELDS.map(function (field) {
+    mixedExamWrittenFields(PT_MIXED_EXAM_MAP[c.examNumber]).map(function (field) {
       return '<div class="planning-field mixed-written-field"><label for="plan-' + field.id + '">' + esc(field.label) + '</label>' +
         '<textarea id="plan-' + field.id + '" data-plan-field="' + field.id + '" rows="2" aria-describedby="plan-hint-' + field.id + '">' + esc(answers[field.id] || "") + '</textarea>' +
         '<small id="plan-hint-' + field.id + '">' + esc(field.hint) + '</small></div>';
@@ -136,13 +151,13 @@ function renderMixedExamPage(number) {
   }
   var planning = attempt.submitted
     ? '<section class="mixed-exam-planning-review"><h2>Parte 2 · ' + esc(c.title) + '</h2>' + renderPlanningResult(c, result, attempt.planning) +
-      '<div class="planning-ideal"><h3>Compare os detalhes do desenho</h3><p>Use as referências abaixo para revisar as respostas descritivas.</p>' + PT_EXAM_WRITTEN_FIELDS.map(function (field, index) {
+      '<div class="planning-ideal"><h3>Compare os detalhes do desenho</h3><p>Use as referências abaixo para revisar as respostas descritivas.</p>' + mixedExamWrittenFields(exam).map(function (field, index) {
         return '<div class="mixed-written-review"><h4>' + esc(field.label) + '</h4><p><strong>Sua resposta</strong> ' + esc(attempt.planning[field.id]) +
           '</p><p><strong>Referência</strong> ' + esc(exam.written[index]) + '</p></div>';
       }).join("") + '</div></section>'
     : renderPlanningCasePage(c.id, attempt.planning);
   return '<a class="section-link" href="#/pt/simulados">' + icon("arrow-left") + 'Todos os simulados</a>' +
-    pageHead("Reabilitação Oral", "Simulado " + number, "Sete afirmações de verdadeiro ou falso e a " + c.title.toLowerCase() + " para classificar e planejar. Desconsidere os terceiros molares.") +
+    pageHead(c.advancedExam ? "Reabilitação Oral · Nível avançado" : "Reabilitação Oral", "Simulado " + number, "Sete afirmações de verdadeiro ou falso e a " + c.title.toLowerCase() + " para classificar e planejar. Desconsidere os terceiros molares.") +
     correction + renderMixedExamPT(exam, attempt, review) + planning;
 }
 
@@ -186,7 +201,7 @@ function submitMixedExam(number) {
     if (next) next.focus();
     return;
   }
-  var blank = PT_EXAM_WRITTEN_FIELDS.find(function (field) { return !(answers[field.id] || "").trim(); });
+  var blank = mixedExamWrittenFields(exam).find(function (field) { return !(answers[field.id] || "").trim(); });
   if (blank) {
     toast("Preencha o campo " + blank.label.toLowerCase() + " antes de entregar.");
     document.getElementById("plan-" + blank.id).focus();

@@ -81,8 +81,8 @@ function renderPlanningCasePage(id, draft) {
   var saved = state.planning && state.planning[c.id];
   var result = planningSession.result;
   var connectorOptions = planningConnectorOptions(c);
-  var directOptions = PLANNING_OPTIONS.direct;
-  var indirectOptions = PLANNING_OPTIONS.indirect;
+  var directOptions = PLANNING_OPTIONS.direct.filter(function (option) { return c.advancedExam || option.v !== "anel"; });
+  var indirectOptions = PLANNING_OPTIONS.indirect.filter(function (option) { return c.advancedExam || option.v !== "posteriores"; });
 
   function selectField(field, label, options, current, hint) {
     var preview = "";
@@ -130,12 +130,12 @@ function renderPlanningCasePage(id, draft) {
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">3</span><div><h3>Conexão e retenção</h3><p>Selecione uma opção para ver o formato do componente.</p></div></div><div class="planning-field-grid">' +
     selectField("connector", "Conector maior", connectorOptions, answers.connector, c.arch === "upper" ? "Considere tórus, rafe e cobertura palatina." : "Considere altura do assoalho e gengiva.") +
     selectField("direct", "Retenção direta principal", directOptions, answers.direct, isExam ? "" : (c.expected.kennedy === "I" || c.expected.kennedy === "II" ? "Foco no pilar terminal da extremidade livre." : "Foco nos pilares adjacentes ao espaço.")) +
-    selectField("indirect", "Retenção indireta", indirectOptions, answers.indirect, "Se houver extremidade livre, ela precisa controlar a rotação.") +
+    selectField("indirect", "Retenção indireta", indirectOptions, answers.indirect, "Considere se a base pode girar e se afastar do rebordo.") +
     '</div></section>' +
 
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">4</span><div><h3>Base e moldagem</h3><p>O material e o registro precisam acompanhar o tipo de suporte.</p></div></div><div class="planning-subhead">Base da prótese</div>' + radioField("base", PLANNING_OPTIONS.base) + '<div class="planning-subhead">Moldagem final</div>' + radioField("impression", PLANNING_OPTIONS.impression) + '</section>' +
 
-    (isExam ? renderMixedExamWrittenFields(answers) :
+    (isExam ? renderMixedExamWrittenFields(c, answers) :
       '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">5</span><div><h3>Justificativa</h3><p>Opcional, mas é o que treina a sua fala na prova.</p></div></div><div class="planning-field"><label for="plan-justification">Por que esse desenho?</label><textarea id="plan-justification" data-plan-field="justification" rows="4" placeholder="Ex.: Classe I, extremidade livre, apoio mesial e RPI para reduzir alavanca...">' + esc(answers.justification || "") + '</textarea></div></section>') +
 
     '<div class="planning-actions">' + (isExam
@@ -207,7 +207,7 @@ function renderPlanningResult(c, result, examAnswers) {
     '<div class="planning-result-arches"><div><h3>Seus pilares</h3>' + renderPlanningArch(c, { selected: answers.abutments, compact: true, interactive: false }) + '</div><div><h3>Pilares esperados</h3>' + renderPlanningArch(c, { selected: c.expected.abutments, expected: c.expected.abutments, compact: true, interactive: false }) + '</div></div>' +
     '<div class="planning-answer-summary"><span>Apoios esperados: <strong>' + planningFormatTeeth(c.expected.rests, c.arch) + '</strong></span><span>Apoios selecionados: <strong>' + planningFormatTeeth(answers.rests, c.arch) + '</strong></span></div>' +
     '<div class="planning-result-items">' + items + '</div>' +
-    '<div class="planning-ideal-result"><span class="eyebrow">Plano ideal</span><p>' + esc(c.ideal) + '</p></div>' +
+    '<div class="planning-ideal-result"><span class="eyebrow">' + (c.advancedExam ? "Plano de referência" : "Plano ideal") + '</span><p>' + esc(c.ideal) + '</p></div>' +
     (examAnswers ? "" : '<div class="planning-result-actions"><button class="btn" data-action="reset-planning">' + icon("refresh") + 'Tentar novamente</button><button class="btn secondary" data-action="show-planning-gabarito">' + icon("eye") + 'Ver gabarito</button><a class="btn ghost" href="#/planejamento">Voltar aos casos</a></div>') + '</section>';
 }
 function correctPlanning() {

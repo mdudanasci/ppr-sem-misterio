@@ -31,6 +31,7 @@ window.PLANNING_OPTIONS = {
   ],
   direct: [
     { v: "circunferencial", l: "Grampo circunferencial" },
+    { v: "anel", l: "Grampo em anel" },
     { v: "barra_i", l: "Grampo de barra (I/T)" },
     { v: "rpi", l: "RPI" },
     { v: "rpa", l: "RPA" },
@@ -41,6 +42,7 @@ window.PLANNING_OPTIONS = {
     { v: "primeiros_premolares", l: "Apoios auxiliares nos primeiros pré-molares" },
     { v: "caninos", l: "Apoios nos caninos" },
     { v: "incisivos", l: "Apoios nos incisivos" },
+    { v: "posteriores", l: "Apoios auxiliares nos dentes posteriores" },
     { v: "nao_necessaria", l: "Não é necessária" },
   ],
   base: [
