@@ -133,4 +133,79 @@ window.PPR_FLASHCARDS = [
   { id: "ppr-fc-143", deck: "PPR", moduleId: "cola", topic: "Cola final", front: "Qual a tríade da Classe III?", back: "Apoios, grampos e conector rígido; sem retenção indireta obrigatória.", source: "Síntese" },
   { id: "ppr-fc-144", deck: "PPR", moduleId: "cola", topic: "Cola final", front: "Qual a diferença entre suporte, retenção e estabilidade?", back: "Suporte resiste à intrusão; retenção resiste à remoção; estabilidade resiste ao deslizamento horizontal.", source: "Síntese" },
   { id: "ppr-fc-145", deck: "PPR", moduleId: "cola", topic: "Cola final", front: "Qual o erro mais comum em planejamento de PPR?", back: "Escolher o grampo antes de definir o suporte e a linha de fulcro.", source: "Síntese" },
-];
+].concat([
+  {
+    connector: "barra_lingual", arch: "lower", answer: "Barra lingual",
+    front: "Mandíbula com pelo menos 8 mm de espaço funcional e sem necessidade de contato estabilizador nos dentes anteriores. Qual é a primeira opção?",
+    reason: "O espaço acomoda cerca de 4 mm de afastamento da gengiva e 4 mm de altura da barra, deixando as faces linguais dos dentes livres.",
+  },
+  {
+    connector: "placa_lingual", arch: "lower", answer: "Placa lingual",
+    front: "O assoalho bucal deixa pouco espaço para uma barra convencional. Os dentes anteriores também precisam de estabilização. Qual conector considerar?",
+    reason: "A placa sobe pelas faces linguais dos dentes e pode ajudar a estabilizá-los. Planeje apoios e confira as condições de higiene.",
+  },
+  {
+    connector: "barra_sublingual", arch: "lower", answer: "Barra sublingual",
+    front: "Falta altura para a barra convencional. É desejável deixar as margens gengivais livres, e há espaço mais baixo e posterior, sem interferência do freio ou do assoalho em movimento. Qual opção considerar?",
+    reason: "A barra sublingual ocupa uma posição mais baixa e posterior. Freio alto, tórus interferente ou elevação do assoalho podem inviabilizar o desenho.",
+  },
+  {
+    connector: "barra_dupla", arch: "lower", answer: "Barra lingual + grampo contínuo",
+    front: "Há espaço para uma barra abaixo da gengiva e é desejável contato nos cíngulos. Uma placa inteira exigiria muito bloqueio interproximal. Qual desenho mantém as duas barras?",
+    reason: "A barra inferior faz a união e o grampo contínuo contata os dentes anteriores. Confira os apoios nas extremidades e o espaço para limpeza.",
+  },
+  {
+    connector: "grampo_continuo", arch: "lower", answer: "Grampo contínuo (barra de cíngulo)",
+    front: "O alinhamento dos dentes anteriores exigiria muito bloqueio para uma placa lingual. Quer-se uma faixa estreita apoiada nos cíngulos, sem uma segunda barra abaixo. Qual é o desenho?",
+    reason: "O grampo contínuo pode ser usado isoladamente em casos selecionados, com apoios nas extremidades. Confira a inclinação dos dentes e a exposição de metal nos diastemas.",
+  },
+  {
+    connector: "barra_vestibular", arch: "lower", answer: "Barra vestibular",
+    front: "Um tórus lingual volumoso impede a passagem de um conector pelo lado da língua, e existe espaço no vestíbulo. Qual alternativa excepcional avaliar?",
+    reason: "A barra vestibular percorre o lado externo da arcada. A posição exige avaliação do vestíbulo, do freio e do impacto na estética.",
+  },
+  {
+    connector: "swing_lock", arch: "lower", answer: "Swing-Lock",
+    front: "Faltam pilares estratégicos e os grampos convencionais teriam retenção limitada. Há espaço no vestíbulo e boa higiene. Qual desenho usa os dentes remanescentes em conjunto, com dobradiça e trava?",
+    reason: "A barra vestibular articulada usa vários dentes para retenção e estabilidade. É uma alternativa selecionada que exige espaço para a barra, higiene e capacidade de operar a trava.",
+  },
+  {
+    connector: "cinta_simples", arch: "upper", answer: "Cinta palatina simples",
+    front: "Maxila Classe III com dois vãos posteriores curtos, entre pilares, e bom suporte dentário. Qual conector largo e fino costuma ser a primeira opção?",
+    reason: "Uma faixa palatina larga e fina une as áreas dentossuportadas com rigidez e distribui a carga sem criar o volume de uma barra estreita.",
+  },
+  {
+    connector: "cinta_ap", arch: "upper", answer: "Cinta palatina anteroposterior",
+    front: "Maxila Classe II com vão longo e bons pilares. É preciso unir os lados com rigidez, mantendo uma abertura central. Há espaço no palato duro para duas faixas largas. Qual conector escolher?",
+    reason: "As cintas anterior e posterior formam um contorno fechado e rígido. A posterior deve ter pelo menos 8 mm de largura e ficar no palato duro.",
+  },
+  {
+    connector: "placa_palatina", arch: "upper", answer: "Placa palatina",
+    front: "Maxila Classe I com poucos dentes posteriores remanescentes, suporte dentário limitado e rebordos muito reabsorvidos. Qual conector amplia o apoio no palato?",
+    reason: "A cobertura ampla distribui carga por uma área maior do palato duro. Avalie as regiões proeminentes antes de definir a extensão.",
+  },
+  {
+    connector: "conector_u", arch: "upper", answer: "Conector palatino em U (ferradura)",
+    front: "Um tórus palatino inoperável chega à junção do palato duro com o mole e impede tanto a faixa posterior quanto a cobertura ampla. Qual conector pode contorná-lo?",
+    reason: "A ferradura fica aberta atrás e contorna o tórus. É uma indicação de exceção, pois tem menos rigidez que um desenho anteroposterior fechado.",
+  },
+  {
+    connector: "barra_palatina_simples", arch: "upper", answer: "Barra palatina simples",
+    front: "Em um caso dentossuportado com vãos curtos, pensa-se em atravessar o palato com uma única barra estreita. Em que condição esse desenho é aceitável?",
+    reason: "Considere a barra apenas se ela unir as áreas com rigidez sem ficar volumosa a ponto de incomodar a língua. A cinta simples costuma ser mais adequada para vãos curtos.",
+  },
+  {
+    connector: "barra_palatina_ap", arch: "upper", answer: "Barra palatina anteroposterior",
+    front: "Quer-se deixar o centro do palato livre com duas travessas estreitas. Qual conector é esse e o que pode limitar a indicação?",
+    reason: "As barras são estreitas e podem precisar de maior espessura para atingir a rigidez necessária. Confira o espaço para a língua. Quando há espaço para faixas largas e finas, considere a cinta anteroposterior.",
+  },
+].map(function (card) {
+  return Object.assign({
+    id: "ppr-fc-conector-" + card.connector,
+    deck: "PPR",
+    moduleId: "conectores",
+    topic: card.arch === "upper" ? "Conectores maiores · Maxila" : "Conectores maiores · Mandíbula",
+    back: card.answer + ". " + card.reason,
+    source: "McCracken, 12ª ed., cap. 5",
+  }, card);
+}));

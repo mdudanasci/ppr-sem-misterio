@@ -28,7 +28,7 @@ Para atualizar depois de editar, use o **`publicar.ps1`**.
 |---|---|
 | **Planejamento** | 6 arcadas interativas para montar a PPR e receber correção item por item, com mapa de dentes, nota e gabarito comentado |
 | **Resumos** | 15 módulos de PPR + 10 capítulos de PT, com pontos-chave, tabelas, diagramas e pegadinhas de prova |
-| **Flashcards** | 196 cartões (104 de PPR + 92 de PT), com repetição espaçada e filtros por módulo |
+| **Flashcards** | 209 cartões (117 de PPR + 92 de PT), com repetição espaçada e filtros por módulo |
 | **Questões** | 158 questões comentadas (97 de PPR + 61 de PT), em treino ou simulado cronometrado |
 | **Casos clínicos** | 12 casos no estilo PPR Challenge, com raciocínio esperado para cada pergunta |
 | **Prótese Total** | Hub de revisão com resumão do Telles, 92 flashcards, 61 questões e 4 casos discursivos |

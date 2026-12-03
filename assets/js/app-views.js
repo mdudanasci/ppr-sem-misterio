@@ -133,6 +133,20 @@ function moduleCardHTML(m, featured) {
 }
 
 /* ---------------- module detail ---------------- */
+function renderConnectorFlashcards() {
+  var cards = moduleCards("conectores").filter(function (card) { return card.connector; });
+  return ["lower", "upper"].map(function (arch) {
+    var title = arch === "lower" ? "Mandíbula" : "Maxila";
+    var items = cards.filter(function (card) { return card.arch === arch; }).map(function (card) {
+      return '<details class="connector-flashcard"><summary><span>' + esc(card.front) + '</span>' + icon("chevron-down") + '</summary>' +
+        '<div class="connector-flashcard-answer"><div><strong>' + esc(card.answer) + '</strong><p>' + esc(card.reason) + '</p></div>' +
+        '<div class="connector-flashcard-art">' + summaryConnectorFigure(arch, card.connector, card.answer + " em vista oclusal") +
+        '</div></div></details>';
+    }).join("");
+    return '<div class="connector-flashcard-group"><h3 class="h3">' + title + '</h3>' + items + '</div>';
+  }).join("") + '<p class="table-note">Baseado em McCracken, 12ª ed., cap. 5.</p>';
+}
+
 function renderModulePage(id) {
   var m = MODULE_MAP[id];
   if (!m) return emptyPage("Módulo não encontrado", "Volte para a lista de resumos.", "#/resumos");

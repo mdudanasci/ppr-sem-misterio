@@ -995,6 +995,14 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
           },
         ],
       },
+      {
+        id: "flashcards-conectores",
+        title: "Flashcards · quando usar cada conector maior",
+        blocks: [
+          { type: "p", text: "Leia a situação, diga qual conector você escolheria e por quê. Abra o cartão para ver a resposta e o desenho." },
+          { type: "connector-flashcards" },
+        ],
+      },
     ],
     keyPoints: [
       "Conector maior: une, distribui e estabiliza; precisa ser rígido.",

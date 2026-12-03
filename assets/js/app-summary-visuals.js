@@ -303,6 +303,22 @@ function summarySwingLockGraphic(id, open) {
     (open ? summaryArrow("M308 157 Q310 115 288 91", id) : summaryPin(44, 189, 1) + summaryPin(316, 189, 2));
 }
 
+function summaryConnectorFigure(arch, connector, label) {
+  if (connector === "barra_dupla" || connector === "grampo_continuo") {
+    return summarySvg("24 16 312 250", label, function (id) {
+      return summaryCingulumConnector(id, connector === "barra_dupla");
+    });
+  }
+  if (connector === "swing_lock") {
+    return summarySvg("22 16 316 250", label, function (id) {
+      return summarySwingLockGraphic(id, false);
+    });
+  }
+  return summarySvg("24 16 312 270", label, function (id) {
+    return planningConnectorGraphic(arch, connector, id);
+  });
+}
+
 function summaryConnectorGallery(arch, rules) {
   var panels = arch === "upper" ? [
     ["barra_palatina_simples", "Uma barra estreita atravessa o palato. Seu perfil em meia oval dá espessura à região central.", "Barra palatina simples"],
@@ -319,18 +335,14 @@ function summaryConnectorGallery(arch, rules) {
   ];
   var plates = panels.map(function (panel) {
     var title = panel[2] || planningConnectorLabel({ arch: arch }, panel[0]);
-    return summaryPlate(title, summarySvg("24 16 312 270", title + ". " + panel[1], function (id) {
-      return planningConnectorGraphic(arch, panel[0], id);
-    }), panel[1], rules[panel[0]]);
+    return summaryPlate(title, summaryConnectorFigure(arch, panel[0], title + ". " + panel[1]), panel[1], rules[panel[0]]);
   });
   if (arch === "lower") {
     [
       ["Barra lingual + grampo contínuo", "A barra inferior fica abaixo da gengiva. A superior acompanha os cíngulos dos dentes anteriores.", "barra_dupla"],
       ["Grampo contínuo", "Uma faixa metálica passa pelos cíngulos, na face interna dos dentes anteriores.", "grampo_continuo"],
-    ].forEach(function (panel, index) {
-      plates.push(summaryPlate(panel[0], summarySvg("24 16 312 250", panel[0] + ". " + panel[1], function (id) {
-        return summaryCingulumConnector(id, index === 0);
-      }), panel[1], rules[panel[2]]));
+    ].forEach(function (panel) {
+      plates.push(summaryPlate(panel[0], summaryConnectorFigure(arch, panel[2], panel[0] + ". " + panel[1]), panel[1], rules[panel[2]]));
     });
     [
       ["Swing-Lock fechado", "A barra móvel fica do lado do lábio. A figura marca a dobradiça (1) e a trava (2).", "swing_lock"],

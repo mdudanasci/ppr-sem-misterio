@@ -222,6 +222,7 @@ function renderBlocks(blocks) {
       case "compare": return renderCompare(b);
       case "steps": return renderSteps(b);
       case "diagram": return renderDiagramBlock(b);
+      case "connector-flashcards": return renderConnectorFlashcards();
       case "summary-image": return renderSummaryImage(b);
       case "kv": return renderKV(b);
       case "quote": return '<blockquote class="quote-block">' + esc(b.text) + (b.cite ? "<cite>" + esc(b.cite) + "</cite>" : "") + "</blockquote>";
