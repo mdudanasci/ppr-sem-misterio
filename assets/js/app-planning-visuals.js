@@ -164,6 +164,7 @@ function planningEdentulousGraphic(positions, missing, prefix) {
 function renderPlanningArch(c, opts) {
   var arch = c.arch;
   var missing = c.missing;
+  var showNumbers = opts.showNumbers !== false;
   var selected = opts.selected || [];
   var expected = opts.expected || [];
   var interactive = Boolean(opts.interactive);
@@ -180,10 +181,10 @@ function renderPlanningArch(c, opts) {
   }
   var prefix = "planning-visual-" + (++planningGraphicId);
   var title = arch === "upper" ? "Arcada superior" : "Arcada inferior";
-  var description = title + ". Dentes ausentes: " + (missing.join(", ") || "nenhum");
+  var description = showNumbers ? title + ". Dentes ausentes: " + (missing.join(", ") || "nenhum") : title + " esquemática";
   if (c.torus) description += ". Tórus palatino";
   if (inclined) description += ". Dente " + inclined.id + " inclinado";
-  if (!interactive && selected.length) description += ". Dentes destacados: " + selected.join(", ");
+  if (!interactive && showNumbers && selected.length) description += ". Dentes destacados: " + selected.join(", ");
   var teeth = positions.map(function (point) {
     var id = point.id;
     var isMissing = missing.indexOf(id) >= 0;
@@ -192,17 +193,18 @@ function renderPlanningArch(c, opts) {
       (isSelected ? " selected" : "") + (expected.indexOf(id) >= 0 ? " expected" : "");
     var attrs = interactive && !isMissing ? ' data-action="toggle-' + action + '" data-tooth="' + id +
       '" tabindex="0" role="button" aria-label="Dente ' + id + '" aria-pressed="' + isSelected + '"' : "";
+    var number = showNumbers ? '<text aria-hidden="true" class="arch-tooth-number" x="' + point.x + '" y="' + point.y + '">' + id + '</text>' : "";
     var form = PLANNING_CROWNS[point.type];
     var transform = "translate(" + point.x + " " + point.y + ") rotate(" + point.angle + ") scale(" + point.scale + ")";
     if (isMissing) {
-      return '<g class="' + cls + '" aria-hidden="true"><text class="arch-tooth-number" x="' + point.x + '" y="' + point.y + '">' + id + '</text></g>';
+      return number ? '<g class="' + cls + '" aria-hidden="true">' + number + '</g>' : "";
     }
     return '<g class="' + cls + '"' + attrs + '><g transform="' + transform + '">' +
       '<ellipse class="arch-tooth-target" cx="0" cy="0" rx="15" ry="17"/>' +
       planningCrownGraphic(point.type, prefix) + '<path class="arch-tooth-selection" d="' + form.outline + '"/>' +
       '<path class="arch-tooth-expected" d="' + form.outline + '" transform="scale(1.12)"/>' +
       (action === "rest" ? '<g class="arch-selected-rest" transform="scale(' + point.side + ' 1)">' + planningRestGraphic(prefix, Number(id[1]) <= 3) + '</g>' : "") +
-      '</g><text aria-hidden="true" class="arch-tooth-number" x="' + point.x + '" y="' + point.y + '">' + id + '</text></g>';
+      '</g>' + number + '</g>';
   }).join("");
   return '<figure class="planning-arch ' + (opts.compact ? "compact" : "") + '">' +
     '<svg viewBox="24 14 312 ' + (arch === "upper" ? "272" : "253") + '" class="planning-arch-svg ' + (interactive ? "interactive" : "static") +

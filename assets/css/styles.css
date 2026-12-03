@@ -756,6 +756,20 @@ p { margin: 0 0 1em; }
 .case-findings span { padding: 5px 9px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.07); font-size: 9.5px; color: rgba(255, 253, 247, 0.78); }
 .case-scenario { padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); margin-bottom: 18px; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
 .case-scenario strong { display: block; margin-bottom: 6px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terra); }
+.case-intake { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 14px; margin-bottom: 18px; }
+.case-intake .case-scenario { margin-bottom: 0; }
+.case-arch { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.case-arch h2 { margin: 0; font-size: 22px; line-height: 1.15; }
+.case-arch-view { margin: 3px 0 10px; color: var(--ink-soft); font-size: 12px; }
+.case-arch .planning-arch { padding: 6px; border-radius: 10px; background: var(--paper); }
+.case-arch .planning-arch-svg { max-height: 265px; }
+.case-arch-orientation { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0 8px; color: var(--ink-soft); font-size: 10px; }
+.case-arch-caption { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.case-detail > .summary-diagram { margin: 0 0 18px; }
+.case-detail > .summary-diagram > svg { width: min(100%, 330px); height: auto; margin: 0 auto; }
+@media (max-width: 620px) {
+  .case-intake { grid-template-columns: minmax(0, 1fr); }
+}
 .case-question { padding: 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); margin-bottom: 12px; }
 .case-question h3 { display: flex; gap: 10px; font-size: 20px; line-height: 1.25; margin-bottom: 10px; }
 .case-question h3 span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-family: var(--sans); font-size: 10px; font-weight: 800; flex: 0 0 auto; }

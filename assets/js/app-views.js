@@ -188,15 +188,33 @@ function renderCasesPage() {
     '<div class="module-toolbar"><div class="deck-tabs"><button data-action="case-filter" data-deck="all" class="' + (caseFilter === "all" ? "active" : "") + '">Todos</button><button data-action="case-filter" data-deck="PPR" class="' + (caseFilter === "PPR" ? "active" : "") + '">PPR</button><button data-action="case-filter" data-deck="PT" class="' + (caseFilter === "PT" ? "active" : "") + '">PT</button></div><span class="chip">' + list.length + ' casos</span></div>' +
     '<div class="case-grid">' + list.map(caseCardHTML).join("") + '</div>';
 }
+
+function renderClinicalArch(illustration) {
+  var title = illustration.arch === "upper" ? "Arcada superior" : "Arcada inferior";
+  var omitTeeth = planningToothList(illustration.arch).filter(function (tooth) {
+    return tooth.endsWith("8") && tooth !== illustration.thirdMolar;
+  });
+  return '<div class="case-arch"><h2>' + title + '</h2>' +
+    '<p class="case-arch-view">' + (illustration.schematic ? "Esquema em vista oclusal" : "Vista oclusal") + '</p>' +
+    renderPlanningArch(illustration, { compact: true, omitTeeth: omitTeeth, selected: illustration.highlight, showNumbers: !illustration.schematic }) +
+    '<div class="case-arch-orientation"><span>Direita do paciente</span><span>Esquerda do paciente</span></div>' +
+    '<div class="planning-legend"><span class="lg-present">Presente</span><span class="lg-missing">Ausente</span>' +
+    (illustration.highlight ? '<span class="lg-selected">Destaque do caso</span>' : '') + '</div>' +
+    '<p class="case-arch-caption">' + esc(illustration.caption) + '</p></div>';
+}
+
 function renderCasePage(id) {
   var c = CASE_MAP[id];
   if (!c) return emptyPage("Caso não encontrado", "Volte para a lista de casos.", "#/casos");
+  var scenario = '<div class="case-scenario"><strong>Cenário clínico</strong>' + esc(c.scenario) + '</div>';
+  if (c.archIllustration) scenario = '<div class="case-intake">' + scenario + renderClinicalArch(c.archIllustration) + '</div>';
+  if (c.caseDiagram) scenario += renderDiagramBlock(c.caseDiagram);
   var questions = c.questions.map(function (q, i) {
     return '<div class="case-question"><h3><span>' + (i + 1) + '</span>' + esc(q.q) + '</h3><button class="case-reveal" data-action="reveal-case" data-index="' + i + '">' + icon("eye") + 'Mostrar raciocínio esperado</button><div class="case-answer" id="case-answer-' + i + '"><ul>' + q.answer.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></div></div>";
   }).join("");
   return '<div class="case-detail"><a class="section-link" href="#/casos" style="margin-bottom:12px">' + icon("arrow-left") + 'Todos os casos</a>' +
     '<div class="case-hero"><div class="eyebrow">' + esc(c.deck) + ' · ' + esc(c.level) + '</div><h1>' + esc(c.title) + '</h1><p>' + esc(c.summary) + '</p><div class="case-findings">' + (c.findings || []).map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + '</div></div>' +
-    '<div class="case-scenario"><strong>Cenário clínico</strong>' + esc(c.scenario) + '</div>' + questions +
+    scenario + questions +
     '<div class="case-learning"><strong>O que este caso ensina</strong><p>' + esc(c.keyLearning) + '</p></div>' +
     '<div class="end-card" style="margin-top:18px"><div><h3>Finalizou o raciocínio?</h3><p>Marque como feito e volte depois para revisar.</p></div><div class="end-actions"><button class="btn ' + (state.casesDone[c.id] ? "secondary" : "") + '" data-action="toggle-case-done" data-id="' + c.id + '">' + icon("check") + (state.casesDone[c.id] ? "Feito" : "Marcar como feito") + '</button><a class="btn secondary" href="#/casos">Outros casos</a></div></div></div>';
 }

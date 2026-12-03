@@ -687,17 +687,21 @@ function summaryOcclusalCheck() {
   ]);
 }
 
+function summaryCompleteDenture() {
+  return summarySvg("24 16 312 270", "Prótese total superior com base de resina e dentes artificiais", function (id) {
+    return '<path class="arch-tissue-shadow" d="' + PLANNING_TISSUE.upper.outline + '" transform="translate(0 5)"/>' +
+      '<path d="' + PLANNING_TISSUE.upper.outline + '" fill="' + planningPaint(id, "acrylic") + '" stroke="#93435b" stroke-width="2"/>' +
+      '<path d="' + PLANNING_TISSUE.upper.border + '" class="summary-glint"/>' +
+      summaryPositions("upper").map(function (point) { return summaryCrown(point, id); }).join("");
+  });
+}
+
 function summaryPprVsPt() {
   return summaryPlates([
     summaryPlate("Prótese parcial removível", summarySvg("24 16 312 250", "Mandíbula parcialmente desdentada restaurada por uma PPR bilateral", function (id) {
       return summaryFramework(id, false);
     }), "Repõe dentes ausentes em uma arcada que ainda tem dentes naturais."),
-    summaryPlate("Prótese total", summarySvg("24 16 312 270", "Prótese total superior com base de resina e todos os dentes artificiais", function (id) {
-      return '<path class="arch-tissue-shadow" d="' + PLANNING_TISSUE.upper.outline + '" transform="translate(0 5)"/>' +
-        '<path d="' + PLANNING_TISSUE.upper.outline + '" fill="' + planningPaint(id, "acrylic") + '" stroke="#93435b" stroke-width="2"/>' +
-        '<path d="' + PLANNING_TISSUE.upper.border + '" class="summary-glint"/>' +
-        summaryPositions("upper").map(function (point) { return summaryCrown(point, id); }).join("");
-    }), "Repõe toda a dentição da arcada. Na prótese total convencional, a base se apoia nos tecidos do rebordo."),
+    summaryPlate("Prótese total", summaryCompleteDenture(), "Repõe toda a dentição da arcada. Na prótese total convencional, a base se apoia nos tecidos do rebordo."),
   ]);
 }
 
@@ -813,6 +817,7 @@ var SUMMARY_DIAGRAMS = {
   "pressure-indicator": summaryPressureIndicator,
   "occlusal-check": summaryOcclusalCheck,
   "ppr-vs-pt": summaryPprVsPt,
+  "pt-denture": summaryCompleteDenture,
   "pt-maxilla": function () { return summaryEdentulous("upper"); },
   "pt-mandible": function () { return summaryEdentulous("lower"); },
   "wax-rims": summaryWaxRims,

@@ -7,6 +7,11 @@ window.PPR_CASES = [
     summary: "Planejar uma PPR inferior em paciente com perda bilateral posterior, caninos e pré-molares presentes.",
     scenario:
       "Paciente de 58 anos, edentado posterior bilateral inferior (36, 37, 46 e 47 ausentes). Caninos e pré-molares hígidos, com bom periodonto. Rebordo posterior com reabsorção moderada. Paciente quer mastigar melhor e não quer implantes.",
+    archIllustration: {
+      arch: "lower",
+      missing: ["36", "37", "46", "47"],
+      caption: "As duas áreas posteriores em terracota correspondem aos dentes 36, 37, 46 e 47 ausentes.",
+    },
     findings: ["Classe I de Kennedy", "Extremidades livres bilaterais", "Suporte dentomucosossuportado", "Caninos e pré-molares como pilares"],
     questions: [
       {
@@ -59,12 +64,19 @@ window.PPR_CASES = [
   },
   {
     id: "caso-classe-ii-molar",
-    title: "Classe II com molar inclinado",
+    title: "Classe II com pré-molar inclinado",
     level: "Avançado",
-    summary: "Extremidade livre unilateral e um molar terminal inclinado para mesial complicam o eixo e o apoio.",
+    summary: "Extremidade livre unilateral e um pré-molar terminal inclinado para mesial complicam o eixo e o apoio.",
     scenario:
-      "Paciente com ausência de 46 e 47; 45 presente, mas inclinado para mesial. 36 e 37 presentes. O molar 45 tem coroa clínica curta e restauração extensa. A paciente quer evitar implantes.",
-    findings: ["Classe II", "Molar inclinado", "Coroa curta", "Extremidade livre unilateral"],
+      "Paciente com ausência de 46 e 47. O segundo pré-molar inferior direito (45) está inclinado para mesial e tem coroa clínica curta e restauração extensa. Os dentes 36 e 37 estão presentes. A paciente quer evitar implantes.",
+    archIllustration: {
+      arch: "lower",
+      missing: ["46", "47"],
+      inclinedTooth: "45",
+      highlight: ["45"],
+      caption: "Os dentes 46 e 47 estão ausentes. O pré-molar 45, destacado em verde, está inclinado em direção à frente da arcada.",
+    },
+    findings: ["Classe II", "Pré-molar inclinado", "Coroa curta", "Extremidade livre unilateral"],
     questions: [
       {
         q: "Qual é a classificação e a linha de fulcro?",
@@ -75,10 +87,10 @@ window.PPR_CASES = [
         ],
       },
       {
-        q: "Como lidar com o molar inclinado?",
+        q: "Como lidar com o pré-molar inclinado?",
         answer: [
           "Avaliar o eixo no delineador; a inclinação pode impedir um apoio adequado.",
-          "Considerar apoio estendido/onlay, recontorno, coroa ou ortodontia.",
+          "Avaliar recontorno, coroa ou correção ortodôntica conforme a inclinação e o remanescente dentário.",
           "Se a coroa for curta e a restauração extensa, pode ser necessário restaurar antes.",
           "Não forçar um nicho raso ou um grampo com retenção excessiva.",
         ],
@@ -102,7 +114,7 @@ window.PPR_CASES = [
       },
     ],
     keyLearning:
-      "Molar inclinado não se resolve com grampo mais apertado. O eixo, o apoio e a restauração precisam ser planejados juntos.",
+      "Em um pilar inclinado, planeje juntos o eixo de inserção, o apoio e a restauração.",
     source: "McCracken, caps. 6, 7, 8 e 11",
   },
   {
@@ -112,6 +124,13 @@ window.PPR_CASES = [
     summary: "Espaço intercalar unilateral com dentes hígidos e antagonista natural.",
     scenario:
       "Paciente com ausência de 36 e 37; 35 e 38 presentes e hígidos. Classe III de Kennedy, sem modificações. Boa higiene, sem histórico de periodontite. Antagonistas naturais.",
+    archIllustration: {
+      arch: "lower",
+      missing: ["36", "37"],
+      thirdMolar: "38",
+      highlight: ["35", "38"],
+      caption: "Os dentes 35 e 38, destacados em verde, delimitam o espaço dos dentes 36 e 37.",
+    },
     findings: ["Classe III", "Dentossuportada", "Espaço intercalar", "Pilares hígidos"],
     questions: [
       {
@@ -159,6 +178,11 @@ window.PPR_CASES = [
     summary: "Espaço anterior amplo, paciente exigente com aparência e fala.",
     scenario:
       "Paciente de 42 anos, ausência de 11, 21, 12 e 22. Dentes posteriores presentes. Sorriso amplo, linha do lábio alta, muita preocupação estética. Não quer implantes no momento.",
+    archIllustration: {
+      arch: "upper",
+      missing: ["11", "12", "21", "22"],
+      caption: "A faixa anterior corresponde aos quatro incisivos ausentes e atravessa a linha média.",
+    },
     findings: ["Classe IV", "Espaço anterior", "Alta exigência estética", "Dentes posteriores presentes"],
     questions: [
       {
@@ -208,6 +232,13 @@ window.PPR_CASES = [
     summary: "Necessidade de cobertura palatina, mas tórus inoperável limita o desenho.",
     scenario:
       "Paciente com ausência bilateral de molares superiores, caninos e pré-molares presentes. Tórus palatino amplo, que se estende posteriormente e é assintomático. A paciente não quer cirurgia.",
+    archIllustration: {
+      arch: "upper",
+      missing: ["16", "17", "26", "27"],
+      torus: true,
+      schematic: true,
+      caption: "A elevação central representa o tórus palatino. As duas áreas posteriores mostram a perda bilateral de molares.",
+    },
     findings: ["Classe I superior", "Tórus palatino", "Sem cirurgia", "Necessidade de suporte"],
     questions: [
       {
@@ -248,6 +279,13 @@ window.PPR_CASES = [
     summary: "Dentes anteriores com perda óssea e mobilidade; a PPR precisa estabilizar sem sobrecarregar.",
     scenario:
       "Paciente de 63 anos, Classe I inferior, caninos com mobilidade leve e perda óssea horizontal. Gengiva inflamada e higiene irregular. A paciente quer uma prótese que 'não balance'.",
+    archIllustration: {
+      arch: "lower",
+      missing: ["36", "37", "46", "47"],
+      highlight: ["33", "43"],
+      schematic: true,
+      caption: "Os caninos verdes são os dentes com mobilidade leve descritos no caso.",
+    },
     findings: ["Classe I", "Periodonto comprometido", "Mobilidade leve", "Higiene irregular"],
     questions: [
       {
@@ -295,6 +333,12 @@ window.PPR_CASES = [
     summary: "Espaço limitado entre gengiva e assoalho bucal muda a escolha do conector.",
     scenario:
       "Paciente Classe I inferior, com apenas 6 mm entre a margem gengival lingual e o assoalho bucal. Freio lingual alto. Dentes anteriores com gengiva fina.",
+    archIllustration: {
+      arch: "lower",
+      missing: ["36", "37", "46", "47"],
+      schematic: true,
+      caption: "A arcada inferior tem duas extremidades livres. Os 6 mm são medidos na boca entre a margem gengival lingual e o assoalho.",
+    },
     findings: ["Classe I inferior", "Assoalho alto", "Freio lingual alto", "Espaço < 8 mm"],
     questions: [
       {
@@ -333,6 +377,12 @@ window.PPR_CASES = [
     summary: "Paciente com rebordo muito reabsorvido e extensão longa; implante pode mudar o desenho.",
     scenario:
       "Paciente Classe I inferior com extensão livre longa, rebordo muito reabsorvido e histórico de prótese instável. Há osso suficiente para um implante em região de molar.",
+    archIllustration: {
+      arch: "lower",
+      missing: ["35", "36", "37", "45", "46", "47"],
+      schematic: true,
+      caption: "As áreas posteriores alongadas representam o rebordo de extremidade livre antes do planejamento do implante.",
+    },
     findings: ["Classe I", "Rebordo reabsorvido", "Extensão longa", "Possibilidade de implante"],
     questions: [
       {

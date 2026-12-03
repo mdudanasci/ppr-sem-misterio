@@ -3226,6 +3226,7 @@ window.PT_DATA = {
   "cases": [
     {
       "id": "pt-caso-01",
+      "caseDiagram": { "name": "wax-rims", "caption": "Arcadas superior e inferior com os planos de orientação sobre as bases de prova." },
       "title": "Prova dos planos de orientação",
       "level": "Discursiva",
       "summary": "Descreva uma sequência de prova da placa base com planos de orientação, indicando o que precisa ser conferido antes de registrar as relações intermaxilares.",
@@ -3251,6 +3252,7 @@ window.PT_DATA = {
     },
     {
       "id": "pt-caso-02",
+      "caseDiagram": { "name": "pt-denture", "caption": "Vista oclusal de uma prótese total superior. O contorno rosado indica a extensão da base de resina." },
       "title": "Prótese superior instável",
       "level": "Discursiva",
       "summary": "Uma prótese total superior nova se desloca durante fala e bocejo. Organize uma avaliação inicial e explique como os achados orientam o passo seguinte.",
@@ -3275,6 +3277,7 @@ window.PT_DATA = {
     },
     {
       "id": "pt-caso-03",
+      "caseDiagram": { "name": "pt-maxilla", "caption": "A arcada superior edêntula serve de referência para as etapas de moldagem e adaptação da base." },
       "title": "Fluxos de confecção de prótese total",
       "level": "Discursiva",
       "summary": "Compare três fluxos clínicos descritos para prótese total convencional e indique em que situação aparece a moldagem funcional final com a base de prova.",
@@ -3299,6 +3302,7 @@ window.PT_DATA = {
     },
     {
       "id": "pt-caso-04",
+      "caseDiagram": { "name": "pt-denture", "caption": "Exemplo de arcada reabilitada com prótese total superior, com dentes artificiais e base de resina." },
       "title": "Higiene e manutenção",
       "level": "Discursiva",
       "summary": "Monte orientações de manutenção para uma pessoa usuária de prótese total, relacionando higiene diária, tecidos de suporte e acompanhamento.",
