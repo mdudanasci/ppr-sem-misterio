@@ -170,8 +170,9 @@ function renderPlanningArch(c, opts) {
   var interactive = Boolean(opts.interactive);
   var action = opts.action || "abutment";
   var positions = planningArchPositions(arch);
-  if (opts.omitTeeth) {
-    positions = positions.filter(function (point) { return !opts.omitTeeth.includes(point.id); });
+  var omitted = opts.omitTeeth || c.omitTeeth;
+  if (omitted) {
+    positions = positions.filter(function (point) { return !omitted.includes(point.id); });
   }
   var inclined = positions.find(function (point) { return point.id === c.inclinedTooth; });
   if (inclined) {

@@ -59,7 +59,7 @@ function navKey(path) {
   if (path === "/questoes") return "questoes";
   if (path === "/planejamento" || path.indexOf("/planejamento/") === 0) return "planejamento";
   if (path === "/casos" || path.indexOf("/caso/") === 0) return "casos";
-  if (path === "/pt") return "pt";
+  if (path === "/pt" || path.indexOf("/pt/") === 0) return "pt";
   if (path === "/glossario") return "glossario";
   if (path === "/plano") return "plano";
   if (path === "/biblioteca") return "biblioteca";
@@ -116,9 +116,19 @@ function renderRoute(skipScroll) {
     title = "Treino de Kennedy";
   } else if (path.indexOf("/planejamento/") === 0) {
     var planId = decodeURIComponent(path.slice("/planejamento/".length));
-    var planCase = PLANNING_MAP[planId];
-    html = renderPlanningCasePage(planId);
+    var planCase = Object.hasOwn(PLANNING_MAP, planId) ? PLANNING_MAP[planId] : null;
+    html = planCase ? renderPlanningCasePage(planId) : emptyPage("Caso não encontrado", "Volte para a área de planejamento.", "#/planejamento");
     title = planCase ? planCase.title : "Planejamento";
+  } else if (path === "/pt/simulados") {
+    html = renderMixedExamHub();
+    title = "Simulados de Reabilitação Oral";
+  } else if (path.indexOf("/pt/simulados/") === 0) {
+    var examNumber = path.slice("/pt/simulados/".length);
+    html = renderMixedExamPage(examNumber);
+    title = getMixedExam(examNumber) ? "Simulado " + examNumber : "Simulados";
+  } else if (path === "/pt/verdadeiro-falso") {
+    html = renderTrueFalseBank();
+    title = "Banco de verdadeiro ou falso";
   } else if (path === "/pt") {
     html = renderPTHubPage();
     title = "Prótese total";
@@ -359,6 +369,12 @@ function handleAction(el, event) {
     case "new-simulado":
       startNewSimulado();
       break;
+    case "submit-mixed-exam":
+      submitMixedExam(el.dataset.examNumber);
+      break;
+    case "retry-mixed-exam":
+      retryMixedExam(el.dataset.examNumber);
+      break;
     case "reveal-case":
       toggleCaseAnswer(el);
       break;
@@ -423,6 +439,10 @@ document.addEventListener("click", function (e) {
 });
 document.addEventListener("change", function (e) {
   var t = e.target;
+  if (t.matches("[data-mixed-exam][data-vf-id]")) {
+    setMixedExamPT(t.dataset.mixedExam, t.dataset.vfId, t.value);
+    return;
+  }
   if (t.matches(".kennedy-form select")) {
     updateKennedyPractice(t.form, false);
     return;
@@ -475,8 +495,8 @@ document.addEventListener("input", function (e) {
     renderSearchResults(t.value);
     return;
   }
-  if (t.matches('[data-plan-field="justification"]')) {
-    setPlanningField("justification", t.value);
+  if (t.matches("textarea[data-plan-field]")) {
+    setPlanningField(t.dataset.planField, t.value);
     return;
   }
 });

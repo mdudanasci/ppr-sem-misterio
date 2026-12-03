@@ -40,6 +40,7 @@ var DEFAULT_STATE = {
   bookmarks: [],
   casesDone: {},
   planning: {},
+  mixedExams: {},
   kennedyPractice: {},
   plan: {},
   examDate: "",
@@ -65,6 +66,7 @@ function loadState() {
     merged.bookmarks = parsed.bookmarks || [];
     merged.casesDone = parsed.casesDone || {};
     merged.planning = parsed.planning || {};
+    merged.mixedExams = parsed.mixedExams || {};
     merged.kennedyPractice = parsed.kennedyPractice || {};
     merged.plan = parsed.plan || {};
     merged.attempts = parsed.attempts || [];

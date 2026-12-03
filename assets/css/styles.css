@@ -951,7 +951,7 @@ p { margin: 0 0 1em; }
 .planning-case-aside { position: sticky; top: 94px; display: flex; flex-direction: column; gap: 13px; }
 .planning-case-head { padding: 25px 27px; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
 .planning-case-kicker { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 7px; }
-.planning-case-head h1 { font-size: clamp(30px, 3.6vw, 43px); line-height: 1.02; letter-spacing: -.02em; margin: 5px 0 10px; }
+.planning-case-head h1, .planning-case-head h2 { font-size: clamp(30px, 3.6vw, 43px); line-height: 1.02; letter-spacing: -.02em; margin: 5px 0 10px; }
 .planning-scenario { margin: 12px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
 .planning-form { padding: 25px; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
 .planning-form-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
@@ -1119,6 +1119,30 @@ p { margin: 0 0 1em; }
 .pt-hub-stats strong { display: block; font-family: var(--serif); font-size: 31px; line-height: 1; color: #e8b57f; }
 .pt-hub-stats span { display: block; margin-top: 4px; font-size: 8.5px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,253,247,.55); font-weight: 700; }
 .pt-quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 22px; }
+.pt-exam-entry { margin-bottom: 16px; flex-wrap: wrap; }
+.planning-grid.mixed-exam-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.mixed-exam-card h2 { font-size: 23px; }
+.mixed-exam-card .planning-arch-svg { max-height: 162px; }
+.mixed-exam-pt { margin: 24px 0; }
+.mixed-exam-pt > h2, .mixed-exam-planning-review > h2 { margin-bottom: 14px; font-size: 26px; }
+.mixed-exam-vf { min-inline-size: 0; margin: 0 0 14px; padding: 12px 16px 15px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
+.mixed-exam-vf legend { max-width: 100%; padding: 0 5px; color: var(--ink); font-weight: 700; }
+.mixed-exam-question-number { color: var(--terra-2); }
+.mixed-exam-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.mixed-exam-options label { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.mixed-exam-options label:has(input:checked) { border-color: var(--green-2); background: var(--sage-soft); }
+.mixed-exam-options input { accent-color: var(--green-2); }
+.mixed-exam-explanation { padding: 9px 12px; margin-top: 7px; color: var(--ink-soft); background: var(--sage-soft); border-radius: 8px; }
+.mixed-exam-explanation p { margin: 0 0 4px; }
+.mixed-exam-bank-item .mixed-exam-explanation { margin: 0 10px 10px; }
+.mixed-exam-scores { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 16px; border: 1px solid var(--sage); border-radius: var(--radius); background: var(--sage-soft); scroll-margin-top: 90px; }
+.mixed-exam-scores div { display: grid; gap: 1px; }
+.mixed-exam-scores strong { color: var(--green); font: 700 26px/1.2 var(--serif); }
+.mixed-exam-scores .btn { margin-left: auto; }
+.mixed-written-field + .mixed-written-field { margin-top: 12px; }
+.mixed-written-review { padding: 12px 0; border-top: 1px solid var(--line); }
+.mixed-written-review h4 { margin: 0; }
+.mixed-written-review p { margin: 3px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pt-quick { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-align: left; box-shadow: var(--shadow-sm); transition: transform .18s, border-color .18s; }
 .pt-quick:hover { transform: translateY(-2px); border-color: #cdbfaa; }
 .pt-quick-icon { width: 33px; height: 33px; border-radius: 10px; display: grid; place-items: center; background: var(--sage-soft); color: var(--green); flex: 0 0 auto; }

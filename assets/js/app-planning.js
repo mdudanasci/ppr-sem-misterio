@@ -8,8 +8,8 @@ var PLANNING_TOOTH_IDS = {
 };
 
 function planningCaseById(id) {
-  for (var i = 0; i < PLANNING_CASES.length; i++) if (PLANNING_CASES[i].id === id) return PLANNING_CASES[i];
-  return null;
+  if (Object.hasOwn(PLANNING_MAP, id)) return PLANNING_MAP[id];
+  return Object.hasOwn(PT_EXAM_PLANNING_CASES, id) ? PT_EXAM_PLANNING_CASES[id] : null;
 }
 function planningBlankAnswers() {
   return { kennedy: "", modification: "", support: "", abutments: [], rests: [], connector: "", direct: "", indirect: "", base: "", impression: "", justification: "" };
@@ -68,14 +68,15 @@ function renderPlanningHubPage() {
 }
 
 /* ---------- case / form ---------- */
-function ensurePlanningSession(id) {
+function ensurePlanningSession(id, draft) {
   if (planningSession && planningSession.caseId === id) return;
-  planningSession = { caseId: id, answers: planningBlankAnswers(), result: null, showIdeal: false };
+  planningSession = { caseId: id, answers: Object.assign(planningBlankAnswers(), planningClone(draft || {})), result: null, showIdeal: false };
 }
-function renderPlanningCasePage(id) {
+function renderPlanningCasePage(id, draft) {
   var c = planningCaseById(id);
   if (!c) return emptyPage("Caso não encontrado", "Volte para a área de planejamento.", "#/planejamento");
-  ensurePlanningSession(id);
+  ensurePlanningSession(id, draft);
+  var isExam = Boolean(c.examNumber);
   var answers = planningSession.answers;
   var saved = state.planning && state.planning[c.id];
   var result = planningSession.result;
@@ -109,10 +110,12 @@ function renderPlanningCasePage(id) {
   var abutmentCount = answers.abutments.length;
   var restCount = answers.rests.length;
 
-  return '<a class="section-link" href="#/planejamento" style="margin-bottom:12px">' + icon("arrow-left") + 'Todos os casos de planejamento</a>' +
+  return (isExam ? "" : '<a class="section-link" href="#/planejamento" style="margin-bottom:12px">' + icon("arrow-left") + 'Todos os casos de planejamento</a>') +
     '<div class="planning-case-layout"><div class="planning-case-main">' +
     resultHTML +
-    '<div class="planning-case-head"><div class="planning-case-kicker"><span class="eyebrow">Caso de planejamento · ' + esc(c.level) + '</span><span class="chip">' + c.missing.length + ' dentes ausentes</span></div><h1>' + esc(c.title) + '</h1><div class="case-findings">' + c.findings.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + '</div><p class="planning-scenario">' + esc(c.scenario) + '</p></div>' +
+    '<div class="planning-case-head"><div class="planning-case-kicker"><span class="eyebrow">' + (isExam ? "Parte 2 · PPR" : "Caso de planejamento · " + esc(c.level)) + '</span><span class="chip">' + c.missing.length + ' dentes ausentes</span></div>' +
+    (isExam ? '<h2>' + esc(c.title) + '</h2>' : '<h1>' + esc(c.title) + '</h1><div class="case-findings">' + c.findings.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + '</div>') +
+    '<p class="planning-scenario">' + esc(c.scenario) + '</p></div>' +
     '<div class="planning-form"><div class="planning-form-head"><div><span class="eyebrow">Seu planejamento</span><h2>Decida como você trataria esta arcada.</h2></div><span class="chip ' + (result ? "green" : "mustard") + '">' + (result ? "corrigido" : "em andamento") + '</span></div>' +
 
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">1</span><div><h3>Classificação e suporte</h3><p>Olhe primeiro para a área desdentada mais posterior.</p></div></div><div class="planning-field-grid">' +
@@ -126,20 +129,25 @@ function renderPlanningCasePage(id) {
 
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">3</span><div><h3>Conexão e retenção</h3><p>Selecione uma opção para ver o formato do componente.</p></div></div><div class="planning-field-grid">' +
     selectField("connector", "Conector maior", connectorOptions, answers.connector, c.arch === "upper" ? "Considere tórus, rafe e cobertura palatina." : "Considere altura do assoalho e gengiva.") +
-    selectField("direct", "Retenção direta principal", directOptions, answers.direct, c.expected.kennedy === "I" || c.expected.kennedy === "II" ? "Foco no pilar terminal da extremidade livre." : "Foco nos pilares adjacentes ao espaço.") +
+    selectField("direct", "Retenção direta principal", directOptions, answers.direct, isExam ? "" : (c.expected.kennedy === "I" || c.expected.kennedy === "II" ? "Foco no pilar terminal da extremidade livre." : "Foco nos pilares adjacentes ao espaço.")) +
     selectField("indirect", "Retenção indireta", indirectOptions, answers.indirect, "Se houver extremidade livre, ela precisa controlar a rotação.") +
     '</div></section>' +
 
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">4</span><div><h3>Base e moldagem</h3><p>O material e o registro precisam acompanhar o tipo de suporte.</p></div></div><div class="planning-subhead">Base da prótese</div>' + radioField("base", PLANNING_OPTIONS.base) + '<div class="planning-subhead">Moldagem final</div>' + radioField("impression", PLANNING_OPTIONS.impression) + '</section>' +
 
-    '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">5</span><div><h3>Justificativa</h3><p>Opcional, mas é o que treina a sua fala na prova.</p></div></div><div class="planning-field"><label for="plan-justification">Por que esse desenho?</label><textarea id="plan-justification" data-plan-field="justification" rows="4" placeholder="Ex.: Classe I, extremidade livre, apoio mesial e RPI para reduzir alavanca...">' + esc(answers.justification || "") + '</textarea></div></section>' +
+    (isExam ? renderMixedExamWrittenFields(answers) :
+      '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">5</span><div><h3>Justificativa</h3><p>Opcional, mas é o que treina a sua fala na prova.</p></div></div><div class="planning-field"><label for="plan-justification">Por que esse desenho?</label><textarea id="plan-justification" data-plan-field="justification" rows="4" placeholder="Ex.: Classe I, extremidade livre, apoio mesial e RPI para reduzir alavanca...">' + esc(answers.justification || "") + '</textarea></div></section>') +
 
-    '<div class="planning-actions"><button class="btn" data-action="correct-planning">' + icon("check-circle") + 'Corrigir planejamento</button><button class="btn secondary" data-action="reset-planning">' + icon("refresh") + 'Limpar</button><button class="btn ghost" data-action="show-planning-gabarito">' + icon("eye") + (planningSession.showIdeal ? "Ocultar gabarito" : "Ver gabarito comentado") + '</button></div></div>' +
+    '<div class="planning-actions">' + (isExam
+      ? '<button class="btn" type="button" data-action="submit-mixed-exam" data-exam-number="' + c.examNumber + '">' + icon("check-circle") + 'Entregar simulado</button>'
+      : '<button class="btn" data-action="correct-planning">' + icon("check-circle") + 'Corrigir planejamento</button><button class="btn secondary" data-action="reset-planning">' + icon("refresh") + 'Limpar</button><button class="btn ghost" data-action="show-planning-gabarito">' + icon("eye") + (planningSession.showIdeal ? "Ocultar gabarito" : "Ver gabarito comentado") + '</button>') + '</div></div>' +
     idealHTML + '</div>' +
-    '<aside class="planning-case-aside"><div class="planning-arch-card"><div class="planning-map-head"><div><h4>Arcada ' + (c.arch === "upper" ? "superior" : "inferior") + '</h4><p>Dentes ausentes em terracota.</p></div></div>' + renderPlanningArch(c, { compact: true, interactive: false }) + '</div>' + lastScore +
+    '<aside class="planning-case-aside"><div class="planning-arch-card"><div class="planning-map-head"><div><h4>Arcada ' + (c.arch === "upper" ? "superior" : "inferior") + '</h4><p>Dentes ausentes em terracota.</p></div></div>' + renderPlanningArch(c, { compact: true, interactive: false }) + '</div>' +
+    (isExam ? '' :
+    lastScore +
     '<div class="planning-tips"><h3>O que a correção avalia</h3><ul><li>Classificação e modificação</li><li>Tipo de suporte</li><li>Pilares e apoios</li><li>Conector maior</li><li>Retenção direta e indireta</li><li>Base e tipo de moldagem</li></ul></div>' +
     '<div class="planning-tip"><strong>Dica de prova</strong><p>Antes de escolher o grampo, responda: onde está o suporte? onde está o fulcro? quem vai resistir à rotação?</p></div>' +
-    '<div class="planning-tip"><strong>Fonte</strong><p>' + esc(c.source) + '</p></div>' +
+    '<div class="planning-tip"><strong>Fonte</strong><p>' + esc(c.source) + '</p></div>') +
     '</aside></div>';
 }
 
@@ -189,17 +197,18 @@ function evaluatePlanning(c, answers) {
   var message = total >= 90 ? "Planejamento muito consistente." : total >= 75 ? "Bom caminho; ajuste os detalhes." : total >= 50 ? "O núcleo está começando, mas há decisões a rever." : "Vale revisar o planejamento e tentar de novo.";
   return { score: total, items: items, message: message, date: todayISO() };
 }
-function renderPlanningResult(c, result) {
+function renderPlanningResult(c, result, examAnswers) {
+  var answers = examAnswers || planningSession.answers;
   var items = result.items.map(function (item) {
     var statusLabel = item.status === "correct" ? "Correto" : item.status === "partial" ? "Parcial" : "Rever";
     return '<div class="planning-result-item ' + item.status + '"><div class="planning-result-item-top"><strong>' + esc(item.label) + '</strong><span class="chip ' + (item.status === "correct" ? "green" : item.status === "partial" ? "mustard" : "terra") + '">' + statusLabel + '</span></div><div class="planning-answer-line"><span>Você:</span> ' + esc(item.selectedText) + '</div><div class="planning-answer-line expected"><span>Esperado:</span> ' + esc(item.expectedText) + '</div>' + (item.extra ? '<p class="planning-extra">' + esc(item.extra) + '</p>' : "") + '<p class="planning-feedback-text">' + esc(item.feedback) + '</p></div>';
   }).join("");
   return '<section class="planning-result" id="planning-result"><div class="planning-result-head">' + renderReportScore(result.score) + '<div class="planning-result-copy"><span class="eyebrow">Correção do planejamento</span><h2>' + esc(result.message) + '</h2><p>Você fez ' + result.score + ' de 100 pontos. Leia cada decisão abaixo e compare com o esperado.</p></div></div>' +
-    '<div class="planning-result-arches"><div><h3>Seus pilares</h3>' + renderPlanningArch(c, { selected: planningSession.answers.abutments, compact: true, interactive: false }) + '</div><div><h3>Pilares esperados</h3>' + renderPlanningArch(c, { selected: c.expected.abutments, expected: c.expected.abutments, compact: true, interactive: false }) + '</div></div>' +
-    '<div class="planning-answer-summary"><span>Apoios esperados: <strong>' + planningFormatTeeth(c.expected.rests, c.arch) + '</strong></span><span>Apoios selecionados: <strong>' + planningFormatTeeth(planningSession.answers.rests, c.arch) + '</strong></span></div>' +
+    '<div class="planning-result-arches"><div><h3>Seus pilares</h3>' + renderPlanningArch(c, { selected: answers.abutments, compact: true, interactive: false }) + '</div><div><h3>Pilares esperados</h3>' + renderPlanningArch(c, { selected: c.expected.abutments, expected: c.expected.abutments, compact: true, interactive: false }) + '</div></div>' +
+    '<div class="planning-answer-summary"><span>Apoios esperados: <strong>' + planningFormatTeeth(c.expected.rests, c.arch) + '</strong></span><span>Apoios selecionados: <strong>' + planningFormatTeeth(answers.rests, c.arch) + '</strong></span></div>' +
     '<div class="planning-result-items">' + items + '</div>' +
     '<div class="planning-ideal-result"><span class="eyebrow">Plano ideal</span><p>' + esc(c.ideal) + '</p></div>' +
-    '<div class="planning-result-actions"><button class="btn" data-action="reset-planning">' + icon("refresh") + 'Tentar novamente</button><button class="btn secondary" data-action="show-planning-gabarito">' + icon("eye") + 'Ver gabarito</button><a class="btn ghost" href="#/planejamento">Voltar aos casos</a></div></section>';
+    (examAnswers ? "" : '<div class="planning-result-actions"><button class="btn" data-action="reset-planning">' + icon("refresh") + 'Tentar novamente</button><button class="btn secondary" data-action="show-planning-gabarito">' + icon("eye") + 'Ver gabarito</button><a class="btn ghost" href="#/planejamento">Voltar aos casos</a></div>') + '</section>';
 }
 function correctPlanning() {
   if (!planningSession) return;
@@ -243,6 +252,7 @@ function togglePlanningTooth(tooth, field) {
   var arr = planningSession.answers[field];
   var i = arr.indexOf(tooth);
   if (i >= 0) arr.splice(i, 1); else arr.push(tooth);
+  storeMixedPlanningDraft(planningSession);
   var action = field === "abutments" ? "toggle-abutment" : "toggle-rest";
   document.querySelectorAll('[data-action="' + action + '"]').forEach(function (g) {
     var selected = planningSession.answers[field].indexOf(g.dataset.tooth) >= 0;
@@ -256,6 +266,7 @@ function setPlanningField(field, value) {
   if (!planningSession) return;
   planningMarkDirty();
   planningSession.answers[field] = value;
+  storeMixedPlanningDraft(planningSession);
   if (["connector", "direct", "indirect"].indexOf(field) >= 0) {
     var preview = document.querySelector('[data-plan-preview="' + field + '"]');
     if (preview) {
