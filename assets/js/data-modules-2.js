@@ -3,183 +3,168 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
   {
     id: "apoios",
     number: "06",
-    title: "Apoios e nichos",
-    subtitle: "Onde a carga vira axial — e o dente deixa de sofrer",
+    title: "Nichos e apoios",
+    subtitle: "Do preparo no dente ao suporte vertical da PPR",
     minutes: 16,
     tags: ["foco", "detalhes", "cai muito"],
-    source: "McCracken, cap. 6",
+    source: "McCracken, 12ª ed., cap. 6 (p. 56–66)",
+    sourceUrl: "livros/mccracken.pdf#page=71",
     overview:
-      "O apoio é o componente que transmite suporte vertical ao dente pilar. O nicho é o preparo que o recebe. Um apoio bem desenhado transforma carga oclusal em força axial; um apoio mal desenhado cria torque, deslizamento e movimento ortodôntico.",
+      "O nicho é a superfície preparada no dente pilar para receber o apoio. O apoio é a parte rígida da PPR que se assenta nesse preparo e transmite carga ao pilar. O desenho dos dois controla como a força da mastigação chega ao dente.",
     objectives: [
-      "Explicar as funções do apoio.",
-      "Desenhar um nicho oclusal com dimensões corretas.",
-      "Indicar apoio oclusal, lingual, incisal, interno e estendido.",
+      "Reconhecer os tipos de nicho e saber quando cada preparo é indicado.",
+      "Explicar como o apoio sustenta a prótese e direciona a carga.",
+      "Relacionar erros de preparo, desenho e indicação às suas consequências.",
     ],
     sections: [
       {
-        id: "funcao",
-        title: "Para que serve o apoio",
-        blocks: [
-          {
-            type: "ul",
-            items: [
-              "Transmitir forças verticais ao dente pilar pelo longo eixo.",
-              "Impedir que a prótese afunde nos tecidos.",
-              "Manter componentes na posição planejada.",
-              "Preservar as relações oclusais.",
-              "Evitar compressão da mucosa.",
-              "Direcionar e distribuir cargas oclusais.",
-            ],
-          },
-          {
-            type: "callout",
-            kind: "key",
-            title: "Regra biomecânica",
-            text: "Dentes toleram melhor carga axial do que carga horizontal. O apoio existe para que a força entre no dente no sentido do seu longo eixo, não para travá-lo.",
-          },
-        ],
-      },
-      {
         id: "nicho",
-        title: "Desenho do nicho oclusal",
+        title: "Nicho · função",
         blocks: [
-          {
-            type: "table",
-            head: ["Característica", "Padrão"],
-            rows: [
-              ["Forma", "Triângulo arredondado, ápice para o centro da face oclusal"],
-              ["Base na crista marginal", "Pelo menos 2,5 mm (molares e pré-molares)"],
-              ["Relação", "Mais longo que largo"],
-              ["Redução da crista marginal", "Cerca de 1,5 mm"],
-              ["Assoalho", "Côncavo, em colher, apical à crista marginal"],
-              ["Ângulo apoio/conector menor", "Menor que 90°"],
-              ["Acabamento", "Sem arestas vivas; superfície polida"],
-            ],
-          },
-          {
-            type: "p",
-            text: "O apoio deve restaurar a forma do dente que existia antes do preparo. Ele não deve ser uma peça alta que interfere na oclusão nem uma lâmina fina que deforma sob carga.",
-          },
-          {
-            type: "callout",
-            kind: "trap",
-            title: "Ângulo maior que 90°",
-            text: "Se o assoalho do nicho é inclinado no sentido errado, o apoio desliza e aplica uma força semelhante a um plano inclinado. Isso pode mover o dente ortodonticamente. A correção é refazer o nicho ou usar um apoio secundário.",
-          },
+          { type: "p", text: "O nicho dá ao apoio um assento firme e espaço para o metal ficar rígido e acompanhar o contorno do dente. Pode ser preparado em esmalte hígido ou em uma restauração que resista à carga sem fraturar ou deformar." },
+          { type: "diagram", name: "rest-seat", caption: "À esquerda, o preparo visto de cima. À direita, o corte do dente com o apoio assentado e a direção desejada da carga." },
         ],
       },
       {
-        id: "tipos",
-        title: "Tipos de apoio",
+        id: "oclusal",
+        title: "Nicho oclusal · forma e variações",
         blocks: [
           {
             type: "table",
-            head: ["Tipo", "Indicação", "Ponto de atenção"],
+            head: ["Regra do nicho oclusal convencional", "Como aplicar e por quê"],
             rows: [
-              ["Oclusal", "Padrão em molares e pré-molares", "Nicho em triângulo arredondado; carga axial"],
-              ["Estendido", "Molar inclinado para mesial, Classe II mod. 1 ou Classe III", "Mais de metade da largura; ~1/3 vestibulolingual; mínimo 1,0 mm de metal"],
-              ["Interproximal", "Quando o grampo exige apoio em dois dentes adjacentes", "Evitar cunha; preservar contatos; extensão lingual"],
-              ["Interno (intracoronário)", "Prótese totalmente dentossuportada", "Não é encaixe; contraindicado em extremidade livre"],
-              ["Lingual", "Canino superior com cíngulo; apoio auxiliar", "Mais próximo do eixo de rotação; estética melhor"],
-              ["Incisal", "Canino inferior; casos selecionados", "Maior alavanca; menos desejável que lingual"],
-              ["Implante", "Quando se quer suporte adicional", "Planejar junto com a prótese"],
+              ["1. Contorno triangular arredondado", "A base fica na crista marginal e o ápice aponta para o centro da face oclusal."],
+              ["2. Proporção e largura da base", "O nicho é mais longo que largo, com base de pelo menos 2,5 mm em molares e pré-molares. Uma base estreita deixa pouco espaço para metal quando o apoio recompõe o contorno do dente."],
+              ["3. Redução da crista marginal", "Desgaste de cerca de 1,5 mm na crista marginal para acomodar metal suficiente e dar resistência e rigidez ao apoio e ao conector menor."],
+              ["4. Assoalho em colher", "O assoalho é côncavo e fica apical à crista marginal e à superfície oclusal. A parte mais profunda fica para dentro da crista, com margens arredondadas e sem arestas vivas."],
+              ["5. Ângulo com o conector menor", "O ângulo entre o apoio oclusal e o segmento vertical do conector menor deve ser menor que 90°, favorecendo carga no longo eixo do pilar. Acima de 90°, o apoio pode deslizar e aplicar força lateral ao dente."],
             ],
+            note: "McCracken, 12ª ed., cap. 6, p. 58. As figuras 6-2 a 6-5 mostram o contorno, o assoalho e o ângulo.",
           },
+          { type: "h3", text: "Oclusal convencional, estendido e interproximais" },
+          { type: "diagram", name: "occlusal-rest-seat-comparison", caption: "Vista de cima. O verde marca os nichos. O tracejado marca a união metálica e o ponto escuro marca o contato entre os dentes. Baseado no McCracken, cap. 6, p. 58–60." },
         ],
       },
       {
         id: "lingual",
-        title: "Apoio lingual em caninos",
+        title: "Nicho · tipos e indicações",
         blocks: [
+          { type: "diagram", name: "rest-seat-types", caption: "A área em verde marca o preparo no dente." },
           {
-            type: "p",
-            text: "O apoio lingual é preferível ao incisal porque fica mais perto do eixo horizontal de rotação do dente e é mais estético. Em caninos superiores, o cíngulo pode receber um nicho em V invertido ou em colher.",
-          },
-          {
-            type: "ul",
-            items: [
-              "Dimensões típicas: 2,5 a 3 mm no sentido mesiodistal, cerca de 2 mm vestibulolingual e 1,5 mm de profundidade.",
-              "Preparar só em esmalte sadio; polir bem.",
-              "O assoalho deve apontar para o cíngulo, não para a parede axial.",
-              "Em dentes inferiores, a inclinação lingual muitas vezes impede um nicho adequado.",
+            type: "table",
+            head: ["Tipo de nicho", "Quando preparar e o que observar"],
+            rows: [
+              ["Oclusal", "Em molares e pré-molares, quando a anatomia e o espaço com o antagonista permitem um assento firme."],
+              ["Oclusal estendido", "No molar posterior inclinado para mesial em uma Classe II modificação 1 ou Classe III. O preparo avança sobre um único molar por mais da metade da dimensão mesiodistal e cerca de um terço da vestibulolingual. Acomoda pelo menos 1,0 mm de metal."],
+              ["Oclusais interproximais", "Quando o retentor pede dois apoios unidos, cada dente vizinho recebe o seu próprio nicho. O preparo se estende para lingual e preserva o ponto de contato entre os dentes."],
+              ["Lingual (cíngulo)", "Principalmente em canino superior com cíngulo proeminente e inclinação lingual gradual. Pode ter forma de V arredondado, com ápice incisal e assoalho voltado para o cíngulo. Se o esmalte ou o contorno forem insuficientes, pode ser planejado em uma restauração."],
+              ["Incisal", "Quando o lingual é inviável e o pilar está saudável, sobretudo no canino inferior. É um chanfro arredondado, com a parte mais profunda abaixo da borda incisal. Mede cerca de 2,5 mm de largura por 1,5 mm de profundidade."],
+              ["Intracoronário", "Planejado na restauração do pilar de uma PPR totalmente dentossuportada. O assoalho dá suporte vertical e as paredes quase verticais oferecem estabilidade horizontal."],
             ],
-          },
-          {
-            type: "callout",
-            kind: "exam",
-            title: "Por que não incisal?",
-            text: "O apoio incisal fica longe do eixo de rotação e aumenta o braço de alavanca. Ele é usado quando não há outra opção, geralmente em caninos inferiores e como apoio auxiliar ou retentor indireto.",
+            note: "Na figura 6-16, o nicho lingual em V do canino superior tem extensão mesiodistal mínima de 2,5 a 3 mm, largura vestibulolingual de cerca de 2 mm e profundidade incisoapical mínima de 1,5 mm.",
           },
         ],
       },
       {
         id: "preparo",
-        title: "Sequência de preparo",
+        title: "Nicho · preparo e consequências dos erros",
         blocks: [
           {
             type: "steps",
             items: [
-              { title: "1. Planeje no modelo", text: "Use o delineador para definir o eixo, a altura do contorno e a localização do nicho." },
-              { title: "2. Prepare as superfícies proximais", text: "Planos-guia e remoção de interferências vêm antes do nicho oclusal." },
-              { title: "3. Reduza a crista marginal", text: "Cerca de 1,5 mm para dar volume ao apoio." },
-              { title: "4. Escave o assoalho", text: "Forma de colher, apical à crista, sem ângulos vivos." },
-              { title: "5. Confirme o espaço oclusal", text: "O apoio precisa caber sem interferir no antagonista." },
-              { title: "6. Polir e fluoretar", text: "Superfície lisa; aplicar flúor após o preparo, respeitando a compatibilidade com o material de moldagem." },
+              { title: "Planeje no modelo", text: "Defina a via de inserção, o local do nicho e o espaço em relação ao dente antagonista." },
+              { title: "Prepare as superfícies proximais", text: "Conclua o plano-guia e o recontorno proximal antes do nicho oclusal." },
+              { title: "Dê forma ao nicho", text: "Reduza e arredonde a crista marginal. Termine com um assoalho em colher e transições suaves." },
+              { title: "Confira o espaço e faça o acabamento", text: "Confira o espaço para metal rígido e faça o polimento. Aplique o gel fluoretado após a moldagem quando houver incompatibilidade com o alginato." },
+            ],
+          },
+          { type: "diagram", name: "rest-seat-angle", caption: "Esquema baseado nas figuras 6-4 a 6-6. O ângulo é medido entre o apoio oclusal e a parte vertical do conector menor." },
+          {
+            type: "table",
+            head: ["Erro no preparo", "Consequência"],
+            rows: [
+              ["Base estreita ou crista pouco reduzida", "Falta volume para um apoio rígido. O metal pode ficar fino e deformar ou, se mantiver a espessura, ficar alto e interferir na mordida."],
+              ["Assoalho inclinado para a crista", "Se o ângulo ultrapassa 90°, o apoio pode deslizar. A carga ganha um componente horizontal e pode induzir movimento do pilar."],
+              ["Preparar o nicho antes do plano-guia", "O recontorno proximal pode deixar a crista alta e aguda e deslocar o centro do preparo para perto da borda. A correção pode exigir desgaste excessivo."],
+              ["Eliminar o contato no preparo interproximal", "O espaço aberto favorece a impactação de alimentos entre os dentes."],
+              ["Forçar um nicho lingual em esmalte insuficiente", "O desgaste pode expor dentina ou produzir um assento sem suporte adequado."],
             ],
           },
         ],
       },
       {
-        id: "internos",
-        title: "Apoios internos: quando usar",
+        id: "funcao",
+        title: "Apoio · função e transmissão de carga",
         blocks: [
           {
-            type: "p",
-            text: "O apoio interno é uma caixa preparada dentro da coroa, com paredes paralelas ao eixo de inserção. Ele fornece suporte vertical e estabilidade horizontal, mas não é um encaixe retentivo. É indicado em próteses totalmente dentossuportadas.",
+            type: "ul",
+            items: [
+              "Dá suporte vertical e limita o afundamento da PPR em direção aos tecidos.",
+              "Direciona e distribui forças mastigatórias pelos pilares, favorecendo a carga no longo eixo do dente.",
+              "Mantém os componentes e os contatos oclusais na posição planejada e limita a compressão da mucosa.",
+            ],
           },
           {
             type: "callout",
-            kind: "trap",
-            title: "Extremidade livre",
-            text: "Apoio interno em extremidade livre pode aumentar o torque no pilar. Prefira apoio oclusal em colher ou encaixe não travante quando há movimento funcional.",
+            kind: "key",
+            title: "Quem recebe a carga na extremidade livre?",
+            text: "O apoio transmite mais carga ao dente na região próxima ao pilar. À medida que a base se estende para distal, aumenta a participação da mucosa do rebordo.",
+          },
+        ],
+      },
+      {
+        id: "tipos",
+        title: "Apoio · tipos e indicações",
+        blocks: [
+          { type: "diagram", name: "rest-types", caption: "O metal ocupa o nicho na face que dá nome ao apoio." },
+          {
+            type: "table",
+            head: ["Tipo de apoio", "Quando indicar", "O que resolve"],
+            rows: [
+              ["Oclusal", "Molares e pré-molares. É a primeira escolha quando há um pilar posterior adequado.", "Dá suporte vertical. Em extremidade livre, o assentamento raso e arredondado permite movimento funcional com menor torque."],
+              ["Oclusal estendido", "Molar posterior inclinado para mesial em Classe II modificação 1 ou Classe III. Em inclinação acentuada, pode tomar a forma de onlay.", "Favorece a carga axial, limita a tendência de inclinação do pilar e, com onlay, pode restaurar o plano oclusal."],
+              ["Oclusais interproximais", "Quando o retentor direto pede um apoio em cada dente vizinho. As duas peças se unem pelo lado lingual.", "Distribuem a carga entre os dois dentes e reduzem o efeito de cunha da armação."],
+              ["Lingual", "Quando o suporte vem de um dente anterior com contorno favorável. Pode servir como apoio auxiliar ou parte do retentor indireto, preferencialmente em canino.", "Fica mais próximo do eixo de inclinação do dente e é menos visível que o incisal."],
+              ["Incisal", "Quando o lingual é inviável, sobretudo em caninos inferiores hígidos. Usado principalmente como auxiliar ou parte do retentor indireto.", "Oferece suporte definido, com maior braço de alavanca sobre o pilar."],
+              ["Interno (intracoronário)", "PPR totalmente dentossuportada com retentores fundidos nos pilares.", "O assoalho sustenta e as paredes estabilizam. A retenção depende do braço retentivo."],
+            ],
+            note: "O capítulo também descreve o implante como fonte de suporte vertical adicional. Em uma extremidade livre, sua posição pode reduzir a rotação da base.",
           },
         ],
       },
       {
         id: "erros",
-        title: "Erros que a prova explora",
+        title: "Apoio · erros e consequências",
         blocks: [
           {
-            type: "ul",
-            items: [
-              "Nicho raso: pouco volume de metal, apoio deforma.",
-              "Nicho com ângulo vivo: concentra tensão e fratura.",
-              "Crista marginal não reduzida: apoio fica alto e interfere na oclusão.",
-              "Assoalho inclinado para a crista: força horizontal e deslizamento.",
-              "Preparar nicho antes do plano-guia: perde referência e pode expor dentina.",
-              "Usar apoio incisal em dente com suporte periodontal duvidoso.",
+            type: "table",
+            head: ["Erro no desenho ou na indicação", "Consequência"],
+            rows: [
+              ["Apoio fino ou sem assentamento firme", "O metal pode ceder ou deslizar sob a carga. Isso reduz o suporte vertical e permite maior compressão da mucosa."],
+              ["Sobrecontorno do metal ou falta de espaço com o antagonista", "Interferência na mordida e alteração dos contatos planejados."],
+              ["Apoio único ocupando o espaço interproximal", "Pode agir como cunha entre os dentes. O par de apoios, um em cada nicho, distribui a carga."],
+              ["Apoio interno em extremidade livre", "A rotação da base pode fazer o apoio travar e transferir torque ao dente pilar."],
+              ["Escolher o incisal quando há um lingual viável", "Aumenta o braço de alavanca e a tendência de inclinação do pilar. O metal também fica mais visível."],
             ],
           },
         ],
       },
     ],
     keyPoints: [
-      "Apoio = suporte vertical; nicho = preparo que o recebe.",
-      "Nicho oclusal: triângulo arredondado, base ≥ 2,5 mm, profundidade ~1,5 mm, assoalho em colher.",
-      "Ângulo apoio/conector menor < 90° para carga axial.",
-      "Apoio estendido é útil em molar inclinado.",
-      "Apoio interno só em dentossuportada.",
-      "Apoio lingual é preferível ao incisal quando possível.",
+      "Nicho é o assento preparado no dente. Apoio é a parte rígida da PPR que ocupa esse assento.",
+      "No nicho oclusal, a base tem pelo menos 2,5 mm e a redução da crista marginal é de cerca de 1,5 mm.",
+      "Assoalho em colher e ângulo menor que 90° favorecem a carga axial.",
+      "Oclusal em posteriores, lingual em anteriores com contorno favorável e incisal quando o lingual é inviável.",
+      "O apoio oclusal estendido pode ajudar no molar inclinado. O interno é reservado à PPR totalmente dentossuportada.",
     ],
     pitfalls: [
-      "Achar que qualquer depressão serve como nicho.",
-      "Esquecer a redução da crista marginal.",
-      "Indicar apoio interno em extremidade livre.",
-      "Confundir apoio interno com encaixe de retenção.",
+      "Aplicar os 1,5 mm da redução da crista como profundidade de todo nicho oclusal.",
+      "Preparar o nicho oclusal antes do plano-guia.",
+      "Escolher um apoio que trave o pilar durante a rotação da base de extremidade livre.",
     ],
     mnemonics: [
-      "Nicho: 2,5 de base, 1,5 de profundidade, 90° ou menos.",
-      "Lingual > incisal quando o cíngulo permite.",
+      "Para o oclusal, base ≥ 2,5 mm, redução da crista ≈ 1,5 mm e ângulo < 90°.",
+      "Nicho recebe. Apoio sustenta.",
     ],
   },
   {
@@ -245,6 +230,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "partes",
         title: "As quatro partes do conjunto",
         blocks: [
+          { type: "diagram", name: "clasp-parts", caption: "Vista oclusal de um conjunto circunferencial sobre um pré-molar." },
           {
             type: "table",
             head: ["Parte", "Função", "Localização"],
@@ -265,6 +251,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "tipos",
         title: "Tipos de grampo",
         blocks: [
+          { type: "diagram", name: "clasp-types", caption: "Compare de onde os braços retentivos partem e onde tocam a coroa." },
           {
             type: "table",
             head: ["Tipo", "Como funciona", "Melhor indicação", "Limitações"],
@@ -311,6 +298,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "fatores",
         title: "O que aumenta ou diminui a retenção",
         blocks: [
+          { type: "diagram", name: "survey", caption: "A região retentiva depende da via de inserção escolhida." },
           {
             type: "table",
             head: ["Fator", "Efeito"],
@@ -412,6 +400,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "porque",
         title: "Por que ele existe",
         blocks: [
+          { type: "diagram", name: "indirect", caption: "O apoio anterior se opõe ao levantamento da base posterior." },
           {
             type: "p",
             text: "Quando a base de extremidade livre se afasta do rebordo, a prótese roda em torno da linha de fulcro. Sem um componente do outro lado, a base sobe e a prótese se desloca. O retentor indireto impede essa rotação.",
@@ -430,6 +419,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "fulcro",
         title: "Linha de fulcro por classe",
         blocks: [
+          { type: "diagram", name: "fulcrum", caption: "O desenho dos apoios muda a posição do eixo de rotação." },
           {
             type: "table",
             head: ["Classe", "Linha de fulcro", "Onde colocar o retentor indireto"],
@@ -610,6 +600,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "materiais",
         title: "Resina x metal",
         blocks: [
+          { type: "diagram", name: "bases", caption: "A sela corresponde à parte da prótese que repousa sobre o rebordo." },
           {
             type: "table",
             head: ["Critério", "Base de resina", "Base metálica"],
@@ -634,6 +625,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "extensao",
         title: "Extensão e adaptação",
         blocks: [
+          { type: "diagram", name: "pressure", caption: "Uma base bem adaptada distribui a carga por uma área de suporte maior." },
           {
             type: "ul",
             items: [
@@ -674,6 +666,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "oclusao",
         title: "Oclusão em PPR",
         blocks: [
+          { type: "diagram", name: "occlusal-check", caption: "Base estável e contatos oclusais precisam ser avaliados em conjunto." },
           {
             type: "ol",
             items: [
@@ -697,6 +690,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "reembasamento",
         title: "Reembasamento e troca de base",
         blocks: [
+          { type: "diagram", name: "reline", caption: "A camada acrescentada fica na superfície interna da base." },
           {
             type: "ul",
             items: [
@@ -791,6 +785,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "pilares",
         title: "Avaliação dos pilares",
         blocks: [
+          { type: "diagram", name: "guide-plane", caption: "Dois dentes limitam o espaço intercalar. As faces proximais ajudam a orientar a inserção." },
           {
             type: "table",
             head: ["Fator", "O que observar"],
@@ -816,6 +811,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "porclasse",
         title: "Desenho por classe de Kennedy",
         blocks: [
+          { type: "diagram", name: "fulcrum", caption: "Localize primeiro os limites da falha e os apoios do caso." },
           {
             type: "table",
             head: ["Classe", "Suporte", "Desenho típico", "Cuidados"],
@@ -865,6 +861,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "especiais",
         title: "Situações especiais",
         blocks: [
+          { type: "diagram", name: "torus", caption: "A forma e a extensão do tórus influenciam a escolha do conector." },
           {
             type: "table",
             head: ["Situação", "Estratégia"],

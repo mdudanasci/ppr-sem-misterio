@@ -169,6 +169,9 @@ function renderPlanningArch(c, opts) {
   var interactive = Boolean(opts.interactive);
   var action = opts.action || "abutment";
   var positions = planningArchPositions(arch);
+  if (opts.omitTeeth) {
+    positions = positions.filter(function (point) { return !opts.omitTeeth.includes(point.id); });
+  }
   var inclined = positions.find(function (point) { return point.id === c.inclinedTooth; });
   if (inclined) {
     inclined.y -= 5;
@@ -216,6 +219,7 @@ var PLANNING_CONNECTOR_SHAPES = {
   placa_palatina: "M100 153 Q102 108 127 91 Q143 82 157 86 Q179 74 201 86 Q216 82 233 91 Q258 108 260 153 L265 233 Q179 250 95 233Z",
   conector_u: "M101 221 L105 158 Q106 110 135 97 Q180 75 225 97 Q254 110 255 158 L259 221 L237 219 L233 160 Q232 126 213 116 Q180 100 147 116 Q128 126 127 160 L123 219Z", 
   cinta_simples: "M103 150 Q178 169 257 150 L264 193 Q180 210 96 193Z",
+  barra_palatina_simples: "M102 164 Q180 176 258 164 L260 176 Q180 191 100 176Z",
   barra_palatina_ap: "M111 147 Q113 111 141 100 Q180 83 219 100 Q247 111 249 147 L258 222 Q180 235 102 222Z M113 213 Q180 225 247 213 L239 149 Q233 119 215 111 Q180 95 145 111 Q127 119 121 149Z",
   barra_lingual: "M118 217 Q111 184 133 137 Q152 101 180 101 Q208 101 227 137 Q249 184 242 217 L234 215 Q238 182 218 144 Q200 111 180 111 Q160 111 142 144 Q122 182 126 215Z",
   placa_lingual: "M113 211 Q110 175 123 138 Q123 121 135 109 Q136 99 147 94 Q150 86 161 87 Q167 80 180 85 Q193 80 199 87 Q210 86 213 94 Q224 99 225 109 Q237 121 237 138 Q250 175 247 211 L234 217 Q239 184 218 144 Q201 111 180 111 Q159 111 142 144 Q121 184 126 217Z",

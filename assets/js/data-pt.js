@@ -69,6 +69,12 @@ window.PT_DATA = {
               "text": "Exame intraoral e reabsorção do rebordo residual"
             },
             {
+              "type": "summary-image",
+              "src": "assets/img/reabsorcao.svg",
+              "alt": "Arcos maxilar e mandibular com setas que indicam a direção predominante da reabsorção.",
+              "caption": "Compare a redução do rebordo superior com o padrão de reabsorção da mandíbula."
+            },
+            {
               "type": "p",
               "text": "A inspeção sistemática inclui mucosas, língua, músculos e tecidos que recobrem o rebordo. Lesões, hipertrofias ou atrofias, glândulas salivares alteradas e áreas sensíveis podem mudar a prioridade e a execução do tratamento. A sensibilidade à palpação merece atenção porque alterações musculares ou intra-articulares podem modificar a posição de repouso e o arco de fechamento mandibular, dificultando registros intermaxilares."
             },
@@ -93,6 +99,18 @@ window.PT_DATA = {
               "text": "Candidíase e hiperplasia fibrosa inflamatória"
             },
             {
+              "type": "summary-image",
+              "src": "assets/img/estomatite.svg",
+              "alt": "Área difusa de vermelhidão sob a base de uma prótese total superior.",
+              "caption": "O contorno tracejado indica a área coberta pela base."
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/epulis.svg",
+              "alt": "Pregas hiperplásicas no vestíbulo, junto à borda da prótese.",
+              "caption": "A figura mostra onde podem aparecer pregas de tecido associadas à irritação crônica da borda."
+            },
+            {
               "type": "p",
               "text": "A candidíase eritematosa ou atrófica crônica aparece como inflamação da mucosa sob a área de suporte, frequentemente no palato. O texto relaciona a predisposição à presença da prótese, à redução da ação antimicrobiana salivar sob a base, à higiene deficiente e ao uso contínuo, sobretudo durante a noite, quando o fluxo salivar diminui. A saliva estagnada favorece a permanência de metabólitos microbianos."
             },
@@ -115,6 +133,12 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Síndrome da combinação"
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/sindrome.svg",
+              "alt": "Prótese total superior em oposição a arcada inferior com extremidade livre posterior e carga anterior.",
+              "caption": "A figura ilustra como a perda de suporte posterior pode concentrar a carga na região anterior."
             },
             {
               "type": "p",
@@ -295,6 +319,11 @@ window.PT_DATA = {
               "text": "Correções da extensão e dos selamentos da base"
             },
             {
+              "type": "diagram",
+              "name": "reline",
+              "caption": "Corte esquemático para entender a perda e a recuperação da adaptação da superfície interna."
+            },
+            {
               "type": "p",
               "text": "A base pode estar subestendida ou sobre-estendida em relação à área chapeável permitida pela anatomofisiologia. A subextensão compromete retenção e possivelmente estabilidade; a sobre-extensão pode traumatizar a mucosa do fundo de vestíbulo. O capítulo mostra que correções podem incluir remoção de tecido que impede uma extensão adequada, redução do flange traumático ou aumento controlado da base."
             },
@@ -317,6 +346,12 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Restabelecimento da dimensão vertical de oclusão"
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/dvo.svg",
+              "alt": "Comparação entre a posição mandibular de repouso e a de oclusão, com o espaço funcional livre.",
+              "caption": "O espaço funcional livre corresponde à diferença entre a dimensão vertical de repouso e a de oclusão."
             },
             {
               "type": "p",
@@ -399,6 +434,11 @@ window.PT_DATA = {
               "text": "Objetivos e seleção da moldeira de estoque"
             },
             {
+              "type": "diagram",
+              "name": "trays",
+              "caption": "Compare como as duas moldeiras se relacionam com o rebordo."
+            },
+            {
               "type": "p",
               "text": "O capítulo atribui quatro objetivos à moldagem do rebordo edentado: deformar o mínimo possível os tecidos, obter extensão apropriada da base, permitir selamento periférico funcional e registrar com fidelidade os tecidos que entrarão em contato com a prótese. A moldagem anatômica deve preservar a arquitetura dos tecidos para que a moldeira individual possa ser ajustada sem apagar características relevantes, sobretudo em mucosa flácida."
             },
@@ -441,6 +481,12 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Moldagem com godiva"
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/materiais.svg",
+              "alt": "Comparação esquemática entre materiais elásticos, rígidos após a presa e termoplásticos.",
+              "caption": "A godiva é termoplástica. O alginato e os silicones são materiais elásticos."
             },
             {
               "type": "p",
@@ -523,6 +569,11 @@ window.PT_DATA = {
               "text": "Moldeira individual: adaptação, alívios e materiais"
             },
             {
+              "type": "diagram",
+              "name": "trays",
+              "caption": "Compare como as duas moldeiras se relacionam com o rebordo."
+            },
+            {
               "type": "p",
               "text": "A moldagem funcional é realizada com moldeira individual construída o mais adaptada possível ao modelo anatômico, pois alguma compressão sempre ocorre; uma moldeira bem ajustada limita a deformação àquela já produzida na moldagem inicial. A moldeira deve ser rígida para não deformar o material de moldagem e deve permanecer passivamente assentada no rebordo durante os movimentos funcionais."
             },
@@ -571,6 +622,11 @@ window.PT_DATA = {
               "text": "Vedamento da arcada superior"
             },
             {
+              "type": "diagram",
+              "name": "pt-maxilla",
+              "caption": "Referências anatômicas em vista oclusal da maxila."
+            },
+            {
               "type": "p",
               "text": "O capítulo divide a borda superior em espaço coronomaxilar, fundo de vestíbulo bucal, fundo de vestíbulo labial, freio labial e término posterior. O espaço coronomaxilar varia conforme o processo coronoide e deve ser avaliado com movimentos mandibulares; quando a anatomia permite, seu preenchimento com borda mais espessa aumenta a área de retenção. Os lados são moldados separadamente para observar a ação de cada processo coronoide."
             },
@@ -593,6 +649,11 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Vedamento da arcada inferior"
+            },
+            {
+              "type": "diagram",
+              "name": "pt-mandible",
+              "caption": "Referências anatômicas em vista oclusal da mandíbula."
             },
             {
               "type": "p",
@@ -686,6 +747,11 @@ window.PT_DATA = {
               "text": "Bases de prova"
             },
             {
+              "type": "diagram",
+              "name": "wax-rims",
+              "caption": "O plano de orientação é formado pelo rolete de cera sobre a base de prova."
+            },
+            {
               "type": "p",
               "text": "Bases rígidas de resina sobre modelos de trabalho oferecem mais estabilidade para os registros que bases de cera dobrada. Áreas retentivas do modelo podem exigir alívio conforme o material e a técnica."
             },
@@ -757,6 +823,12 @@ window.PT_DATA = {
               "text": "Orientação do plano oclusal"
             },
             {
+              "type": "summary-image",
+              "src": "assets/img/planos.svg",
+              "alt": "Vista frontal com uma linha que passa pelas pupilas e perfil com linha da asa do nariz ao trágus.",
+              "caption": "A mostra a linha interpupilar. B mostra a referência do plano de Camper no perfil."
+            },
+            {
               "type": "p",
               "text": "O plano é comparado às referências de Camper e à linha bipupilar, podendo-se usar esquadro de Fox. A avaliação final inclui a harmonia com o lábio inferior ao sorrir, o espaço para dentes posteriores e a função; referências craniométricas não devem ser tratadas isoladamente."
             }
@@ -794,6 +866,12 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Dimensão vertical"
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/dvo.svg",
+              "alt": "Comparação entre a posição mandibular de repouso e a de oclusão, com o espaço funcional livre.",
+              "caption": "O espaço funcional livre corresponde à diferença entre a dimensão vertical de repouso e a de oclusão."
             },
             {
               "type": "p",
@@ -851,6 +929,11 @@ window.PT_DATA = {
               "text": "Escolha do articulador"
             },
             {
+              "type": "diagram",
+              "name": "articulator",
+              "caption": "Vista lateral simplificada dos modelos e do registro que posiciona os dois arcos."
+            },
+            {
               "type": "p",
               "text": "O livro desaconselha articuladores de charneira, que não simulam adequadamente os movimentos mandibulares. Apresenta articuladores semiajustáveis, com técnica descrita para o tipo Arcon, e opções pré-ajustadas em médias."
             },
@@ -906,6 +989,11 @@ window.PT_DATA = {
               "text": "Inspeção e ajuste preventivo da base"
             },
             {
+              "type": "diagram",
+              "name": "pressure-indicator",
+              "caption": "A pasta indicadora ajuda a localizar áreas de pressão sob a base antes de ajustar."
+            },
+            {
               "type": "p",
               "text": "Antes de ajustar a oclusão, o capítulo orienta examinar a base em contato com a mucosa. O profissional deve ouvir onde a pessoa percebe dor ou trauma e inspecionar a superfície interna visualmente e pelo tato, procurando irregularidades e asperezas que possam lesar os tecidos."
             },
@@ -932,6 +1020,12 @@ window.PT_DATA = {
               "text": "Ajuste oclusal em prótese total"
             },
             {
+              "type": "summary-image",
+              "src": "assets/img/oclusao.svg",
+              "alt": "Três arcadas mostram contatos em um lado, nos dois lados e na região anterior.",
+              "caption": "A concentra contatos em um lado. B apresenta contatos bilaterais. C concentra contatos na região anterior."
+            },
+            {
               "type": "p",
               "text": "O ajuste deve seguir o padrão funcional definido no planejamento. Antes de iniciar, é necessário saber quais contatos se espera obter. O capítulo recomenda evidenciar os contatos, em especial em posição cêntrica, com papel de articulação e começar pela região em que o paciente relata os primeiros contatos prematuros."
             },
@@ -956,6 +1050,12 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Higiene da prótese e dos tecidos"
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/higiene.svg",
+              "alt": "Quatro quadros mostram limpeza com escova macia, limpeza interna, uso de produtos compatíveis e abrasão por pasta.",
+              "caption": "A limpeza inclui a face interna da prótese e o cuidado com a escolha do produto."
             },
             {
               "type": "p",
@@ -1050,6 +1150,12 @@ window.PT_DATA = {
             {
               "type": "h3",
               "text": "Prótese total convencional: fluxos possíveis"
+            },
+            {
+              "type": "summary-image",
+              "src": "assets/img/fluxo.svg",
+              "alt": "Linha do tempo em seis etapas para a confecção de prótese total com moldeira individual.",
+              "caption": "O fluxo passa por moldagem anatômica, moldagem funcional, base de prova, ajuste dos planos, prova dos dentes e prótese final."
             },
             {
               "type": "p",

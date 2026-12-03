@@ -76,6 +76,9 @@ function renderRoute(skipScroll) {
   } else if (path === "/planejamento") {
     html = renderPlanningHubPage();
     title = "Planejamento";
+  } else if (path === "/planejamento/kennedy") {
+    html = renderKennedyPracticePage();
+    title = "Treino de Kennedy";
   } else if (path.indexOf("/planejamento/") === 0) {
     var planId = decodeURIComponent(path.slice("/planejamento/".length));
     var planCase = PLANNING_MAP[planId];
@@ -335,6 +338,11 @@ function handleAction(el, event) {
     case "reset-planning":
       resetPlanning();
       break;
+    case "reset-kennedy-practice":
+      state.kennedyPractice = {};
+      renderRoute();
+      document.querySelector(".kennedy-form select").focus({ preventScroll: true });
+      break;
     case "show-planning-gabarito":
       if (planningSession) {
         planningSession.showIdeal = !planningSession.showIdeal;
@@ -379,6 +387,10 @@ document.addEventListener("click", function (e) {
 });
 document.addEventListener("change", function (e) {
   var t = e.target;
+  if (t.matches(".kennedy-form select")) {
+    updateKennedyPractice(t.form, false);
+    return;
+  }
   if (t.matches("[data-flash-select]")) {
     setFlashFilter(t.dataset.flashSelect, t.value);
     return;
@@ -405,6 +417,11 @@ document.addEventListener("change", function (e) {
     if (t.value) toast("Data da prova salva.");
     return;
   }
+});
+document.addEventListener("submit", function (e) {
+  if (!e.target.matches(".kennedy-form")) return;
+  e.preventDefault();
+  updateKennedyPractice(e.target, true);
 });
 document.addEventListener("input", function (e) {
   var t = e.target;

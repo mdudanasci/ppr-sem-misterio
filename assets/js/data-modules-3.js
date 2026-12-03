@@ -20,6 +20,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "delineador",
         title: "Delineador: o que é e para que serve",
         blocks: [
+          { type: "diagram", name: "survey", caption: "O delineador ajuda a relacionar o contorno da coroa à direção de inserção." },
           {
             type: "p",
             text: "O delineador é um instrumento que mantém uma ponta ou lâmina vertical em relação fixa com o modelo. Ele identifica paralelismo, equador protético, áreas retentivas e interferências. Também pode receber peça de mão para fresar planos-guia, nichos internos e padrões de cera.",
@@ -48,6 +49,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "eixo",
         title: "Fatores que determinam o eixo",
         blocks: [
+          { type: "diagram", name: "guide-plane", caption: "Planos-guia compatíveis orientam o deslocamento da armação." },
           {
             type: "table",
             head: ["Fator", "Pergunta", "Efeito"],
@@ -86,6 +88,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "bloqueio",
         title: "Bloqueio e alívio",
         blocks: [
+          { type: "diagram", name: "blockout", caption: "A área em verde representa o material de bloqueio ou de alívio." },
           {
             type: "table",
             head: ["Procedimento", "O que faz", "Onde usar"],
@@ -251,6 +254,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "moldeira",
         title: "Moldeira de estoque x individual",
         blocks: [
+          { type: "diagram", name: "trays", caption: "Vista oclusal esquemática. As setas comparam o contorno da moldeira e o rebordo." },
           {
             type: "compare",
             left: {
@@ -282,6 +286,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "funcional",
         title: "Moldagem anatômica x funcional",
         blocks: [
+          { type: "diagram", name: "functional-impression", caption: "A faixa verde é o material de moldagem. O tracejado indica a referência anatômica." },
           {
             type: "table",
             head: ["Tipo", "O que registra", "Quando usar"],
@@ -300,6 +305,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "alterado",
         title: "Técnica do modelo alterado",
         blocks: [
+          { type: "diagram", name: "altered-cast", caption: "O novo registro posterior mantém sua relação com a região dentada preservada." },
           {
             type: "steps",
             items: [
@@ -374,6 +380,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "fluxo",
         title: "Visão geral do fluxo",
         blocks: [
+          { type: "diagram", name: "fabrication", caption: "Acompanhe a mesma estrutura do padrão em cera à prótese final." },
           {
             type: "steps",
             items: [
@@ -433,6 +440,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "prova",
         title: "Prova da armação: critérios",
         blocks: [
+          { type: "diagram", name: "framework", caption: "A armação é avaliada antes do acréscimo da resina e dos dentes artificiais." },
           {
             type: "table",
             head: ["Critério", "O que verificar"],
@@ -561,6 +569,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "pip",
         title: "Ajuste da base com pasta indicadora",
         blocks: [
+          { type: "diagram", name: "pressure-indicator", caption: "Vista da superfície interna que entra em contato com a mucosa." },
           {
             type: "p",
             text: "A pasta indicadora mostra onde a base está comprimindo o tecido. Aplique uma camada fina, assente a prótese com pressão digital e inspecione. As áreas que aparecem através da pasta são as que precisam de alívio.",
@@ -582,6 +591,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "oclusao",
         title: "Ajuste oclusal",
         blocks: [
+          { type: "diagram", name: "occlusal-check", caption: "Os pontos azuis representam marcas do papel articular." },
           {
             type: "ul",
             items: [
@@ -780,6 +790,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "ptppr",
         title: "PPR x Prótese Total",
         blocks: [
+          { type: "diagram", name: "ppr-vs-pt", caption: "Compare as regiões da arcada que sustentam cada prótese." },
           {
             type: "table",
             head: ["Critério", "PPR", "PT"],

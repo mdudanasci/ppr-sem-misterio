@@ -125,6 +125,10 @@ function renderModulePage(id) {
   var isRead = !!state.readModules[m.id];
   var cards = moduleCards(m.id);
   var qs = moduleQuestions(m.id);
+  var source = esc(m.source);
+  if (IS_LOCAL_SITE && m.sourceUrl) {
+    source = '<a class="text-link" href="' + esc(m.sourceUrl) + '" target="_blank" rel="noopener">' + source + '</a>';
+  }
   var idx = ALL_MODULES.indexOf(m);
   var next = ALL_MODULES[idx + 1];
   var toc = m.sections.map(function (s) {
@@ -136,6 +140,8 @@ function renderModulePage(id) {
   var keypoints = (m.keyPoints || []).length ? '<div class="keypoints-card"><h3>O que não pode esquecer</h3><ul>' + m.keyPoints.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>" : "";
   var pitfalls = (m.pitfalls || []).length ? '<div class="pitfalls-card"><h3>Pegadinhas de prova</h3><ul>' + m.pitfalls.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "";
   var mnemonics = (m.mnemonics || []).length ? '<div class="mnemonic-card"><h3>Para memorizar</h3><ul>' + m.mnemonics.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "";
+  var kennedyPractice = m.id === "kennedy" ? '<div class="end-card kennedy-practice-link"><div><h3>Treino de Kennedy</h3><p>Aplique a classificação a ' + KENNEDY_EXERCISES.length + ' arcadas ilustradas.</p></div>' +
+    '<a class="btn secondary" href="#/planejamento/kennedy">' + icon("quiz") + 'Treinar classificação</a></div>' : "";
   var actions = '<div class="reader-actions"><button class="btn ' + (isRead ? "secondary" : "") + '" data-action="toggle-read" data-id="' + m.id + '">' + icon(isRead ? "check-circle" : "check") + (isRead ? "Marcar como não lido" : "Marcar como estudado") + '</button>' +
     (cards.length ? '<a class="btn secondary" href="#/flashcards?deck=' + m.deck + '&module=' + m.id + '">' + icon("cards") + 'Flashcards do módulo</a>' : "") +
     (qs.length ? '<a class="btn secondary" href="#/questoes?deck=' + m.deck + (m.deck === "PT" ? "" : "&module=" + m.id) + '">' + icon("quiz") + (m.deck === "PT" ? "Questões de PT" : "Questões do módulo") + '</a>' : "") +
@@ -145,9 +151,9 @@ function renderModulePage(id) {
   return '<div class="reader-layout"><div class="reader-main">' +
     '<div class="reader-hero"><div class="reader-top"><span class="reader-number">MÓDULO ' + esc(m.number) + '</span><span class="chip ' + (m.deck === "PT" ? "blue" : "green") + '">' + (m.deck === "PT" ? "Prótese total" : "PPR") + '</span></div>' +
     '<h1>' + esc(m.title) + '</h1><p class="reader-sub">' + esc(m.subtitle) + '</p>' +
-    '<div class="reader-meta"><span>' + icon("clock") + m.minutes + ' min</span><span>' + icon("book") + m.sections.length + ' seções</span><span>' + icon("cards") + cards.length + ' cartões</span><span>' + icon("quiz") + qs.length + ' questões</span><span class="source">' + esc(m.source) + '</span></div></div>' +
+    '<div class="reader-meta"><span>' + icon("clock") + m.minutes + ' min</span><span>' + icon("book") + m.sections.length + ' seções</span><span>' + icon("cards") + cards.length + ' cartões</span><span>' + icon("quiz") + qs.length + ' questões</span><span class="source">' + source + '</span></div></div>' +
     ((m.objectives || []).length ? '<div class="reader-objectives"><strong>Ao terminar, você deve saber</strong><ul>' + m.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>" : "") +
-    '<div class="reader-overview"><p>' + esc(m.overview) + "</p></div>" + sections +
+    '<div class="reader-overview"><p>' + esc(m.overview) + "</p></div>" + kennedyPractice + sections +
     '<div class="module-end">' + keypoints + pitfalls + mnemonics + endActions + '</div></div>' +
     '<aside class="reader-aside"><div class="toc"><strong>Neste capítulo</strong>' + toc + '</div>' + actions + '<div class="reader-note"><strong>Como estudar</strong>Leia uma seção, feche o resumo e explique em voz alta. Se travar, volte ao ponto específico.</div></aside></div>';
 }

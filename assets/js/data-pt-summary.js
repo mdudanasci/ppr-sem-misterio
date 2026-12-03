@@ -8,6 +8,12 @@ window.PT_SUMMARY = {
       title: "Diagnóstico e exame do paciente edentado",
       blocks: [
         {
+          "type": "summary-image",
+          "src": "assets/img/reabsorcao.svg",
+          "alt": "Arcos maxilar e mandibular com setas que indicam a direção predominante da reabsorção.",
+          "caption": "Compare a redução do rebordo superior com o padrão de reabsorção da mandíbula."
+        },
+        {
           type: "p",
           text: "O exame começa pela queixa, história médica e expectativas. Depois vêm o exame extraoral, o intraoral, os modelos de estudo e, quando indicado, radiografias. O objetivo é saber se o paciente tolera a prótese, qual suporte existe e quais condições precisam ser tratadas antes.",
         },
@@ -43,6 +49,16 @@ window.PT_SUMMARY = {
       title: "Anatomia protética: onde a prótese se apoia",
       blocks: [
         {
+          "type": "diagram",
+          "name": "pt-maxilla",
+          "caption": "Referências anatômicas em vista oclusal da maxila."
+        },
+        {
+          "type": "diagram",
+          "name": "pt-mandible",
+          "caption": "Referências anatômicas em vista oclusal da mandíbula."
+        },
+        {
           type: "table",
           head: ["Arcada", "Estruturas-chave", "Cuidado"],
           rows: [
@@ -66,6 +82,11 @@ window.PT_SUMMARY = {
       id: "pt-moldagem",
       title: "Moldagem: anatômica, funcional e bordas",
       blocks: [
+        {
+          "type": "diagram",
+          "name": "trays",
+          "caption": "Compare como as duas moldeiras se relacionam com o rebordo."
+        },
         {
           type: "p",
           text: "A moldagem inicial com moldeira de estoque serve para o modelo de estudo e para confeccionar a moldeira individual. A moldagem final busca registrar a forma de suporte e os limites funcionais. Em prótese total, a borda é parte da retenção e da estabilidade.",
@@ -105,6 +126,17 @@ window.PT_SUMMARY = {
       title: "Bases de prova, planos de orientação e DVO",
       blocks: [
         {
+          "type": "diagram",
+          "name": "wax-rims",
+          "caption": "O plano de orientação é formado pelo rolete de cera sobre a base de prova."
+        },
+        {
+          "type": "summary-image",
+          "src": "assets/img/dvo.svg",
+          "alt": "Comparação entre a posição mandibular de repouso e a de oclusão, com o espaço funcional livre.",
+          "caption": "O espaço funcional livre corresponde à diferença entre a dimensão vertical de repouso e a de oclusão."
+        },
+        {
           type: "p",
           text: "As bases de prova precisam ser estáveis, adaptadas e retentivas. Os planos de orientação permitem transferir referências de estética, suporte labial e dimensão vertical para a montagem dos dentes.",
         },
@@ -133,6 +165,12 @@ window.PT_SUMMARY = {
       id: "pt-oclusao",
       title: "Montagem, dentes artificiais e oclusão",
       blocks: [
+        {
+          "type": "summary-image",
+          "src": "assets/img/oclusao.svg",
+          "alt": "Três arcadas mostram contatos em um lado, nos dois lados e na região anterior.",
+          "caption": "A concentra contatos em um lado. B apresenta contatos bilaterais. C concentra contatos na região anterior."
+        },
         {
           type: "p",
           text: "A montagem depende de registros intermaxilares, articulador e seleção dos dentes. A oclusão em prótese total busca contatos bilaterais e equilíbrio nos movimentos, respeitando o esquema oclusal e as condições do paciente.",
@@ -164,6 +202,12 @@ window.PT_SUMMARY = {
       title: "Confecção e processamento",
       blocks: [
         {
+          "type": "summary-image",
+          "src": "assets/img/fluxo.svg",
+          "alt": "Linha do tempo em seis etapas para a confecção de prótese total com moldeira individual.",
+          "caption": "O fluxo passa por moldagem anatômica, moldagem funcional, base de prova, ajuste dos planos, prova dos dentes e prótese final."
+        },
+        {
           type: "steps",
           items: [
             { title: "1. Prova dos planos", text: "Estabilidade, DVO, estética e referências." },
@@ -184,6 +228,11 @@ window.PT_SUMMARY = {
       id: "pt-instalacao",
       title: "Instalação, ajustes e problemas comuns",
       blocks: [
+        {
+          "type": "diagram",
+          "name": "pressure-indicator",
+          "caption": "A pasta indicadora ajuda a localizar áreas de pressão sob a base antes de ajustar."
+        },
         {
           type: "p",
           text: "Na instalação, ajuste primeiro a base com pasta indicadora de pressão e depois a oclusão. Oriente higiene, uso, remoção e retorno. A prótese não deve ser entregue sem ajuste e sem instruções.",
@@ -206,6 +255,12 @@ window.PT_SUMMARY = {
       id: "pt-manutencao",
       title: "Manutenção, higiene e revisão",
       blocks: [
+        {
+          "type": "summary-image",
+          "src": "assets/img/higiene.svg",
+          "alt": "Quatro quadros mostram limpeza com escova macia, limpeza interna, uso de produtos compatíveis e abrasão por pasta.",
+          "caption": "A limpeza inclui a face interna da prótese e o cuidado com a escolha do produto."
+        },
         {
           type: "ul",
           items: [

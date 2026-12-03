@@ -54,7 +54,7 @@ window.PPR_FLASHCARDS = [
   { id: "ppr-fc-052", deck: "PPR", moduleId: "apoios", topic: "Apoios", front: "Qual a profundidade de redução da crista marginal?", back: "Cerca de 1,5 mm, para dar volume ao apoio.", source: "McCracken, cap. 6" },
   { id: "ppr-fc-053", deck: "PPR", moduleId: "apoios", topic: "Apoios", front: "Qual deve ser o ângulo entre apoio e conector menor?", back: "Menor que 90°, para que a carga seja axial.", source: "McCracken, cap. 6" },
   { id: "ppr-fc-054", deck: "PPR", moduleId: "apoios", topic: "Apoios", front: "Quando usar apoio estendido?", back: "Em molar inclinado para mesial, para direcionar a força ao longo eixo e evitar mais inclinação.", source: "McCracken, cap. 6" },
-  { id: "ppr-fc-055", deck: "PPR", moduleId: "apoios", topic: "Apoios", front: "Apoio interno pode em extremidade livre?", back: "Não é o preferido; pode aumentar torque. Prefira apoio oclusal em colher ou encaixe não travante.", source: "McCracken, cap. 6" },
+  { id: "ppr-fc-055", deck: "PPR", moduleId: "apoios", topic: "Apoios", front: "Quando indicar o apoio interno?", back: "Em PPR totalmente dentossuportada. Na extremidade livre, o travamento do apoio durante a rotação da base pode gerar torque no pilar.", source: "McCracken, cap. 6" },
   { id: "ppr-fc-056", deck: "PPR", moduleId: "apoios", topic: "Apoios", front: "Por que o apoio lingual é melhor que o incisal?", back: "Fica mais próximo do eixo de rotação do dente e é mais estético.", source: "McCracken, cap. 6" },
 
   // Retentores diretos

@@ -454,7 +454,7 @@ window.STUDY_PLAN = [
     title: "Apoios e grampos",
     focus: "A parte que a prova adora detalhar",
     tasks: [
-      { label: "Ler módulo 06 — Apoios e nichos", type: "module", id: "apoios" },
+      { label: "Ler módulo 06 — Nichos e apoios", type: "module", id: "apoios" },
       { label: "Ler módulo 07 — Retentores diretos", type: "module", id: "retentores" },
       { label: "Fazer flashcards de RPI e tipos de grampo", type: "flashcards", id: "retentores" },
       { label: "Responder 10 questões de apoios/grampos", type: "questions", id: "retentores" },

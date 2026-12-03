@@ -20,6 +20,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "definicao",
         title: "O que é uma PPR",
         blocks: [
+          { type: "diagram", name: "ppr-vs-pt", caption: "A base se adapta ao rebordo. Na parcial, a armação também usa os dentes remanescentes." },
           {
             type: "p",
             text: "É uma prótese removível que repõe dentes e tecidos orais contíguos em uma arcada parcialmente desdentada. Ela é instalada e removida pelo paciente e se apoia em dentes pilares e/ou no rebordo residual.",
@@ -40,6 +41,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "suporte",
         title: "Os dois tipos de suporte",
         blocks: [
+          { type: "diagram", name: "support", caption: "Observe onde a carga chega em cada desenho." },
           {
             type: "compare",
             left: {
@@ -264,7 +266,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "classes",
         title: "As quatro classes",
         blocks: [
-          { type: "diagram", name: "kennedy", caption: "Representação esquemática. Os dentes ausentes aparecem em terracota." },
+          { type: "diagram", name: "kennedy", caption: "Vista oclusal da maxila. As falhas aparecem em terracota e o tracejado marca a linha média." },
           {
             type: "table",
             head: ["Classe", "Área desdentada", "Suporte principal", "Marca clínica"],
@@ -287,6 +289,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "modificacoes",
         title: "Modificações",
         blocks: [
+          { type: "diagram", name: "modifications", caption: "Conte áreas desdentadas separadas, mesmo quando a quantidade de dentes ausentes é igual." },
           {
             type: "p",
             text: "Modificação é toda área desdentada adicional que não determina a classe. Ela é contada pelo número de áreas, não pela extensão. Um espaço pequeno e um espaço enorme contam igual: uma modificação.",
@@ -424,6 +427,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "tensao",
         title: "Tensão, carga e tolerância",
         blocks: [
+          { type: "diagram", name: "pressure", caption: "Mesma carga, duas áreas de contato. O trecho em rosa escuro destaca onde a pressão se concentra." },
           {
             type: "p",
             text: "Toda carga oclusal gera tensão nos dentes e nos tecidos. Se a tensão ultrapassa a tolerância fisiológica, aparecem reabsorção, inflamação, mobilidade e desconforto. O objetivo biomecânico é distribuir e direcionar as forças para que isso não aconteça.",
@@ -443,6 +447,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "suporte",
         title: "Dente x mucosa: a origem do problema",
         blocks: [
+          { type: "diagram", name: "support", caption: "O desenho exagera o deslocamento da mucosa para tornar a diferença de suporte visível." },
           {
             type: "table",
             head: ["Característica", "Dente pilar", "Mucosa/rebordo"],
@@ -470,7 +475,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "movimentos",
         title: "Os três movimentos da extremidade livre",
         blocks: [
-          { type: "diagram", name: "movements", caption: "Os três eixos de rotação da base de extremidade livre." },
+          { type: "diagram", name: "movements", caption: "Cada quadro isola um movimento. O traço branco indica a posição de referência e o ponto verde marca o eixo visto em corte ou de cima." },
           {
             type: "table",
             head: ["Movimento", "Eixo", "O que causa", "Como controlar"],
@@ -490,6 +495,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "fulcro",
         title: "Linha de fulcro e alavancas",
         blocks: [
+          { type: "diagram", name: "fulcrum", caption: "A linha tracejada une os apoios que definem o eixo nos exemplos." },
           {
             type: "ul",
             items: [
@@ -503,6 +509,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
             type: "p",
             text: "A alavanca é uma barra rígida que gira em torno de um fulcro. O braço de potência vai do fulcro à força; o braço de resistência vai do fulcro à resistência. Quando o braço de potência é maior, a força aplicada ao dente aumenta. O cantiléver é uma viga apoiada em apenas uma extremidade e deve ser evitado.",
           },
+          { type: "diagram", name: "lever", caption: "A seta mostra a carga na base posterior. O círculo verde indica a posição do apoio." },
           {
             type: "callout",
             kind: "trap",
@@ -515,6 +522,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "controle",
         title: "Como o desenho controla o movimento",
         blocks: [
+          { type: "diagram", name: "indirect", caption: "O apoio anterior fica do lado oposto à base em relação ao fulcro." },
           {
             type: "table",
             head: ["Problema", "Componente/estratégia", "Raciocínio"],
@@ -559,6 +567,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "im-plantes",
         title: "Implantes como apoio",
         blocks: [
+          { type: "diagram", name: "implant", caption: "Corte lateral da extremidade livre com um ponto de suporte adicional." },
           {
             type: "p",
             text: "Um implante pode transformar parte de uma prótese dentomucosossuportada em dentossuportada. Ele reduz ou elimina a rotação da extremidade livre, diminui o braço de alavanca e melhora a estabilidade. É uma ferramenta de desenho, não apenas um substituto de dente.",
@@ -617,7 +626,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
     subtitle: "O mapa completo: quem faz o quê e onde",
     minutes: 12,
     tags: ["foco", "visual", "cai muito"],
-    source: "McCracken, cap. 5 (introdução) e caps. 5–9",
+    source: "McCracken, 12ª ed., caps. 5–9",
     overview:
       "Toda PPR é um sistema de componentes com funções específicas. Saber nomear, localizar e justificar cada elemento é metade da prova de planejamento.",
     objectives: [
@@ -630,9 +639,9 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "mapa",
         title: "O mapa dos componentes",
         blocks: [
-          { type: "diagram", name: "components", caption: "Armação inferior esquemática: conectores, apoios, grampos, retentor indireto e base." },
+          { type: "diagram", name: "components", caption: "Vista oclusal de uma PPR inferior de extremidade livre bilateral." },
           {
-            type: "ol",
+            type: "ul",
             items: [
               "Conector maior.",
               "Conectores menores.",
@@ -647,28 +656,27 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
             type: "callout",
             kind: "key",
             title: "Não confunda",
-            text: "O grampo é um conjunto: conector menor, apoio, braço retentivo e braço de oposição. O retentor direto é a função de retenção, não o nome de uma peça isolada.",
+            text: "Um grampo é um tipo de retentor direto. No conjunto, a ponta flexível retém, o apoio sustenta e o braço rígido de oposição ajuda a estabilizar a PPR e a neutralizar a força lateral no pilar.",
           },
         ],
       },
       {
         id: "funcoes",
-        title: "As cinco funções do sistema",
+        title: "Retenção, suporte e estabilidade",
         blocks: [
+          { type: "diagram", name: "component-functions", caption: "As setas indicam as direções de carga ou movimento que a prótese precisa controlar." },
           {
             type: "table",
-            head: ["Função", "Pergunta que responde", "Componentes típicos"],
+            head: ["Princípio", "Movimento que controla", "Onde atua"],
             rows: [
-              ["Suporte", "O que impede a prótese de afundar?", "Apoios, base, rebordo"],
-              ["Retenção", "O que impede a prótese de sair?", "Grampos, encaixes, retenção secundária"],
-              ["Estabilidade", "O que impede a prótese de deslizar?", "Braços de reciprocidade, planos-guia, conectores rígidos"],
-              ["Reciprocidade", "O que neutraliza a força do braço retentivo?", "Braço oposto rígido, placa proximal, apoio"],
-              ["Conexão", "O que mantém tudo unido e distribui forças?", "Conector maior e conectores menores"],
+              ["Retenção", "A PPR se desprende ou a base se levanta do rebordo.", "Braço retentivo ou encaixe contra a remoção. Retentor indireto contra o levantamento da base de extremidade livre por rotação."],
+              ["Suporte", "A PPR afunda em direção aos tecidos sob a carga mastigatória.", "Apoios nos dentes pilares. Na extremidade livre, a base também transmite parte da carga à mucosa do rebordo."],
+              ["Estabilidade", "A PPR desliza de lado ou bascula durante a função.", "Braços rígidos de oposição, placas proximais em contato com planos-guia, conector maior rígido e adaptação da base."],
             ],
           },
           {
             type: "p",
-            text: "Uma prótese pode ter retenção e não ter estabilidade, ou ter suporte e não ter retenção. O desenho precisa das três. A prova gosta de misturar esses conceitos.",
+            text: "A reciprocidade neutraliza a força lateral que a ponta retentiva exerce sobre o pilar ao passar pelo equador protético. A conexão rígida mantém os componentes unidos para que trabalhem em conjunto.",
           },
         ],
       },
@@ -678,17 +686,24 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         blocks: [
           {
             type: "table",
-            head: ["Componente", "Função principal", "Regra de ouro"],
+            head: ["Componente", "Princípio em que mais atua", "Como atua"],
             rows: [
-              ["Conector maior", "Unir e distribuir forças", "Rígido, livre de tecidos móveis, sem irritar gengiva"],
-              ["Conector menor", "Ligar componente ao conector maior", "Rígido, com alívio e forma definida"],
-              ["Apoio", "Suporte vertical", "Carga axial, nicho bem preparado"],
-              ["Nicho", "Receber o apoio", "Triângulo arredondado, base ≥ 2,5 mm, profundidade ~1,5 mm"],
-              ["Braço retentivo", "Retenção", "Flexível, ponta no terço cervical, retenção calibrada"],
-              ["Braço de oposição", "Reciprocidade/estabilidade", "Rígido, contato com plano-guia"],
-              ["Retentor indireto", "Resistir à rotação", "Longe da extremidade livre, em dente com suporte"],
-              ["Base", "Suportar dentes e contatar rebordo", "Extensão máxima dentro dos limites fisiológicos"],
+              ["Braço retentivo do grampo ou encaixe", "Retenção direta", "A ponta flexível do grampo ocupa uma área retentiva do pilar e resiste à saída da PPR pela via de remoção. O encaixe oferece retenção pelo acoplamento de suas partes."],
+              ["Retentor indireto", "Retenção indireta", "Um apoio auxiliar ligado rigidamente à armação, posicionado à frente da linha de fulcro, limita a rotação que levanta a base de extremidade livre. A eficácia aumenta com a distância perpendicular à linha de fulcro."],
+              ["Apoio no nicho", "Suporte dentário", "O apoio se assenta no nicho e transmite a carga ao pilar, de preferência ao longo do eixo do dente. No nicho oclusal convencional, a base do triângulo tem pelo menos 2,5 mm e a redução da crista é de cerca de 1,5 mm."],
+              ["Base da prótese", "Suporte mucoso e estabilidade", "Sustenta os dentes artificiais. Na extremidade livre, a base bem adaptada e estendida dentro dos limites fisiológicos distribui a carga sobre o rebordo. A adaptação também ajuda a limitar deslocamentos laterais."],
+              ["Braço de oposição (recíproco)", "Estabilidade e reciprocidade", "O braço rígido ajuda a conter deslocamentos laterais da PPR e neutraliza a força que a ponta retentiva exerce sobre o pilar durante a inserção e a remoção."],
+              ["Placa proximal em contato com o plano-guia", "Estabilidade e guia de inserção", "O contato orienta a trajetória de inserção e remoção e limita deslocamentos laterais."],
+              ["Conector maior", "Estabilidade entre os lados da arcada", "Sua rigidez une os lados da PPR e distribui forças. Na maxila, os desenhos que recobrem áreas adequadas do palato também podem contribuir para o suporte."],
+              ["Conector menor", "Transmissão de forças", "Liga apoios, retentores e bases ao conector maior. Sua rigidez permite que o suporte, a retenção e a estabilidade obtidos nesses componentes atuem sobre o conjunto."],
+              ["Dentes artificiais", "Função mastigatória", "Recebem a carga da mastigação e a transmitem à base. A disposição dos contatos oclusais influencia a estabilidade da PPR."],
             ],
+          },
+          {
+            type: "callout",
+            kind: "key",
+            title: "Exemplo em uma Classe I de Kennedy",
+            text: "Ao mastigar, os apoios nos pilares e as bases sobre os rebordos limitam o afundamento. Se um alimento pegajoso tentar levantar uma base, os retentores diretos resistem à saída da PPR e o retentor indireto limita a rotação da base. Durante os movimentos laterais, os braços rígidos, as placas proximais e o conector maior ajudam a manter o conjunto estável.",
           },
         ],
       },
@@ -728,9 +743,9 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
           {
             type: "ul",
             items: [
-              "Apoio não é retentor. Apoio suporta; retentor retém.",
+              "O apoio do grampo dá suporte. Um apoio auxiliar, em posição adequada em relação ao fulcro, atua como retentor indireto da base.",
               "Conector maior não é base. O conector une; a base contata o rebordo.",
-              "Retentor indireto não é um grampo extra. É um apoio/conector que resiste à rotação.",
+              "Na retenção indireta, o apoio auxiliar trabalha com o conector rígido para limitar a rotação que levanta a base.",
               "Plano-guia não é nicho. O plano-guia é uma superfície paralela ao eixo; o nicho recebe o apoio.",
               "Reciprocidade não é retenção. É a força oposta que impede o dente de se mover.",
             ],
@@ -815,6 +830,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         id: "regras",
         title: "Regras de localização",
         blocks: [
+          { type: "diagram", name: "lingual-spacing", caption: "Corte esquemático da região lingual. As proporções ajudam a localizar as estruturas." },
           {
             type: "table",
             head: ["Regra", "Mandíbula", "Maxila"],
@@ -822,7 +838,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
               ["Distância mínima da gengiva", "Borda superior da barra lingual ≥ 4 mm", "Borda do conector palatino ≥ 6 mm"],
               ["Espaço para barra lingual", "≥ 8 mm entre margem gengival e assoalho bucal", "Não se aplica"],
               ["Forma da barra lingual", "Meia pera; borda inferior arredondada", "—"],
-              ["Alívio", "Sob toda a barra/placa, especialmente assoalho e gengiva", "Rafe e tórus; contato íntimo no restante do palato"],
+              ["Alívio", "Prever alívio sobre tecidos moles e onde o metal cruza a gengiva", "Adaptar ao palato duro e aliviar tórus ou rafe proeminente quando necessário"],
               ["Cruzamento da linha média", "—", "Em ângulo reto, nunca diagonal"],
               ["Tecidos móveis", "Evitar assoalho bucal e freio lingual", "Evitar palato mole"],
             ],
@@ -831,7 +847,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
             type: "callout",
             kind: "exam",
             title: "Números que caem",
-            text: "Barra lingual: 4 mm da gengiva e 4 mm de altura mínima. Placa lingual quando há menos de 8 mm de espaço. Conector palatino: 6 mm da gengiva. Cinta posterior: pelo menos 8 mm de largura.",
+            text: "Na mandíbula, a barra lingual convencional pede pelo menos 8 mm de espaço funcional. São 4 mm de afastamento da gengiva e 4 mm de altura para a barra. Na maxila, lembre dos 6 mm de afastamento da margem gengival e dos 8 mm de largura da cinta posterior no desenho anteroposterior.",
           },
         ],
       },
@@ -840,21 +856,44 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         title: "Conectores maiores mandibulares",
         blocks: [
           {
-            type: "table",
-            head: ["Tipo", "Quando indicar", "Cuidados"],
-            rows: [
-              ["Barra lingual", "Padrão; espaço suficiente no assoalho bucal", "Meia pera, 4 mm da gengiva, alívio, borda inferior arredondada"],
-              ["Placa lingual", "Assoalho alto, menos de 8 mm; Classe I com rebordo reabsorvido; dentes periodontalmente comprometidos", "Fina, adaptada aos dentes; não é retentor indireto por si só"],
-              ["Barra sublingual", "Freio lingual alto ou retenção lingual que exigiria bloqueio excessivo", "Fica mais baixa e posterior; contraindicada com tórus lingual interferente"],
-              ["Barra lingual + grampo contínuo", "Necessidade de suporte/estabilização anterior", "Pode reter alimentos; exige apoios terminais"],
-              ["Grampo contínuo", "Quando a placa lingual exigiria bloqueio excessivo", "Menos rígido; pode ser desconfortável"],
-              ["Barra vestibular", "Casos raros de inclinação lingual severa ou tórus", "Evitar; preferir preparo/recontorno ou cirurgia"],
-              ["Swing-Lock", "Pilares desfavoráveis, contorno dental ruim, prognóstico duvidoso", "Higiene e cooperação são essenciais"],
-            ],
+            type: "callout",
+            kind: "key",
+            title: "Comece pelo espaço do lado da língua",
+            text: "Com 8 mm ou mais de espaço funcional, pense primeiro na barra lingual. Com menos espaço, avalie a placa lingual. A barra sublingual depende de haver espaço mais abaixo e de os movimentos do freio e do assoalho permitirem.",
           },
           {
-            type: "p",
-            text: "A barra lingual e a placa lingual são os conectores mandibulares mais usados. A barra é o padrão quando há espaço; a placa é a alternativa quando a barra ficaria muito próxima da gengiva ou quando é preciso estabilizar dentes anteriores.",
+            type: "diagram",
+            name: "connectors-lower",
+            rules: {
+              barra_lingual: {
+                when: "Há pelo menos 8 mm entre a margem da gengiva e o assoalho bucal em função.",
+                caution: "Reserve 4 mm de afastamento da gengiva e cerca de 4 mm de altura para a barra em meia pera.",
+              },
+              placa_lingual: {
+                when: "Falta espaço para a barra lingual ou é útil estabilizar os dentes anteriores.",
+                caution: "Planeje apoios e higiene. A retenção indireta vem dos apoios posicionados para resistir à rotação.",
+              },
+              barra_sublingual: {
+                when: "Falta espaço para a barra convencional, mas o assoalho permite acomodar uma barra mais baixa e posterior.",
+                caution: "Freio lingual alto, tórus que ocupa esse espaço ou interferência do assoalho em movimento contraindicam o desenho.",
+              },
+              barra_vestibular: {
+                when: "Um tórus lingual volumoso ou dentes muito inclinados para a língua inviabilizam o conector pelo lado interno.",
+                caution: "É uma opção excepcional. Confira espaço no vestíbulo e o efeito na estética.",
+              },
+              barra_dupla: {
+                when: "Há espaço para a barra lingual e também se deseja contato estabilizador nos dentes anteriores.",
+                caution: "O grampo contínuo superior precisa de apoios nas extremidades. Avalie a limpeza entre as duas barras.",
+              },
+              grampo_continuo: {
+                when: "Uma placa lingual exigiria preencher retenções demais entre dentes anteriores muito desalinhados.",
+                caution: "Planeje os apoios nas pontas e avalie se o metal ficará visível em espaços entre os dentes.",
+              },
+              swing_lock: {
+                when: "Faltam pilares importantes ou o contorno dos dentes dificulta o uso de grampos convencionais.",
+                caution: "Confira espaço do lado do lábio, higiene e capacidade de abrir e fechar a trava.",
+              },
+            },
           },
         ],
       },
@@ -863,22 +902,40 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
         title: "Conectores maiores maxilares",
         blocks: [
           {
-            type: "table",
-            head: ["Tipo", "Quando indicar", "Observações"],
-            rows: [
-              ["Cinta palatina simples", "Classe III bilateral com espaços curtos", "Rígida, pouco volume; não usar para extremidade livre"],
-              ["Cinta combinada anteroposterior", "Quase todos os desenhos superiores; Classes II e IV", "Mais rígida; cinta posterior ≥ 8 mm; anterior longe da língua"],
-              ["Placa palatina", "Classe I, rebordo reabsorvido, necessidade de suporte e retenção", "Recobre ≥ metade do palato duro; contato íntimo; alívio em rafe/tórus"],
-              ["Conector em U", "Tórus maxilar inoperável que se estende posteriormente", "Menos rígido; usar quando não há alternativa"],
-              ["Barra palatina simples", "Casos selecionados", "Raramente justificada; pouca rigidez e cobertura"],
-              ["Barra palatina anteroposterior", "Necessidade de rigidez com menor cobertura", "Une barras anterior e posterior; boa rigidez"],
-            ],
+            type: "callout",
+            kind: "key",
+            title: "Comece pelo suporte e pela anatomia do palato",
+            text: "Em vãos curtos entre dentes, pense na cinta simples. Para unir os lados com rigidez e manter o centro aberto, compare os desenhos anteroposteriores. Se precisar de mais apoio no palato, pense na placa palatina.",
           },
           {
-            type: "callout",
-            kind: "trap",
-            title: "Tórus palatino",
-            text: "Não se coloca metal sob pressão sobre tórus ou rafe. O alívio é obrigatório. Se o tórus for inoperável e muito extenso, o conector em U pode ser a saída.",
+            type: "diagram",
+            name: "connectors-upper",
+            rules: {
+              barra_palatina_simples: {
+                when: "Em casos selecionados, com vãos intercalares curtos e suporte vindo dos dentes.",
+                caution: "A barra estreita precisa de espessura para ficar rígida. Cobre pouco palato e pode incomodar a língua.",
+              },
+              cinta_simples: {
+                when: "Há espaços posteriores curtos entre dentes, especialmente em uma Classe III bilateral.",
+                caution: "A faixa larga e fina distribui a carga. Extremidades livres longas costumam pedir outro desenho.",
+              },
+              barra_palatina_ap: {
+                when: "É preciso unir os lados com rigidez e limitar a área de palato coberta.",
+                caution: "As barras são mais estreitas que as cintas e oferecem menos área de contato com o palato.",
+              },
+              cinta_ap: {
+                when: "Busca-se rigidez e estabilidade cruzada com uma abertura central. Pode servir em Classes II e IV, conforme o caso.",
+                caution: "Mantenha as cintas largas e planas. A cinta posterior tem pelo menos 8 mm de largura no desenho ensinado aqui.",
+              },
+              placa_palatina: {
+                when: "É útil ampliar o apoio no palato, por exemplo em uma Classe I superior com rebordo reabsorvido ou poucos dentes remanescentes.",
+                caution: "Planeje cobertura ampla no palato duro e avalie alívio onde houver tórus ou rafe proeminente.",
+              },
+              conector_u: {
+                when: "Um tórus palatino extenso e inoperável impede a passagem da faixa posterior de um desenho mais rígido.",
+                caution: "A abertura posterior facilita contornar o tórus, mas reduz a rigidez. Reserve para anatomia que limita as outras opções.",
+              },
+            },
           },
         ],
       },
@@ -890,7 +947,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
             type: "steps",
             items: [
               { title: "1. Veja o suporte", text: "Extremidade livre pede conector que ajude a estabilidade e, muitas vezes, cobertura palatina ampla." },
-              { title: "2. Meça o espaço", text: "Na mandíbula, menos de 8 mm entre gengiva e assoalho bucal favorece placa lingual ou barra sublingual." },
+              { title: "2. Meça o espaço", text: "Na mandíbula, menos de 8 mm de espaço funcional favorece a placa lingual. A sublingual é uma opção se a forma e os movimentos do assoalho permitirem." },
               { title: "3. Avalie a gengiva", text: "O conector não pode invadir tecido móvel nem irritar a margem gengival." },
               { title: "4. Procure tórus e rafe", text: "Alivie ou mude o desenho. Não force contato." },
               { title: "5. Pense na língua", text: "Volume, bordas e localização influenciam fala e conforto." },
@@ -909,14 +966,9 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
             text: "Conectores menores ligam componentes ao conector maior. Eles podem unir apoios, grampos, bases de resina e retentores indiretos. Devem ser rígidos, bem adaptados e livres de retenções desnecessárias.",
           },
           {
-            type: "ul",
-            items: [
-              "Função de união e transmissão de forças.",
-              "Função de estabilização quando contatam planos-guia.",
-              "Função de retenção da base de resina, com malha ou grade.",
-              "Devem cruzar a gengiva de forma abrupta e em ângulo reto com o conector maior.",
-              "Precisam de alívio adequado para não traumatizar tecidos.",
-            ],
+            type: "diagram",
+            name: "minor-connectors",
+            caption: "Compare o contato do metal com o dente no plano-guia e a folga sob o metal na passagem sobre a gengiva.",
           },
           {
             type: "callout",
@@ -936,7 +988,7 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
               "Usar barra lingual sem 4 mm de distância da gengiva.",
               "Indicar placa lingual sem avaliar higiene e suporte periodontal.",
               "Usar cinta palatina simples em extremidade livre.",
-              "Não aliviar rafe palatina ou tórus.",
+              "Comprimir tórus ou rafe palatina proeminente.",
               "Fazer conector muito fino e perder rigidez.",
               "Esquecer que a placa lingual não é retentor indireto por si só.",
             ],
@@ -947,8 +999,8 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
     keyPoints: [
       "Conector maior: une, distribui e estabiliza; precisa ser rígido.",
       "Barra lingual: 4 mm da gengiva; placa lingual quando espaço < 8 mm.",
-      "Conector palatino: 6 mm da gengiva; rafe e tórus aliviados.",
-      "Cinta A-P é a mais rígida; placa palatina é útil em Classe I.",
+      "Conector palatino: 6 mm da gengiva; avaliar alívio em regiões proeminentes.",
+      "A cinta e a barra A-P são desenhos rígidos. A placa palatina amplia o apoio no palato.",
       "U é exceção para tórus inoperável.",
       "Conectores menores ligam componentes e devem ser rígidos e aliviados.",
     ],
