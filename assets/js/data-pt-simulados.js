@@ -279,7 +279,6 @@ var PT_TRUE_FALSE = [
 var PT_MIXED_EXAMS = [
   { number: "01", letter: "A", caseId: "plan-classe-i",
     questions: [1, 4, 21, 19, 5, 11, 25], previousQuestions: [1, 4, 7, 10, 13, 16, 25],
-    options: ["FFFVVVV", "VFFFVVV", "VVFFFVV", "VFVFVFF", "VFFVVVF"],
     scenario: "Paciente de 58 anos com ausência de 36, 37, 46 e 47. Os caninos e pré-molares estão hígidos, com bom periodonto. O rebordo posterior tem reabsorção moderada.",
     written: [
       "Considere apoios mesiais em 35 e 45. Planeje a posição dos apoios auxiliares em relação à linha de fulcro.",
@@ -289,7 +288,6 @@ var PT_MIXED_EXAMS = [
     ] },
   { number: "02", letter: "B", caseId: "plan-classe-ii-superior",
     questions: [2, 6, 8, 12, 17, 23, 26], previousQuestions: [2, 5, 8, 11, 17, 22, 28],
-    options: ["FVVFFVF", "VFVVVFF", "FFVFVVF", "FVVFVFF", "FVFFVFV"],
     scenario: "Os dentes 16 e 17 estão ausentes. O 15 está hígido e o 27 é o dente mais posterior do outro lado. A maxila tem palato sem tórus. Boa higiene e antagonistas naturais.",
     written: [
       "Considere apoio mesial no 15 e apoio oclusal no 27. Localize o apoio auxiliar no lado oposto e afastado da linha de fulcro.",
@@ -299,7 +297,6 @@ var PT_MIXED_EXAMS = [
     ] },
   { number: "03", letter: "C", caseId: "plan-classe-iii",
     questions: [3, 7, 9, 13, 18, 20, 28], previousQuestions: [3, 6, 9, 12, 14, 19, 29],
-    options: ["VFFVVVF", "FFFVVFF", "VFVFVVV", "VVFFVVF", "VFFVFVV"],
     scenario: "O 36 está ausente. O 35 e o 37 estão hígidos e têm bom periodonto. A higiene é boa e os dentes antagonistas são naturais.",
     written: [
       "Um desenho possível é apoio oclusal distal em 35 e mesial em 37, junto ao espaço a reabilitar.",
@@ -309,7 +306,6 @@ var PT_MIXED_EXAMS = [
     ] },
   { number: "04", letter: "D", caseId: "plan-classe-iv",
     questions: [10, 14, 15, 22, 24, 31, 33], previousQuestions: [1, 5, 7, 13, 18, 23, 26],
-    options: ["FVVVFVF", "FVVFVFF", "FFVVVVF", "VFFVVVF", "FFVFVVV"],
     scenario: "Ausência de 11, 12, 21 e 22. Caninos e dentes posteriores presentes. A paciente tem linha do sorriso alta e se preocupa com a exibição de metal.",
     written: [
       "Considere apoios linguais nos cíngulos de 13 e 23, conforme anatomia e espaço com os antagonistas.",
@@ -319,7 +315,6 @@ var PT_MIXED_EXAMS = [
     ] },
   { number: "05", letter: "E", caseId: "plan-torus",
     questions: [16, 29, 32, 35, 37, 44, 47], previousQuestions: [2, 6, 10, 15, 20, 24, 27],
-    options: ["VVFVFFF", "FVVVVVF", "FFFVFFV", "VVFFVFF", "FVFVVFF"],
     scenario: "Ausência de 16, 17, 26 e 27. Um tórus palatino inoperável chega à junção entre os palatos duro e mole e impede uma faixa posterior. Os pré-molares estão presentes.",
     written: [
       "Considere apoios mesiais em 15 e 25 e apoios auxiliares anteriores para retenção indireta.",
@@ -329,7 +324,6 @@ var PT_MIXED_EXAMS = [
     ] },
   { number: "06", letter: "F", caseId: "plan-molar-inclinado",
     questions: [27, 30, 36, 42, 50, 54, 59], previousQuestions: [3, 4, 8, 16, 21, 25, 30],
-    options: ["VFVFFFF", "VFFVFVF", "FFFFFVF", "VFVVFVV", "VVFVVVF"],
     scenario: "Os dentes 36, 46 e 47 estão ausentes. O 35 e o 37 estão presentes, e o 45 tem coroa curta e inclinação mesial. A paciente quer evitar implantes.",
     written: [
       "Planeje apoio mesial no 45 se o pilar, o preparo e o espaço permitirem. Use apoios em 35 e 37 nas duas bordas do espaço do 36.",

@@ -439,8 +439,8 @@ document.addEventListener("click", function (e) {
 });
 document.addEventListener("change", function (e) {
   var t = e.target;
-  if (t.matches("[data-pt-sequence]")) {
-    setMixedExamPT(t.dataset.ptSequence, t.value);
+  if (t.matches("[data-mixed-exam][data-vf-id]")) {
+    setMixedExamPT(t.dataset.mixedExam, t.dataset.vfId, t.value);
     return;
   }
   if (t.matches(".kennedy-form select")) {

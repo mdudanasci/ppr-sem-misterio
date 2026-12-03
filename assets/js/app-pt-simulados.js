@@ -8,7 +8,6 @@ var PT_EXAM_WRITTEN_FIELDS = [
 
 var PT_TRUE_FALSE_MAP = Object.fromEntries(PT_TRUE_FALSE.map(function (item) { return [item.id, item]; }));
 var PT_TRUE_FALSE_PREVIOUS_MAP = Object.fromEntries(PT_TRUE_FALSE_PREVIOUS.map(function (item) { return [item.id, item]; }));
-var PT_EXAM_OPTION_LETTERS = "ABCDE";
 var PT_MIXED_EXAM_MAP = Object.fromEntries(PT_MIXED_EXAMS.map(function (exam) { return [exam.number, exam]; }));
 var PT_EXAM_PLANNING_CASES = Object.fromEntries(PT_MIXED_EXAMS.map(function (exam) {
   var base = PLANNING_MAP[exam.caseId];
@@ -33,7 +32,7 @@ var PT_EXAM_PLANNING_CASES = Object.fromEntries(PT_MIXED_EXAMS.map(function (exa
 }));
 
 function mixedExamAttempt(number) {
-  return state.mixedExams[number] || (state.mixedExams[number] = { ptChoice: "", planning: {}, submitted: false });
+  return state.mixedExams[number] || (state.mixedExams[number] = { ptAnswers: {}, planning: {}, submitted: false });
 }
 
 function getMixedExam(number) {
@@ -58,12 +57,19 @@ function renderTrueFalseBank() {
     }).join("") + '</div>';
 }
 
+function mixedExamPTAnswers(exam, attempt) {
+  if (attempt.ptAnswers) return attempt.ptAnswers;
+  if (!attempt.ptChoice) return {};
+  return Object.fromEntries(exam.questions.map(function (id, index) { return [id, attempt.ptChoice[index]]; }));
+}
+
 function mixedExamPTReview(exam, attempt) {
-  if (!attempt.ptChoice) {
+  if (!attempt.ptAnswers && !attempt.ptChoice) {
     return exam.previousQuestions.map(function (id) { return { item: PT_TRUE_FALSE_PREVIOUS_MAP[id], selected: attempt.pt[id] }; });
   }
-  return exam.questions.map(function (id, index) {
-    return { item: PT_TRUE_FALSE_MAP[id], selected: attempt.ptChoice[index] };
+  var answers = mixedExamPTAnswers(exam, attempt);
+  return exam.questions.map(function (id) {
+    return { item: PT_TRUE_FALSE_MAP[id], selected: answers[id] };
   });
 }
 
@@ -73,14 +79,14 @@ function renderMixedExamHub() {
     var attempt = state.mixedExams[exam.number];
     var status = "Começar";
     if (attempt && attempt.submitted) status = "Rever correção";
-    else if (attempt && (attempt.ptChoice || Object.keys(attempt.planning).length)) status = "Continuar";
+    else if (attempt && (Object.keys(mixedExamPTAnswers(exam, attempt)).length || Object.keys(attempt.planning).length)) status = "Continuar";
     return '<a class="planning-card mixed-exam-card" href="#/pt/simulados/' + exam.number + '">' +
       '<div class="planning-card-top"><span class="case-level">Simulado ' + exam.number + '</span><span class="chip">' + (c.arch === "upper" ? "Maxila" : "Mandíbula") + '</span></div>' +
       '<h2>' + esc(c.title) + '</h2><div class="planning-card-arch">' + renderPlanningArch(c, { compact: true }) + '</div>' +
       '<div class="planning-card-foot"><span>7 afirmações de V/F + planejamento</span><span class="section-link">' + status + icon("arrow") + '</span></div></a>';
   }).join("");
   return '<a class="section-link" href="#/pt">' + icon("arrow-left") + 'Prótese total</a>' +
-    pageHead("Prótese total e PPR", "Simulados de Reabilitação Oral", "Em cada prova, escolha a sequência de V/F para 7 afirmações de Prótese Total e planeje uma arcada de PPR.", '<a class="btn secondary" href="#/pt/verdadeiro-falso">' + icon("book") + 'Banco de 60 V/F</a>') +
+    pageHead("Prótese total e PPR", "Simulados de Reabilitação Oral", "Em cada prova, marque Verdadeiro ou Falso em 7 afirmações de Prótese Total e planeje uma arcada de PPR.", '<a class="btn secondary" href="#/pt/verdadeiro-falso">' + icon("book") + 'Banco de 60 V/F</a>') +
     '<div class="planning-grid mixed-exam-grid">' + cards + '</div>';
 }
 
@@ -93,39 +99,25 @@ function renderMixedExamWrittenFields(answers) {
     }).join("") + '</section>';
 }
 
-function formatPTSequence(sequence) {
-  return sequence.split("").join(" · ");
-}
-
 function renderMixedExamPT(exam, attempt, review) {
   var partHeading = '<section class="mixed-exam-pt" id="mixed-exam-pt"><h2>Parte 1 · Prótese Total</h2>';
   if (review) {
-    var summary = "";
-    if (attempt.ptChoice) {
-      var correctSequence = review.map(function (answer) { return answer.item.correct; }).join("");
-      var chosenLetter = PT_EXAM_OPTION_LETTERS[exam.options.indexOf(attempt.ptChoice)];
-      var correctLetter = PT_EXAM_OPTION_LETTERS[exam.options.indexOf(correctSequence)];
-      summary = '<div class="mixed-exam-vf mixed-exam-sequence-review"><p><strong>Sua alternativa</strong> ' +
-        chosenLetter + ' — ' + formatPTSequence(attempt.ptChoice) + '</p><p><strong>Gabarito</strong> ' +
-        correctLetter + ' — ' + formatPTSequence(correctSequence) + '</p></div>';
-    }
-    return partHeading + summary + review.map(function (answer, index) {
+    return partHeading + review.map(function (answer, index) {
       var correct = answer.selected === answer.item.correct;
       return '<article class="case-question mixed-exam-vf"><h3><span>' + (index + 1) + '</span>' + esc(answer.item.statement) + '</h3>' +
         '<span class="chip ' + (correct ? "green" : "terra") + '">' + (correct ? "Acertou" : "Rever") + '</span> <span class="small">Sua resposta: ' + trueFalseLabel(answer.selected) + '</span>' +
         '<div class="mixed-exam-explanation">' + renderTrueFalseExplanation(answer.item) + '</div></article>';
     }).join("") + '</section>';
   }
-  return partHeading + '<p>Analise as afirmações. Considere V para as verdadeiras e F para as falsas.</p>' +
-    '<ol class="mixed-exam-statements">' + exam.questions.map(function (id) {
-      return '<li>' + esc(PT_TRUE_FALSE_MAP[id].statement) + '</li>';
-    }).join("") + '</ol>' +
-    '<fieldset class="mixed-exam-vf"><legend>Qual é a sequência, de cima para baixo?</legend><div class="mixed-exam-options">' +
-    exam.options.map(function (sequence, index) {
-      return '<label><input type="radio" name="pt-sequence" value="' + sequence + '" data-pt-sequence="' + exam.number + '"' +
-        (attempt.ptChoice === sequence ? " checked" : "") + '><strong>' + PT_EXAM_OPTION_LETTERS[index] + '</strong><span>' +
-        formatPTSequence(sequence) + '</span></label>';
-    }).join("") + '</div></fieldset></section>';
+  var answers = mixedExamPTAnswers(exam, attempt);
+  return partHeading + exam.questions.map(function (id, index) {
+    return '<fieldset class="mixed-exam-vf"><legend><span class="mixed-exam-question-number">' + (index + 1) + '.</span> ' +
+      esc(PT_TRUE_FALSE_MAP[id].statement) + '</legend><div class="mixed-exam-options">' +
+      ["V", "F"].map(function (value) {
+        return '<label><input type="radio" name="vf-' + id + '" value="' + value + '" data-mixed-exam="' + exam.number + '" data-vf-id="' + id + '"' +
+          (answers[id] === value ? " checked" : "") + '><span>' + trueFalseLabel(value) + '</span></label>';
+      }).join("") + '</div></fieldset>';
+  }).join("") + '</section>';
 }
 
 function renderMixedExamPage(number) {
@@ -154,12 +146,13 @@ function renderMixedExamPage(number) {
     correction + renderMixedExamPT(exam, attempt, review) + planning;
 }
 
-function setMixedExamPT(number, sequence) {
+function setMixedExamPT(number, id, value) {
   var exam = getMixedExam(number);
-  if (!exam || !exam.options.includes(sequence)) return;
+  if (!exam || !exam.questions.includes(Number(id)) || (value !== "V" && value !== "F")) return;
   var attempt = mixedExamAttempt(number);
   if (attempt.submitted) return;
-  attempt.ptChoice = sequence;
+  attempt.ptAnswers = mixedExamPTAnswers(exam, attempt);
+  attempt.ptAnswers[id] = value;
   saveState();
 }
 
@@ -178,9 +171,11 @@ function submitMixedExam(number) {
   var attempt = mixedExamAttempt(number);
   if (attempt.submitted) return;
   var answers = planningSession.answers;
-  if (!exam.options.includes(attempt.ptChoice)) {
-    toast("Escolha a alternativa com a sequência de verdadeiro ou falso.");
-    document.querySelector("[data-pt-sequence]").focus();
+  var ptAnswers = mixedExamPTAnswers(exam, attempt);
+  var firstBlank = exam.questions.find(function (id) { return ptAnswers[id] !== "V" && ptAnswers[id] !== "F"; });
+  if (firstBlank) {
+    toast("Marque Verdadeiro ou Falso nas sete afirmações.");
+    document.querySelector('[data-vf-id="' + firstBlank + '"]').focus();
     return;
   }
   var unfinished = ["kennedy", "modification", "support", "connector", "direct", "indirect", "base", "impression"].find(function (field) { return !answers[field]; });
