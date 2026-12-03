@@ -174,12 +174,13 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
     subtitle: "Escolher o grampo certo é escolher onde a prótese segura sem machucar",
     minutes: 22,
     tags: ["foco", "cai muito", "visual"],
-    source: "McCracken, cap. 7",
+    source: "McCracken, 12ª ed., cap. 7 (p. 71–85)",
+    sourceUrl: "livros/mccracken.pdf#page=86",
     overview:
       "Retentores diretos resistem ao deslocamento vertical da prótese. O grampo é o tipo mais comum. Ele precisa abraçar mais de 180° do dente, ter reciprocidade, ser passivo em posição e usar a retenção mínima necessária.",
     objectives: [
       "Explicar os princípios do desenho de grampos.",
-      "Comparar grampo circunferencial, barra, anel, combinado e RPI.",
+      "Classificar os grampos em circunferenciais ou de ação de ponta pela direção do braço retentivo.",
       "Selecionar o grampo conforme o pilar e o tipo de suporte.",
     ],
     sections: [
@@ -249,17 +250,51 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
       },
       {
         id: "tipos",
-        title: "Tipos de grampo",
+        title: "Classificação dos grampos",
         blocks: [
+          {
+            type: "p",
+            text: "No McCracken, a família do grampo é definida pela direção em que o braço retentivo chega à área de retenção do dente. O circunferencial vem da oclusal, pelo lado da mastigação. O grampo a barra, também chamado de ação de ponta, vem da cervical, pelo lado da gengiva.",
+          },
+          {
+            type: "compare",
+            left: {
+              title: "Circunferenciais",
+              items: [
+                "Akers (circunferencial convencional)",
+                "Gêmeo",
+                "Em anel e anel invertido",
+                "Múltiplo",
+                "Meio a meio",
+                "Ação reversa, variante do anel (back-action, fig. 7-32)",
+                "Ação reversa em anzol (hairpin, fig. 7-35)",
+              ],
+            },
+            right: {
+              title: "Ação de ponta (a barra)",
+              items: ["Em I", "Em T", "Em T modificado", "Em Y"],
+            },
+          },
+          {
+            type: "table",
+            head: ["Conjunto", "Em qual família entra"],
+            rows: [
+              ["RPI", "Ação de ponta. O braço retentivo em I vem da cervical. O conjunto também tem apoio mesial e placa proximal."],
+              ["RPA", "Circunferencial. O braço retentivo Akers vem da oclusal. O conjunto também tem apoio mesial e placa proximal."],
+              ["Combinado", "Em geral, circunferencial. O braço retentivo é de fio trefilado e o de oposição é fundido. Se o braço retentivo vier da cervical, a abordagem é a barra."],
+            ],
+            note: "O RPI e o RPA pertencem a famílias diferentes pelo braço retentivo. Ambos são desenhados para acomodar o movimento da base de extremidade livre. McCracken, cap. 7, p. 71–85.",
+          },
           { type: "diagram", name: "clasp-types", caption: "Compare de onde os braços retentivos partem e onde tocam a coroa." },
+          { type: "h3", text: "Indicações e limitações" },
           {
             type: "table",
             head: ["Tipo", "Como funciona", "Melhor indicação", "Limitações"],
             rows: [
-              ["Circunferencial", "Abraça o dente vindo da oclusal", "Dentossuportada; padrão em Classe III", "Cobre mais metal; pouco ajuste; estética inferior"],
-              ["Barra (I, T, Y)", "Aproxima da retenção vindo da cervical", "Extremidade livre, áreas de modificação, estética", "Contraindicado com retenção tecidual, vestíbulo raso ou inclinação severa"],
+              ["Akers convencional", "Abraça o dente vindo da oclusal", "Prótese dentossuportada, como na Classe III", "Recobre mais superfície dentária e tem ajuste limitado"],
+              ["Barra (I, T, T modificado e Y)", "Aproxima-se da retenção pela cervical", "Pode ser usado em próteses dentossuportadas ou de extremidade livre, conforme o desenho", "Retenção tecidual, vestíbulo raso ou inclinação acentuada podem impedir a abordagem"],
               ["Anel", "Contorna quase todo o dente", "Retenção difícil de alcançar", "Cobre muito; precisa de suporte; estética ruim"],
-              ["Ação reversa", "Curva em anzol para alcançar retenção abaixo da origem", "Casos limitados em posteriores", "Muito metal; retém alimento; pouca vantagem"],
+              ["Ação reversa em anzol", "Faz uma curva para alcançar a retenção abaixo da origem do braço", "Casos selecionados em dentes posteriores", "Pode recobrir muito do dente e reter alimento"],
               ["Gêmeo", "Dois grampos unidos na ameia", "Classe II/III sem espaço de modificação", "Exige preparo interproximal; fratura se mal preparado"],
               ["Múltiplo", "Dois circunferenciais unidos", "Retenção adicional em dentossuportada", "Duas abordagens de ameia"],
               ["Meio a meio", "Braços de origens diferentes", "Retenção dual em unilateral", "Pouca justificativa em extremidade livre"],
@@ -364,7 +399,8 @@ window.PPR_MODULES = (window.PPR_MODULES || []).concat([
     keyPoints: [
       "Retenção direta resiste à remoção; a secundária vem de contatos íntimos.",
       "Grampo: abraçamento > 180°, apoio, reciprocidade, passividade e retenção mínima.",
-      "Circunferencial é padrão em dentossuportada; barra/RPI em extremidade livre.",
+      "Circunferencial chega pela oclusal. Ação de ponta chega pela cervical.",
+      "RPI usa braço em I e RPA usa Akers. Os dois conjuntos acomodam o movimento da base.",
       "RPI = apoio mesial + placa proximal + I-bar 0,25 mm.",
       "Retenção depende de ângulo, profundidade, comprimento, diâmetro, secção e material.",
       "Pontas retentivas no terço cervical; oposição no terço médio.",
