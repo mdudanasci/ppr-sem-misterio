@@ -14,7 +14,7 @@ window.PLANNING_OPTIONS = {
   ],
   support: [
     { v: "dentossuportada", l: "Dentossuportada", d: "Suporte exclusivo dos dentes, via apoios." },
-    { v: "dentomucosossuportada", l: "Dentomucosossuportada", d: "Suporte misto: dentes + mucosa da extremidade livre." },
+    { v: "dentomucosossuportada", l: "Dentomucosossuportada", d: "Suporte compartilhado entre os dentes e a mucosa sob a base." },
   ],
   connectorLower: [
     { v: "barra_lingual", l: "Barra lingual" },

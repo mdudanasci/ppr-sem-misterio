@@ -50,21 +50,23 @@ function planningAverageScore() {
 function renderPlanningHubPage() {
   var done = planningDoneCount();
   var avg = planningAverageScore();
-  var cards = PLANNING_CASES.map(function (c) {
+  var practice = PLANNING_CASES.filter(function (c) { return c.practiceNumber; });
+  var original = PLANNING_CASES.filter(function (c) { return !c.practiceNumber; });
+  function caseCard(c) {
     var saved = state.planning && state.planning[c.id];
-    return '<a class="planning-card" href="#/planejamento/' + c.id + '"><div class="planning-card-top"><span class="case-level">' + esc(c.level) + '</span>' + (saved ? '<span class="chip green">' + saved.score + '%</span>' : '<span class="chip">' + c.missing.length + ' ausentes</span>') + '</div>' +
+    var label = c.practiceNumber ? "Caso " + c.practiceNumber + " · " + c.level : c.level;
+    return '<a class="planning-card" href="#/planejamento/' + c.id + '"><div class="planning-card-top"><span class="case-level">' + esc(label) + '</span>' + (saved ? '<span class="chip green">' + saved.score + '%</span>' : '<span class="chip">' + c.missing.length + ' ausentes</span>') + '</div>' +
       '<div class="planning-card-arch">' + renderPlanningArch(c, { compact: true, interactive: false }) + '</div>' +
       '<h3>' + esc(c.title) + '</h3><p>' + esc(c.findings.join(" · ")) + '</p>' +
       '<div class="planning-card-foot"><span>' + (saved ? "Última tentativa em " + esc(saved.date) : "Ainda não planejado") + '</span><span class="section-link">' + (saved ? "refazer" : "planejar") + icon("arrow") + '</span></div></a>';
-  }).join("");
-  return pageHead("Planejamento", "Leia a arcada. Planeje. Corrija.", "A professora dá a arcada; aqui você decide classificação, suporte, pilares, apoios, conector, retenção, base e moldagem. O site corrige decisão por decisão e mostra o porquê.", '<a class="btn" href="#/planejamento/' + PLANNING_CASES[0].id + '">' + icon("cases") + 'Começar pelo caso 01</a>') +
+  }
+  return pageHead("Planejamento", "Planejamento de PPR", "Classifique a arcada e escolha suporte, pilares, apoios, conector, retenção, base e moldagem. A correção explica cada decisão.", '<a class="btn" href="#/planejamento/' + practice[0].id + '">' + icon("cases") + 'Começar pelo caso ' + practice[0].practiceNumber + '</a>') +
     '<div class="end-card kennedy-practice-link"><div><h3>Treino de Kennedy</h3><p>Classifique ' + KENNEDY_EXERCISES.length + ' arcadas ilustradas e confira o raciocínio de cada resposta.</p></div>' +
     '<a class="btn secondary" href="#/planejamento/kennedy">' + icon("quiz") + 'Treinar classificação</a></div>' +
     '<div class="planning-stats"><div class="planning-stat"><span>Casos</span><strong>' + PLANNING_CASES.length + '</strong><small>arcadas para planejar</small></div><div class="planning-stat"><span>Concluídos</span><strong>' + done + '</strong><small>com correção salva</small></div><div class="planning-stat"><span>Média</span><strong>' + avg + '%</strong><small>das tentativas</small></div><div class="planning-stat"><span>Correção</span><strong>1 a 1</strong><small>item por item</small></div></div>' +
-    '<div class="planning-intro"><div><span class="eyebrow">Como funciona</span><h2>É o treino da prova, sem a pressão da cadeira.</h2><p>Você recebe uma arcada com dentes ausentes. Escolhe o desenho e o site compara com um planejamento esperado — mostrando o que você acertou, o que ficou parcial e o que precisa rever.</p></div><ol><li>Classifique a arcada e o tipo de suporte.</li><li>Selecione pilares e apoios no mapa.</li><li>Escolha conector, retenção, base e moldagem.</li><li>Receba nota e feedback com o planejamento ideal.</li></ol></div>' +
-    '<div class="section-head"><div><h2>Arcadas para planejar</h2><p>Comece pelas classes mais cobradas. Cada caso tem um nível e um placar salvo.</p></div><span class="chip terra">' + done + '/' + PLANNING_CASES.length + ' concluídos</span></div>' +
-    '<div class="planning-grid">' + cards + '</div>' +
-    '<div class="planning-note">' + icon("bulb") + '<div><strong>Dica de prova:</strong> não basta escolher o componente. A correção também considera a justificativa do desenho: por que aquele apoio, aquele conector e aquele tipo de moldagem. Use o campo de justificativa para treinar a fala.</div></div>';
+    '<div class="section-head"><div><h2>' + practice.length + ' novos casos de PPR</h2><p>Planeje a partir do enunciado e da arcada ilustrada. A classificação aparece na correção.</p></div><span class="chip terra">' + done + '/' + PLANNING_CASES.length + ' concluídos</span></div>' +
+    '<div class="planning-grid">' + practice.map(caseCard).join("") + '</div>' +
+    '<div class="section-head"><div><h2>Casos 01 a 06</h2></div></div><div class="planning-grid">' + original.map(caseCard).join("") + '</div>';
 }
 
 /* ---------- case / form ---------- */
@@ -81,8 +83,9 @@ function renderPlanningCasePage(id, draft) {
   var saved = state.planning && state.planning[c.id];
   var result = planningSession.result;
   var connectorOptions = planningConnectorOptions(c);
-  var directOptions = PLANNING_OPTIONS.direct.filter(function (option) { return c.advancedExam || option.v !== "anel"; });
-  var indirectOptions = PLANNING_OPTIONS.indirect.filter(function (option) { return c.advancedExam || option.v !== "posteriores"; });
+  var showMoreOptions = c.advancedExam || c.practiceNumber;
+  var directOptions = PLANNING_OPTIONS.direct.filter(function (option) { return showMoreOptions || option.v !== "anel"; });
+  var indirectOptions = PLANNING_OPTIONS.indirect.filter(function (option) { return showMoreOptions || option.v !== "posteriores"; });
 
   function selectField(field, label, options, current, hint) {
     var preview = "";
@@ -113,9 +116,9 @@ function renderPlanningCasePage(id, draft) {
   return (isExam ? "" : '<a class="section-link" href="#/planejamento" style="margin-bottom:12px">' + icon("arrow-left") + 'Todos os casos de planejamento</a>') +
     '<div class="planning-case-layout"><div class="planning-case-main">' +
     resultHTML +
-    '<div class="planning-case-head"><div class="planning-case-kicker"><span class="eyebrow">' + (isExam ? "Parte 2 · PPR" : "Caso de planejamento · " + esc(c.level)) + '</span><span class="chip">' + c.missing.length + ' dentes ausentes</span></div>' +
+    '<div class="planning-case-head"><div class="planning-case-kicker"><span class="eyebrow">' + (isExam ? "Parte 2 · PPR" : "Caso " + (c.practiceNumber || "de planejamento") + " · " + esc(c.level)) + '</span><span class="chip">' + c.missing.length + ' dentes ausentes</span></div>' +
     (isExam ? '<h2>' + esc(c.title) + '</h2>' : '<h1>' + esc(c.title) + '</h1><div class="case-findings">' + c.findings.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + '</div>') +
-    '<p class="planning-scenario">' + esc(c.scenario) + '</p></div>' +
+    '<p class="planning-scenario">' + esc(c.scenario) + (c.practiceNumber ? " Desconsidere os terceiros molares." : "") + '</p></div>' +
     '<div class="planning-form"><div class="planning-form-head"><div><span class="eyebrow">Seu planejamento</span><h2>Decida como você trataria esta arcada.</h2></div><span class="chip ' + (result ? "green" : "mustard") + '">' + (result ? "corrigido" : "em andamento") + '</span></div>' +
 
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">1</span><div><h3>Classificação e suporte</h3><p>Olhe primeiro para a área desdentada mais posterior.</p></div></div><div class="planning-field-grid">' +
@@ -129,7 +132,7 @@ function renderPlanningCasePage(id, draft) {
 
     '<section class="planning-section"><div class="planning-section-head"><span class="planning-num">3</span><div><h3>Conexão e retenção</h3><p>Selecione uma opção para ver o formato do componente.</p></div></div><div class="planning-field-grid">' +
     selectField("connector", "Conector maior", connectorOptions, answers.connector, c.arch === "upper" ? "Considere tórus, rafe e cobertura palatina." : "Considere altura do assoalho e gengiva.") +
-    selectField("direct", "Retenção direta principal", directOptions, answers.direct, isExam ? "" : (c.expected.kennedy === "I" || c.expected.kennedy === "II" ? "Foco no pilar terminal da extremidade livre." : "Foco nos pilares adjacentes ao espaço.")) +
+    selectField("direct", "Retenção direta principal", directOptions, answers.direct, c.practiceNumber ? "Use o pilar destacado no enunciado." : isExam ? "" : (c.expected.kennedy === "I" || c.expected.kennedy === "II" ? "Foco no pilar terminal da extremidade livre." : "Foco nos pilares adjacentes ao espaço.")) +
     selectField("indirect", "Retenção indireta", indirectOptions, answers.indirect, "Considere se a base pode girar e se afastar do rebordo.") +
     '</div></section>' +
 
@@ -207,7 +210,7 @@ function renderPlanningResult(c, result, examAnswers) {
     '<div class="planning-result-arches"><div><h3>Seus pilares</h3>' + renderPlanningArch(c, { selected: answers.abutments, compact: true, interactive: false }) + '</div><div><h3>Pilares esperados</h3>' + renderPlanningArch(c, { selected: c.expected.abutments, expected: c.expected.abutments, compact: true, interactive: false }) + '</div></div>' +
     '<div class="planning-answer-summary"><span>Apoios esperados: <strong>' + planningFormatTeeth(c.expected.rests, c.arch) + '</strong></span><span>Apoios selecionados: <strong>' + planningFormatTeeth(answers.rests, c.arch) + '</strong></span></div>' +
     '<div class="planning-result-items">' + items + '</div>' +
-    '<div class="planning-ideal-result"><span class="eyebrow">' + (c.advancedExam ? "Plano de referência" : "Plano ideal") + '</span><p>' + esc(c.ideal) + '</p></div>' +
+    '<div class="planning-ideal-result"><span class="eyebrow">' + (c.advancedExam || c.practiceNumber ? "Plano de referência" : "Plano ideal") + '</span><p>' + esc(c.ideal) + '</p></div>' +
     (examAnswers ? "" : '<div class="planning-result-actions"><button class="btn" data-action="reset-planning">' + icon("refresh") + 'Tentar novamente</button><button class="btn secondary" data-action="show-planning-gabarito">' + icon("eye") + 'Ver gabarito</button><a class="btn ghost" href="#/planejamento">Voltar aos casos</a></div>') + '</section>';
 }
 function correctPlanning() {
