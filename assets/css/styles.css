@@ -263,6 +263,23 @@ p { margin: 0 0 1em; }
 /* =========================================================
    Dashboard
    ========================================================= */
+.exam-countdown {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+  margin-bottom: 18px; padding: 14px 18px; border: 1px solid #dfc89e; border-radius: var(--radius);
+  background: var(--card); box-shadow: var(--shadow-sm);
+}
+.exam-countdown-details { display: flex; align-items: center; gap: 12px; }
+.exam-countdown-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto;
+  border-radius: 12px; color: var(--terra-2); background: var(--mustard-soft);
+}
+.exam-countdown h2 { margin: 0; font: 700 clamp(19px, 2.5vw, 25px)/1.15 var(--serif); color: var(--green); }
+.exam-countdown p { margin: 3px 0 0; font-size: 13px; color: var(--ink-soft); }
+.exam-countdown-clock { display: grid; grid-template-columns: repeat(3, minmax(60px, 1fr)); gap: 6px; }
+.exam-countdown-clock div { display: grid; justify-items: center; padding: 5px 8px; border-radius: 8px; background: var(--sage-soft); }
+.exam-countdown-clock strong { color: var(--green); font-size: 23px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.exam-countdown-clock span { color: var(--ink-soft); font-size: 11px; }
+.exam-countdown .exam-countdown-status { color: var(--terra-2); font-weight: 750; }
 .hero {
   position: relative; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr); gap: 28px;

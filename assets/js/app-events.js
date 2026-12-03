@@ -2,6 +2,41 @@
    Routing, eventos, busca e inicialização
    ========================================================= */
 var activeTocObserver = null;
+var examCountdownTimeout = null;
+
+function syncExamCountdown() {
+  clearTimeout(examCountdownTimeout);
+  var banner = document.getElementById("exam-countdown");
+  if (!banner) return;
+  var clock = banner.querySelector('[role="timer"]');
+  var digits = clock.querySelectorAll("strong");
+  var status = banner.querySelector(".exam-countdown-status");
+
+  function update() {
+    var now = Date.now();
+    if (now >= EXAM_DAY_END) {
+      banner.remove();
+      return;
+    }
+
+    var remaining = EXAM_START_TIME - now;
+    var started = remaining <= 0;
+    clock.hidden = started;
+    status.hidden = !started;
+    if (started) {
+      examCountdownTimeout = setTimeout(update, EXAM_DAY_END - now);
+      return;
+    }
+
+    var seconds = Math.ceil(remaining / 1000);
+    [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].forEach(function (value, index) {
+      digits[index].textContent = String(value).padStart(2, "0");
+    });
+    examCountdownTimeout = setTimeout(update, remaining % 1000 || 1000);
+  }
+
+  update();
+}
 
 function parseHash() {
   var raw = location.hash.replace(/^#/, "") || "/";
@@ -110,6 +145,7 @@ function renderRoute(skipScroll) {
     title = "Início";
   }
   app.innerHTML = html;
+  syncExamCountdown();
   document.getElementById("topbar-title").textContent = title;
   document.title = title + " · PPR, sem mistério";
   updateNav(path);

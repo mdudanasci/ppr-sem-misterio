@@ -12,6 +12,23 @@ function pageHead(kicker, title, sub, actions) {
 }
 
 /* ---------------- dashboard ---------------- */
+var EXAM_START = "2026-12-03T19:00:00-03:00";
+var EXAM_START_TIME = Date.parse(EXAM_START);
+var EXAM_DAY_END = Date.parse("2026-12-04T00:00:00-03:00");
+
+function renderExamCountdown() {
+  if (Date.now() >= EXAM_DAY_END) return "";
+  return '<section class="exam-countdown" id="exam-countdown" aria-labelledby="exam-countdown-title">' +
+    '<div class="exam-countdown-details"><span class="exam-countdown-icon">' + icon("clock") + '</span>' +
+    '<div><h2 id="exam-countdown-title">Contagem regressiva para a prova</h2>' +
+    '<p><time datetime="' + EXAM_START + '">Hoje, às 19h</time> · horário de Brasília</p></div></div>' +
+    '<div class="exam-countdown-clock" role="timer" aria-label="Tempo até o início da prova">' +
+    ["Horas", "Minutos", "Segundos"].map(function (unit) {
+      return '<div><strong>00</strong><span>' + unit + '</span></div>';
+    }).join("") + '</div>' +
+    '<p class="exam-countdown-status" role="status" hidden>O horário da prova chegou.</p></section>';
+}
+
 function renderDashboard() {
   var overall = overallProgress();
   var focus = pprFocusProgress();
@@ -67,7 +84,7 @@ function renderDashboard() {
   var cases = '<div class="section-head"><div><h2>Treine o raciocínio</h2><p>Casos no estilo PPR Challenge: leia, pense e só depois abra a resposta.</p></div><a class="section-link" href="#/casos">Todos os casos ' + icon("arrow") + '</a></div>' +
     '<div class="case-grid">' + featuredCases.map(caseCardHTML).join("") + '</div>';
 
-  return hero + '<div class="dash-grid"><div class="dash-main">' + continueCard + planningSpotlight + '<div class="section-head"><div><h2>Seu mapa de estudo</h2><p>O que mais pesa na prova de PPR.</p></div><a class="section-link" href="#/resumos">Ver resumos ' + icon("arrow") + '</a></div>' + focusMap + cases + '</div>' +
+  return renderExamCountdown() + hero + '<div class="dash-grid"><div class="dash-main">' + continueCard + planningSpotlight + '<div class="section-head"><div><h2>Seu mapa de estudo</h2><p>O que mais pesa na prova de PPR.</p></div><a class="section-link" href="#/resumos">Ver resumos ' + icon("arrow") + '</a></div>' + focusMap + cases + '</div>' +
     '<div class="dash-side">' + dueCard + quote + quick + '<div class="dash-card"><div class="dash-card-head"><div><h2>Como usar</h2></div></div><ol class="small" style="margin:0;padding-left:18px;color:var(--ink-soft);line-height:1.7"><li>Leia o resumo e marque como estudado.</li><li>Vire os flashcards até acertar sem esforço.</li><li>Faça questões e leia a explicação de cada erro.</li><li>Treine os casos em voz alta.</li></ol></div></div></div>';
 }
 function focusItem(label, weight, moduleId, href) {
