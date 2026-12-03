@@ -7,6 +7,8 @@ var PT_EXAM_WRITTEN_FIELDS = [
 ];
 
 var PT_TRUE_FALSE_MAP = Object.fromEntries(PT_TRUE_FALSE.map(function (item) { return [item.id, item]; }));
+var PT_TRUE_FALSE_PREVIOUS_MAP = Object.fromEntries(PT_TRUE_FALSE_PREVIOUS.map(function (item) { return [item.id, item]; }));
+var PT_EXAM_OPTION_LETTERS = "ABCDE";
 var PT_MIXED_EXAM_MAP = Object.fromEntries(PT_MIXED_EXAMS.map(function (exam) { return [exam.number, exam]; }));
 var PT_EXAM_PLANNING_CASES = Object.fromEntries(PT_MIXED_EXAMS.map(function (exam) {
   var base = PLANNING_MAP[exam.caseId];
@@ -31,7 +33,7 @@ var PT_EXAM_PLANNING_CASES = Object.fromEntries(PT_MIXED_EXAMS.map(function (exa
 }));
 
 function mixedExamAttempt(number) {
-  return state.mixedExams[number] || (state.mixedExams[number] = { pt: {}, planning: {}, submitted: false });
+  return state.mixedExams[number] || (state.mixedExams[number] = { ptChoice: "", planning: {}, submitted: false });
 }
 
 function getMixedExam(number) {
@@ -49,15 +51,20 @@ function renderTrueFalseExplanation(item) {
 }
 
 function renderTrueFalseBank() {
-  return pageHead("Prótese total", "Banco de verdadeiro ou falso", "Responda mentalmente antes de abrir o gabarito. As 30 afirmações têm explicação e referência ao capítulo do Telles.", '<a class="btn" href="#/pt/simulados">' + icon("quiz") + 'Fazer um simulado</a>') +
+  return pageHead("Prótese total", "Banco de verdadeiro ou falso", "Treine com 60 afirmações inspiradas no estilo da prova de Reabilitação Oral. Cada item tem gabarito comentado com base no Telles.", '<a class="btn" href="#/pt/simulados">' + icon("quiz") + 'Fazer um simulado</a>') +
     '<div class="mixed-exam-list">' + PT_TRUE_FALSE.map(function (item) {
       return '<details class="connector-flashcard mixed-exam-bank-item"><summary><span>' + item.id + '. ' + esc(item.statement) + '</span>' + icon("chevron-down") + '</summary>' +
         '<div class="mixed-exam-explanation">' + renderTrueFalseExplanation(item) + '</div></details>';
     }).join("") + '</div>';
 }
 
-function mixedExamPTScore(exam, answers) {
-  return exam.questions.filter(function (id) { return answers[id] === PT_TRUE_FALSE_MAP[id].correct; }).length;
+function mixedExamPTReview(exam, attempt) {
+  if (!attempt.ptChoice) {
+    return exam.previousQuestions.map(function (id) { return { item: PT_TRUE_FALSE_PREVIOUS_MAP[id], selected: attempt.pt[id] }; });
+  }
+  return exam.questions.map(function (id, index) {
+    return { item: PT_TRUE_FALSE_MAP[id], selected: attempt.ptChoice[index] };
+  });
 }
 
 function renderMixedExamHub() {
@@ -66,14 +73,14 @@ function renderMixedExamHub() {
     var attempt = state.mixedExams[exam.number];
     var status = "Começar";
     if (attempt && attempt.submitted) status = "Rever correção";
-    else if (attempt && (Object.keys(attempt.pt).length || Object.keys(attempt.planning).length)) status = "Continuar";
+    else if (attempt && (attempt.ptChoice || Object.keys(attempt.planning).length)) status = "Continuar";
     return '<a class="planning-card mixed-exam-card" href="#/pt/simulados/' + exam.number + '">' +
       '<div class="planning-card-top"><span class="case-level">Simulado ' + exam.number + '</span><span class="chip">' + (c.arch === "upper" ? "Maxila" : "Mandíbula") + '</span></div>' +
       '<h2>' + esc(c.title) + '</h2><div class="planning-card-arch">' + renderPlanningArch(c, { compact: true }) + '</div>' +
-      '<div class="planning-card-foot"><span>7 questões de V/F + planejamento</span><span class="section-link">' + status + icon("arrow") + '</span></div></a>';
+      '<div class="planning-card-foot"><span>7 afirmações de V/F + planejamento</span><span class="section-link">' + status + icon("arrow") + '</span></div></a>';
   }).join("");
   return '<a class="section-link" href="#/pt">' + icon("arrow-left") + 'Prótese total</a>' +
-    pageHead("Prótese total e PPR", "Simulados de Reabilitação Oral", "Em cada prova, responda 7 afirmações de Prótese Total e classifique uma arcada de PPR. Planeje os componentes e entregue as duas partes juntas.", '<a class="btn secondary" href="#/pt/verdadeiro-falso">' + icon("book") + 'Banco de 30 V/F</a>') +
+    pageHead("Prótese total e PPR", "Simulados de Reabilitação Oral", "Em cada prova, escolha a sequência de V/F para 7 afirmações de Prótese Total e planeje uma arcada de PPR.", '<a class="btn secondary" href="#/pt/verdadeiro-falso">' + icon("book") + 'Banco de 60 V/F</a>') +
     '<div class="planning-grid mixed-exam-grid">' + cards + '</div>';
 }
 
@@ -86,23 +93,39 @@ function renderMixedExamWrittenFields(answers) {
     }).join("") + '</section>';
 }
 
-function renderMixedExamPT(exam, attempt) {
-  return '<section class="mixed-exam-pt" id="mixed-exam-pt"><h2>Parte 1 · Prótese Total</h2>' + exam.questions.map(function (id, index) {
-    var item = PT_TRUE_FALSE_MAP[id];
-    var number = index + 1;
-    var selected = attempt.pt[id];
-    if (attempt.submitted) {
-      var correct = selected === item.correct;
-      return '<article class="case-question mixed-exam-vf"><h3><span>' + number + '</span>' + esc(item.statement) + '</h3>' +
-        '<span class="chip ' + (correct ? "green" : "terra") + '">' + (correct ? "Acertou" : "Rever") + '</span> <span class="small">Sua resposta: ' + trueFalseLabel(selected) + '</span>' +
-        '<div class="mixed-exam-explanation">' + renderTrueFalseExplanation(item) + '</div></article>';
+function formatPTSequence(sequence) {
+  return sequence.split("").join(" · ");
+}
+
+function renderMixedExamPT(exam, attempt, review) {
+  var partHeading = '<section class="mixed-exam-pt" id="mixed-exam-pt"><h2>Parte 1 · Prótese Total</h2>';
+  if (review) {
+    var summary = "";
+    if (attempt.ptChoice) {
+      var correctSequence = review.map(function (answer) { return answer.item.correct; }).join("");
+      var chosenLetter = PT_EXAM_OPTION_LETTERS[exam.options.indexOf(attempt.ptChoice)];
+      var correctLetter = PT_EXAM_OPTION_LETTERS[exam.options.indexOf(correctSequence)];
+      summary = '<div class="mixed-exam-vf mixed-exam-sequence-review"><p><strong>Sua alternativa</strong> ' +
+        chosenLetter + ' — ' + formatPTSequence(attempt.ptChoice) + '</p><p><strong>Gabarito</strong> ' +
+        correctLetter + ' — ' + formatPTSequence(correctSequence) + '</p></div>';
     }
-    return '<fieldset class="mixed-exam-vf"><legend><span class="mixed-exam-question-number">' + number + '.</span> ' + esc(item.statement) + '</legend><div class="mixed-exam-options">' +
-      ["V", "F"].map(function (value) {
-        return '<label><input type="radio" name="vf-' + id + '" value="' + value + '" data-mixed-exam="' + exam.number + '" data-vf-id="' + id + '"' +
-          (selected === value ? " checked" : "") + '><span>' + trueFalseLabel(value) + '</span></label>';
-      }).join("") + '</div></fieldset>';
-  }).join("") + '</section>';
+    return partHeading + summary + review.map(function (answer, index) {
+      var correct = answer.selected === answer.item.correct;
+      return '<article class="case-question mixed-exam-vf"><h3><span>' + (index + 1) + '</span>' + esc(answer.item.statement) + '</h3>' +
+        '<span class="chip ' + (correct ? "green" : "terra") + '">' + (correct ? "Acertou" : "Rever") + '</span> <span class="small">Sua resposta: ' + trueFalseLabel(answer.selected) + '</span>' +
+        '<div class="mixed-exam-explanation">' + renderTrueFalseExplanation(answer.item) + '</div></article>';
+    }).join("") + '</section>';
+  }
+  return partHeading + '<p>Analise as afirmações. Considere V para as verdadeiras e F para as falsas.</p>' +
+    '<ol class="mixed-exam-statements">' + exam.questions.map(function (id) {
+      return '<li>' + esc(PT_TRUE_FALSE_MAP[id].statement) + '</li>';
+    }).join("") + '</ol>' +
+    '<fieldset class="mixed-exam-vf"><legend>Qual é a sequência, de cima para baixo?</legend><div class="mixed-exam-options">' +
+    exam.options.map(function (sequence, index) {
+      return '<label><input type="radio" name="pt-sequence" value="' + sequence + '" data-pt-sequence="' + exam.number + '"' +
+        (attempt.ptChoice === sequence ? " checked" : "") + '><strong>' + PT_EXAM_OPTION_LETTERS[index] + '</strong><span>' +
+        formatPTSequence(sequence) + '</span></label>';
+    }).join("") + '</div></fieldset></section>';
 }
 
 function renderMixedExamPage(number) {
@@ -110,11 +133,13 @@ function renderMixedExamPage(number) {
   if (!exam) return emptyPage("Simulado não encontrado", "Escolha uma das provas disponíveis.", "#/pt/simulados");
   var attempt = mixedExamAttempt(number);
   var c = PT_EXAM_PLANNING_CASES["simulado-" + number];
+  var review = attempt.submitted ? mixedExamPTReview(exam, attempt) : null;
   var correction = "";
-  if (attempt.submitted) {
+  if (review) {
     var result = evaluatePlanning(c, attempt.planning);
+    var ptHits = review.filter(function (answer) { return answer.selected === answer.item.correct; }).length;
     correction = '<div class="mixed-exam-scores" id="mixed-exam-result" tabindex="-1"><div><span>Prótese Total</span><strong>' +
-      mixedExamPTScore(exam, attempt.pt) + '/' + exam.questions.length + '</strong></div><div><span>Planejamento de PPR</span><strong>' + result.score + '/100</strong></div>' +
+      ptHits + '/' + review.length + '</strong></div><div><span>Planejamento de PPR</span><strong>' + result.score + '/100</strong></div>' +
       '<button class="btn secondary" type="button" data-action="retry-mixed-exam" data-exam-number="' + number + '">' + icon("refresh") + 'Refazer simulado</button></div>';
   }
   var planning = attempt.submitted
@@ -125,16 +150,16 @@ function renderMixedExamPage(number) {
       }).join("") + '</div></section>'
     : renderPlanningCasePage(c.id, attempt.planning);
   return '<a class="section-link" href="#/pt/simulados">' + icon("arrow-left") + 'Todos os simulados</a>' +
-    pageHead("Reabilitação Oral", "Simulado " + number, "Sete questões de verdadeiro ou falso e a " + c.title.toLowerCase() + " para classificar e planejar. Desconsidere os terceiros molares.") +
-    correction + renderMixedExamPT(exam, attempt) + planning;
+    pageHead("Reabilitação Oral", "Simulado " + number, "Sete afirmações de verdadeiro ou falso e a " + c.title.toLowerCase() + " para classificar e planejar. Desconsidere os terceiros molares.") +
+    correction + renderMixedExamPT(exam, attempt, review) + planning;
 }
 
-function setMixedExamPT(number, id, value) {
+function setMixedExamPT(number, sequence) {
   var exam = getMixedExam(number);
-  if (!exam || !exam.questions.includes(Number(id)) || (value !== "V" && value !== "F")) return;
+  if (!exam || !exam.options.includes(sequence)) return;
   var attempt = mixedExamAttempt(number);
   if (attempt.submitted) return;
-  attempt.pt[id] = value;
+  attempt.ptChoice = sequence;
   saveState();
 }
 
@@ -153,10 +178,9 @@ function submitMixedExam(number) {
   var attempt = mixedExamAttempt(number);
   if (attempt.submitted) return;
   var answers = planningSession.answers;
-  var firstBlank = exam.questions.find(function (id) { return !attempt.pt[id]; });
-  if (firstBlank) {
-    toast("Marque verdadeiro ou falso nas sete afirmações.");
-    document.querySelector('[data-vf-id="' + firstBlank + '"]').focus();
+  if (!exam.options.includes(attempt.ptChoice)) {
+    toast("Escolha a alternativa com a sequência de verdadeiro ou falso.");
+    document.querySelector("[data-pt-sequence]").focus();
     return;
   }
   var unfinished = ["kennedy", "modification", "support", "connector", "direct", "indirect", "base", "impression"].find(function (field) { return !answers[field]; });
