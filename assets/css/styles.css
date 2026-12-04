@@ -1148,11 +1148,12 @@ p { margin: 0 0 1em; }
 .prova-sketches h3 { margin: 0 0 6px; font-size: 24px; }
 .prova-sketches > p { margin: 0 0 4px; color: var(--ink-soft); }
 .prova-sketches .prova-sketch-note { margin: 10px 0 0; font-size: 13px; }
-.prova-sketch h4 { margin-bottom: 4px; font-size: 19px; }
-.prova-sketch .planning-arch-svg { max-height: 238px; }
-.prova-sketch dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 13px; }
+.prova-sketch { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 18px; }
+.prova-sketch .planning-arch { width: 100%; max-width: 410px; }
+.prova-sketch dl { margin: 0; font-size: 14px; }
 .prova-sketch dt { font-weight: 700; }
 .prova-sketch dd { margin: 0; color: var(--ink-soft); }
+.prova-sketch dd + dt { margin-top: 9px; }
 .prova-sketch-legend { display: flex; flex-wrap: wrap; gap: 7px 15px; margin: 12px 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 13px; }
 .prova-sketch-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .prova-sketch-legend li::before { content: ""; display: inline-block; width: 13px; height: 9px; border-radius: 2px; }
@@ -1164,9 +1165,8 @@ p { margin: 0 0 1em; }
 .prova-fulcrum { stroke: #245d76; stroke-width: 2; stroke-dasharray: 5 4; }
 .prova-main-rest { stroke: #fff; stroke-width: 1; }
 .prova-auxiliary-rest { fill: #d2eee3; stroke: #246658; stroke-width: 1.5; }
-@media (max-width: 500px) {
-  .prova-sketch dl { grid-template-columns: 1fr; gap: 0; }
-  .prova-sketch dd + dt { margin-top: 5px; }
+@media (max-width: 740px) {
+  .prova-sketch { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 .prova-elements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
 .prova-element { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }

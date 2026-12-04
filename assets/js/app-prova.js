@@ -3,39 +3,32 @@ var PROVA_CASES = [
   {
     number: "01",
     title: "Planejamento de PPR mandibular",
-    context: "O esboço indica Classe I de Kennedy, modificação 2. Para confirmar a classificação e os dentes de cada componente, é necessária a arcada original ou a lista de dentes ausentes.",
-    sketches: [
-      {
-        title: "A · Dois espaços anteriores separados",
-        arch: "lower",
-        omitTeeth: ["38", "48"],
-        missing: ["32", "36", "37", "42", "46", "47"],
-        terminal: ["35", "45"],
-        auxiliary: ["33", "43"],
-        modifications: "32 e 42, cada um em um espaço separado",
-      },
-      {
-        title: "B · Um espaço anterior e um posterior",
-        arch: "lower",
-        omitTeeth: ["38", "48"],
-        missing: ["31", "35", "36", "37", "41", "44", "46", "47"],
-        terminal: ["34", "45"],
-        auxiliary: ["33", "43"],
-        modifications: "31 e 41 no mesmo espaço, mais o vão isolado no 44",
-      },
-    ],
+    context: "A lista de dentes que você lembrou é compatível com Classe I de Kennedy, modificação 2, se o 37 e o 47 forem repostos e os sisos estiverem fora do planejamento.",
+    sketch: {
+      title: "Arcada reconstruída pela sua lembrança",
+      arch: "lower",
+      omitTeeth: ["38", "48"],
+      missing: ["37", "34", "33", "32", "31", "41", "42", "44", "45", "47"],
+      terminal: ["36", "46"],
+      auxiliary: ["43"],
+      regions: [
+        { label: "Extremidades livres", teeth: "37 atrás do 36 e 47 atrás do 46" },
+        { label: "Modificação 1 · vão anterior", teeth: "34, 33, 32, 31, 41 e 42, entre os pilares 35 e 43" },
+        { label: "Modificação 2 · vão posterior direito", teeth: "44 e 45, entre os pilares 43 e 46" },
+      ],
+    },
     elements: [
       {
         title: "Classificação e suporte",
         draft: "Classe I com duas modificações. O esboço cita espaços anteriores e posteriores.",
-        feedback: "A regra está bem encaminhada se havia duas extremidades livres posteriores e dois espaços desdentados adicionais separados. Conte os espaços, mesmo que tenham números diferentes de dentes. As extremidades livres têm suporte dentomucoso. Os vãos intercalados podem ter suporte dentário entre seus pilares.",
-        answer: "Classifico como Classe I, modificação 2, se os dois vãos posteriores forem de extremidade livre e houver outros dois vãos separados. As selas distais apoiam-se nos dentes pilares e no rebordo.",
+        feedback: "Os vãos de 37 e 47 são as extremidades livres e têm suporte dentomucoso. O vão anterior cruza a linha média e conta como uma única modificação porque todos os dentes ausentes ali são consecutivos. O 43 separa esse vão do espaço de 44 e 45.",
+        answer: "Considerando a reposição de 37 e 47 e os sisos fora do planejamento, classifico como Kennedy I, modificação 2. As duas extremidades livres definem a classe. Os vãos entre 35 e 43 e entre 43 e 46 definem as duas modificações.",
       },
       {
         title: "Apoios e nichos",
         draft: "O apoio oferece suporte vertical, resiste à intrusão e distribui cargas. Você propôs um apoio oclusal estendido na mesial do pilar, com forma triangular arredondada.",
         feedback: "Você acertou a função de suporte. O triângulo arredondado, com base na crista marginal e ápice em direção ao centro da oclusal, descreve o nicho convencional. Um apoio estendido exige uma razão específica, como um molar inclinado que precisa de suporte sobre uma área maior. Nos pilares posteriores vizinhos às selas livres, o ponto de partida é avaliar um apoio oclusal mesial.",
-        answer: "Uso apoios em nichos preparados para resistir ao deslocamento da prótese em direção à mucosa e transmitir carga aos pilares. Indico o dente e a face de cada apoio. Se o caso realmente exigir um apoio estendido, justifico qual molar precisa dele e por quê.",
+        answer: "Avalio apoios oclusais mesiais em 36 e 46 para as selas de extremidade livre. Para o vão anterior, avalio também apoio no 35 e um nicho lingual no 43. Confirmo o desenho no modelo delineado. Se houver indicação de apoio estendido, justifico qual dente precisa dele e por quê.",
       },
       {
         title: "Retentores diretos e reciprocidade",
@@ -46,8 +39,8 @@ var PROVA_CASES = [
       {
         title: "Retenção indireta e linha de fulcro",
         draft: "Você vinculou o retentor indireto à prevenção da rotação. Como exemplos, propôs um grampo em I na região anterior e um apoio oclusal no segundo molar.",
-        feedback: "Você acertou a finalidade. O grampo em I exerce retenção direta. Em geral, quem faz retenção indireta é um apoio auxiliar em nicho, ligado por um conector menor rígido. Na Classe I mandibular, procure um apoio anterior à linha de fulcro, em primeiro pré-molar ou canino apto a receber carga. É a distância do apoio até a linha que se mede perpendicularmente. Se o segundo molar estiver sobre o eixo, seu apoio pode dar suporte, mas não oferece alavanca contra o levantamento da sela.",
-        answer: "Traço a linha de fulcro pelos apoios principais dos pilares terminais. Planejo um apoio auxiliar anterior, com boa distância perpendicular ao eixo e suporte dentário adequado, para resistir ao levantamento das selas.",
+        feedback: "Você acertou a finalidade. O grampo em I exerce retenção direta. Pela arcada lembrada, os segundos molares 37 e 47 estão ausentes. O canino 43 fica à frente da linha que passa pelo 36 e pelo 46 e pode receber um apoio auxiliar se tiver suporte adequado e permitir um nicho lingual.",
+        answer: "Traço a linha de fulcro pelos apoios principais de 36 e 46. Avalio um apoio lingual no 43, unido por um conector menor rígido, para resistir ao levantamento das selas distais. A distância do apoio ao eixo é medida perpendicularmente.",
       },
       {
         title: "Conector maior",
@@ -98,22 +91,23 @@ function renderProvaSketch(sketch) {
         }).join("") + '</g>';
     },
   });
-  return '<article class="prova-element prova-sketch"><h4>' + esc(sketch.title) + '</h4>' + arch +
-    '<dl><dt>Modificações</dt><dd>' + esc(sketch.modifications) + '</dd>' +
+  return '<div class="prova-element prova-sketch">' + arch + '<dl>' +
+    sketch.regions.map(function (region) {
+      return '<dt>' + esc(region.label) + '</dt><dd>' + esc(region.teeth) + '</dd>';
+    }).join("") +
     '<dt>Apoios mesiais e fulcro</dt><dd>' + esc(sketch.terminal.join(" e ")) + '</dd>' +
-    '<dt>Apoios linguais auxiliares possíveis</dt><dd>' + esc(sketch.auxiliary.join(" e ")) + '</dd></dl></article>';
+    '<dt>Possível apoio lingual auxiliar</dt><dd>' + esc(sketch.auxiliary.join(" e ")) + '</dd></dl></div>';
 }
 
 function renderProvaSketches(caso) {
   var headingId = "prova-esbocos-" + caso.number;
-  return '<section class="prova-sketches" aria-labelledby="' + headingId + '"><h3 id="' + headingId + '">Esboços possíveis da arcada</h3>' +
-    '<p>Em rosa, as regiões das selas propostas. Em ambos os desenhos, as duas extremidades livres posteriores dão a Classe I. Cada vão adicional conta como uma modificação.</p>' +
-    '<p>Os números dos dentes são hipóteses a partir da sua resposta escrita.</p>' +
+  return '<section class="prova-sketches" aria-labelledby="' + headingId + '"><h3 id="' + headingId + '">' + esc(caso.sketch.title) + '</h3>' +
+    '<p>Até os segundos molares, os dentes presentes são 35, 36, 43 e 46. O desenho segue a sua lembrança da prova.</p>' +
     '<ul class="prova-sketch-legend"><li class="prova-key-saddle">Regiões das selas</li><li class="prova-key-bar">Barra lingual</li>' +
     '<li class="prova-key-fulcrum">Linha de fulcro</li><li class="prova-key-main">Apoio mesial</li><li class="prova-key-auxiliary">Apoio auxiliar</li></ul>' +
-    '<div class="prova-elements">' + caso.sketches.map(renderProvaSketch).join("") + '</div>' +
-    '<p class="prova-sketch-note">A barra pressupõe pelo menos 8 mm de espaço lingual funcional. Os círculos nos caninos indicam possíveis apoios para retenção indireta. ' +
-    'A posição do segundo molar que você citou precisa ser conferida na arcada da prova. O delineamento orientaria a escolha dos grampos e a posição de suas pontas retentivas.</p></section>';
+    renderProvaSketch(caso.sketch) +
+    '<p class="prova-sketch-note">A barra pressupõe pelo menos 8 mm de espaço lingual funcional. O delineamento orienta a escolha dos grampos. ' +
+    'Se o 37 ou o 47 ficar fora da reposição, é preciso reavaliar a classe pelas regras de Applegate.</p></section>';
 }
 
 function renderProvaPage() {
@@ -128,7 +122,7 @@ function renderProvaPage() {
       }).join("");
       return '<section class="prova-case" aria-labelledby="' + headingId + '"><h2 id="' + headingId + '">Caso ' + esc(caso.number) +
         ' · ' + esc(caso.title) + '</h2><p class="prova-context">' + esc(caso.context) + '</p>' +
-        (caso.sketches ? renderProvaSketches(caso) : "") + '<div class="prova-elements">' + cards +
+        (caso.sketch ? renderProvaSketches(caso) : "") + '<div class="prova-elements">' + cards +
         '</div><div class="prova-element prova-checklist"><h3>O que completar no desenho</h3><ul>' +
         caso.checklist.map(function (point) { return '<li>' + esc(point) + '</li>'; }).join("") +
         '</ul></div></section>';
