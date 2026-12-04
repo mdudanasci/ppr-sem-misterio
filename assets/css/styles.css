@@ -1172,6 +1172,14 @@ p { margin: 0 0 1em; }
 .prova-element { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .prova-element h3 { margin: 0 0 8px; font-size: 22px; }
 .prova-element p { margin: 0; color: var(--ink-soft); }
+.prova-grade h3 strong { display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: var(--radius-sm); background: var(--sage-soft); color: var(--green); font: 800 16px var(--sans); }
+.prova-grade-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
+.prova-grade-table th, .prova-grade-table td { padding: 9px 0; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+.prova-grade-table th span { display: block; margin-top: 2px; color: var(--ink-soft); font-weight: 400; }
+.prova-grade-table tbody tr:last-child > * { border-bottom: 0; }
+.prova-grade-table thead th { font-size: 12px; color: var(--ink-soft); }
+.prova-grade-table tr > :last-child { width: 1%; padding-left: 10px; text-align: right; white-space: nowrap; }
+.prova-grade-table td { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; }
 .prova-draft { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
 .prova-draft summary { width: fit-content; color: var(--green); font-weight: 700; cursor: pointer; }
 .prova-draft p { margin: 6px 0 2px; }
