@@ -54,6 +54,7 @@ function parseHash() {
 }
 function navKey(path) {
   if (path === "/" || path === "") return "inicio";
+  if (path === "/prova") return "prova";
   if (path === "/resumos" || path.indexOf("/modulo/") === 0) return "resumos";
   if (path === "/flashcards") return "flashcards";
   if (path === "/questoes") return "questoes";
@@ -90,6 +91,9 @@ function renderRoute(skipScroll) {
   if (path === "/") {
     html = renderDashboard();
     title = "Início";
+  } else if (path === "/prova") {
+    html = renderProvaPage();
+    title = "Prova";
   } else if (path === "/resumos") {
     html = renderModulesPage();
     title = "Resumos";
