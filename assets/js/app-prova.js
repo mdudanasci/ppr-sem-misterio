@@ -4,6 +4,26 @@ var PROVA_CASES = [
     number: "01",
     title: "Planejamento de PPR mandibular",
     context: "O esboço indica Classe I de Kennedy, modificação 2. Para confirmar a classificação e os dentes de cada componente, é necessária a arcada original ou a lista de dentes ausentes.",
+    sketches: [
+      {
+        title: "A · Dois espaços anteriores separados",
+        arch: "lower",
+        omitTeeth: ["38", "48"],
+        missing: ["32", "36", "37", "42", "46", "47"],
+        terminal: ["35", "45"],
+        auxiliary: ["33", "43"],
+        modifications: "32 e 42, cada um em um espaço separado",
+      },
+      {
+        title: "B · Um espaço anterior e um posterior",
+        arch: "lower",
+        omitTeeth: ["38", "48"],
+        missing: ["31", "35", "36", "37", "41", "44", "46", "47"],
+        terminal: ["34", "45"],
+        auxiliary: ["33", "43"],
+        modifications: "31 e 41 no mesmo espaço, mais o vão isolado no 44",
+      },
+    ],
     elements: [
       {
         title: "Classificação e suporte",
@@ -57,6 +77,45 @@ var PROVA_CASES = [
   },
 ];
 
+function renderProvaSketch(sketch) {
+  var arch = renderPlanningArch(sketch, {
+    compact: true,
+    overlay: function (positions, prefix) {
+      var mesialSupports = sketch.terminal.map(function (id) {
+        var point = positions.find(function (tooth) { return tooth.id === id; });
+        return { x: point.x - 3 * point.side, y: point.y - 8 };
+      });
+      var [first, second] = mesialSupports;
+      return '<g aria-hidden="true">' + planningMetalSurface(PLANNING_CONNECTOR_SHAPES.barra_lingual, prefix, "arch-connector") +
+        '<line class="prova-fulcrum" x1="' + first.x + '" y1="' + first.y + '" x2="' + second.x + '" y2="' + second.y + '"/>' +
+        mesialSupports.map(function (point) {
+          return '<path class="prova-main-rest" d="M-4 -3 Q0 -4 4 -3 Q4 -1 0 3 Q-1 5 -4 -3Z" transform="translate(' +
+            point.x + ' ' + point.y + ')"/>';
+        }).join("") +
+        sketch.auxiliary.map(function (id) {
+          var point = positions.find(function (tooth) { return tooth.id === id; });
+          return '<circle class="prova-auxiliary-rest" cx="' + (point.x - 5 * point.side) + '" cy="' + (point.y + 8) + '" r="4.1"/>';
+        }).join("") + '</g>';
+    },
+  });
+  return '<article class="prova-element prova-sketch"><h4>' + esc(sketch.title) + '</h4>' + arch +
+    '<dl><dt>Modificações</dt><dd>' + esc(sketch.modifications) + '</dd>' +
+    '<dt>Apoios mesiais e fulcro</dt><dd>' + esc(sketch.terminal.join(" e ")) + '</dd>' +
+    '<dt>Apoios linguais auxiliares possíveis</dt><dd>' + esc(sketch.auxiliary.join(" e ")) + '</dd></dl></article>';
+}
+
+function renderProvaSketches(caso) {
+  var headingId = "prova-esbocos-" + caso.number;
+  return '<section class="prova-sketches" aria-labelledby="' + headingId + '"><h3 id="' + headingId + '">Esboços possíveis da arcada</h3>' +
+    '<p>Em rosa, as regiões das selas propostas. Em ambos os desenhos, as duas extremidades livres posteriores dão a Classe I. Cada vão adicional conta como uma modificação.</p>' +
+    '<p>Os números dos dentes são hipóteses a partir da sua resposta escrita.</p>' +
+    '<ul class="prova-sketch-legend"><li class="prova-key-saddle">Regiões das selas</li><li class="prova-key-bar">Barra lingual</li>' +
+    '<li class="prova-key-fulcrum">Linha de fulcro</li><li class="prova-key-main">Apoio mesial</li><li class="prova-key-auxiliary">Apoio auxiliar</li></ul>' +
+    '<div class="prova-elements">' + caso.sketches.map(renderProvaSketch).join("") + '</div>' +
+    '<p class="prova-sketch-note">A barra pressupõe pelo menos 8 mm de espaço lingual funcional. Os círculos nos caninos indicam possíveis apoios para retenção indireta. ' +
+    'A posição do segundo molar que você citou precisa ser conferida na arcada da prova. O delineamento orientaria a escolha dos grampos e a posição de suas pontas retentivas.</p></section>';
+}
+
 function renderProvaPage() {
   return pageHead("Revisão da prova prática", "Prova", "Releia seu esboço e veja como justificar cada escolha no planejamento de PPR.") +
     PROVA_CASES.map(function (caso) {
@@ -68,7 +127,8 @@ function renderProvaPage() {
           esc(item.answer) + '</p></div></article>';
       }).join("");
       return '<section class="prova-case" aria-labelledby="' + headingId + '"><h2 id="' + headingId + '">Caso ' + esc(caso.number) +
-        ' · ' + esc(caso.title) + '</h2><p class="prova-context">' + esc(caso.context) + '</p><div class="prova-elements">' + cards +
+        ' · ' + esc(caso.title) + '</h2><p class="prova-context">' + esc(caso.context) + '</p>' +
+        (caso.sketches ? renderProvaSketches(caso) : "") + '<div class="prova-elements">' + cards +
         '</div><div class="prova-element prova-checklist"><h3>O que completar no desenho</h3><ul>' +
         caso.checklist.map(function (point) { return '<li>' + esc(point) + '</li>'; }).join("") +
         '</ul></div></section>';

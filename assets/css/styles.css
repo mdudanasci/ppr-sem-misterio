@@ -1144,6 +1144,30 @@ p { margin: 0 0 1em; }
 .prova-case { margin-top: 28px; }
 .prova-case > h2 { margin-bottom: 12px; font-size: 27px; }
 .prova-context { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--terra-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--card); color: var(--ink-soft); }
+.prova-sketches { margin: 20px 0 26px; }
+.prova-sketches h3 { margin: 0 0 6px; font-size: 24px; }
+.prova-sketches > p { margin: 0 0 4px; color: var(--ink-soft); }
+.prova-sketches .prova-sketch-note { margin: 10px 0 0; font-size: 13px; }
+.prova-sketch h4 { margin-bottom: 4px; font-size: 19px; }
+.prova-sketch .planning-arch-svg { max-height: 238px; }
+.prova-sketch dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 13px; }
+.prova-sketch dt { font-weight: 700; }
+.prova-sketch dd { margin: 0; color: var(--ink-soft); }
+.prova-sketch-legend { display: flex; flex-wrap: wrap; gap: 7px 15px; margin: 12px 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 13px; }
+.prova-sketch-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.prova-sketch-legend li::before { content: ""; display: inline-block; width: 13px; height: 9px; border-radius: 2px; }
+.prova-key-saddle::before { background: #cf826e; border: 1px solid #914333; }
+.prova-key-bar::before { background: linear-gradient(145deg, #576670, #eef3f5, #8296a1); border: 1px solid #576670; }
+.prova-sketch-legend .prova-key-fulcrum::before { height: 0; border-top: 2px dashed #245d76; }
+.prova-key-main::before, .prova-main-rest { background: #245d76; fill: #245d76; }
+.prova-sketch-legend .prova-key-auxiliary::before { width: 9px; border-radius: 50%; background: #d2eee3; border: 1px solid #246658; }
+.prova-fulcrum { stroke: #245d76; stroke-width: 2; stroke-dasharray: 5 4; }
+.prova-main-rest { stroke: #fff; stroke-width: 1; }
+.prova-auxiliary-rest { fill: #d2eee3; stroke: #246658; stroke-width: 1.5; }
+@media (max-width: 500px) {
+  .prova-sketch dl { grid-template-columns: 1fr; gap: 0; }
+  .prova-sketch dd + dt { margin-top: 5px; }
+}
 .prova-elements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
 .prova-element { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .prova-element h3 { margin: 0 0 8px; font-size: 22px; }

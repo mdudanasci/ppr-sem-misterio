@@ -210,7 +210,8 @@ function renderPlanningArch(c, opts) {
   return '<figure class="planning-arch ' + (opts.compact ? "compact" : "") + '">' +
     '<svg viewBox="24 14 312 ' + (arch === "upper" ? "272" : "253") + '" class="planning-arch-svg ' + (interactive ? "interactive" : "static") +
     '" role="' + (interactive ? "group" : "img") + '" aria-label="' + description + '">' +
-    planningVisualDefs(prefix) + planningTissueGraphic(arch, prefix, c.torus) + planningEdentulousGraphic(positions, missing, prefix) + teeth + '</svg>' +
+    planningVisualDefs(prefix) + planningTissueGraphic(arch, prefix, c.torus) + planningEdentulousGraphic(positions, missing, prefix) + teeth +
+    (opts.overlay ? opts.overlay(positions, prefix) : "") + '</svg>' +
     (opts.compact ? '' : '<figcaption><span>Direita do paciente</span><strong>' + title + '</strong><span>Esquerda do paciente</span></figcaption>' +
       '<div class="planning-legend"><span class="lg-present">Presente</span><span class="lg-missing">Ausente</span><span class="lg-selected">Selecionado</span>' +
       (expected.length ? '<span class="lg-expected">Esperado</span>' : "") + '</div>') +
